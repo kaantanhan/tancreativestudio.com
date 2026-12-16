@@ -605,7 +605,7 @@
     /* ikinci sutun: aciklama, satir genisliginin ~%46'sindan baslar */
     grid-template-columns:calc(5.6rem + (100% - 7.2rem) * .4583) minmax(0,1fr);
     column-gap:1.6rem;align-items:center;
-    min-height:200px;
+    min-height:240px;
     margin:0 calc(var(--kenar) * -1);padding:0 var(--kenar);
     color:var(--siyah);
     transition:background-color .35s,color .35s;
@@ -614,6 +614,14 @@
     content:"";position:absolute;left:var(--kenar);right:var(--kenar);bottom:0;height:1px;
     background:var(--cizgi);transition:opacity .3s;
   }
+  /* Ilk kutunun da ustunde cizgi: uc kutu ayni olcude okunur, baslik satirinin
+     altindaki bosluk Design'a eklenmis gibi durmaz */
+  .services .bolum-bas{margin-bottom:1.6rem}
+  .hizmet:first-child::before{
+    content:"";position:absolute;left:var(--kenar);right:var(--kenar);top:0;height:1px;
+    background:var(--cizgi);transition:opacity .3s;
+  }
+  .hizmet.acik:first-child::before{opacity:0}
   .hizmet.experience{--z:var(--siyah);--m:var(--zemin);--ikincil:rgba(239,237,233,.76)}
   .hizmet.technology{--z:var(--tan);--ikincil:rgba(11,11,11,.82)}
   .hizmet.acik{background-color:var(--z);color:var(--m)}
@@ -1734,8 +1742,8 @@
       let karo = [], eski = -1, sonraki = 0;
       const don = (k, t)=>{ if(k && t - k.bas > .7){ k.a++; k.bas = t; } };
       return (c, w, h, t)=>{
-        const [nx, ny, b, by] = izgara(w, h, hepsi.matches ? 2 : 3);
-        while(karo.length < nx * ny) karo.push({tur:[0,1,2,0,3,1,0,2,1][(karo.length * 5 + Math.floor(rast()*3)) % 9], a:Math.floor(rast()*4), bas:-9, tan:rast() < .16});
+        const [nx, ny, b, by] = izgara(w, h, hepsi.matches ? 2 : 5);
+        while(karo.length < nx * ny) karo.push({tur:[0,1,2,0,3,1,0,2,1][(karo.length * 5 + Math.floor(rast()*3)) % 9], a:Math.floor(rast()*4), bas:-9, tan:rast() < .16, bos:rast() < .26});
         if(durum.imlec){
           const i = Math.floor(durum.imlec[0] / b) + nx * Math.min(ny - 1, Math.max(0, Math.floor(durum.imlec[1] / by)));
           if(i !== eski){ eski = i; don(karo[i], t); }
@@ -1744,6 +1752,7 @@
         for(let i = 0; i < nx * ny; i++){
           const g = gorunur(durum, (i % nx + .5) * b, (Math.floor(i / nx) + .5) * by, b / 2 - 1, t);
           if(!g) continue;
+          if(karo[i].bos && !hepsi.matches) continue;
           const k = karo[i], p = Math.min(1, (t - k.bas) / .7), y = 1 - Math.pow(1 - p, 3), q = b / 2, u = by / 2;
           c.save();
           c.translate((i % nx + .5) * b, (Math.floor(i / nx) + .5) * by);
@@ -1768,7 +1777,7 @@
         const hy = durum.imlec ? durum.imlec[1] : h * (.5 + .3 * Math.sin(t * .8));
         if(x === null){ x = hx; y = hy; }
         x += (hx - x) * .12; y += (hy - y) * .12;
-        const [nx, ny, b, by] = izgara(w, h, 10);
+        const [nx, ny, b, by] = izgara(w, h, hepsi.matches ? 10 : 12);
         for(let j = 0; j < ny; j++) for(let i = 0; i < nx; i++){
           const cx = (i + .5) * b, cy = (j + .5) * by, u = Math.hypot(cx - x, cy - y) / h;
           const g = gorunur(durum, cx, cy, b / 2, t);
@@ -1794,7 +1803,7 @@
         });
       }
       return (c, w, h, t)=>{
-        const [n, m, b, by] = izgara(w, h, 9);
+        const [n, m, b, by] = izgara(w, h, hepsi.matches ? 9 : 11);
         if(n !== nx){
           nx = n; ny = m; iz = new Float32Array(nx * ny); gez = [];
           for(let i = 0; i < Math.ceil(nx / 3.5); i++) gez.push({x:Math.floor(rast()*nx), y:Math.floor(rast()*ny), d:Math.floor(rast()*4)});
@@ -1833,22 +1842,22 @@
         cancelAnimationFrame(kare);
         if(acik && ekranda && !durgun) kare = requestAnimationFrame(dongu);
       }
-      // Yazi sutunlari (baslik 1.7 kat buyumus haliyle) satir boyunca bos kalir:
-      // desen yazilarin ustune/altina degil, yalnizca sagina ve soluna gelir.
+      // Yazilarin kapladigi alanlar (baslik 1.7 kat buyumus haliyle), satir koordinatinda
       function kutulariOlc(){
         durum.kutular = [];
         if(hepsi.matches) return;
-        const pay = 14, yer = satir.getBoundingClientRect(), bas = satir.querySelector('.baslik');
-        const sutun = (sol, sag)=> durum.kutular.push([sol - pay, -1e4, sag + pay, 1e4]);
-        sutun(-1e4, bas.offsetLeft + bas.querySelector('a').offsetWidth * 1.7);
-        let sol = 1e9, sag = -1e9;
-        satir.querySelectorAll('.aciklama p, .aciklama .etiketler').forEach(p=>{
+        const pay = 12, bas = satir.querySelector('.baslik'), ad = bas.querySelector('a');
+        const ekle = (x, y, g, y2)=> durum.kutular.push([x - pay, y - pay, x + g + pay, y + y2 + pay]);
+        const oy = bas.offsetTop + bas.offsetHeight / 2, by = bas.offsetHeight * 1.7;
+        ekle(bas.offsetLeft, oy - by / 2, ad.offsetWidth * 1.7, by);
+        const ac = satir.querySelector('.aciklama');
+        const yer = satir.getBoundingClientRect();
+        ac.querySelectorAll('p, .etiketler').forEach(p=>{
           if(!p.offsetWidth) return;                       // gizli dil
           const ar = document.createRange(); ar.selectNodeContents(p);
           const m = ar.getBoundingClientRect();
-          sol = Math.min(sol, m.left - yer.left); sag = Math.max(sag, m.right - yer.left);
+          ekle(m.left - yer.left, m.top - yer.top, m.width, m.height);
         });
-        if(sag > sol) sutun(sol, sag);
       }
       function ac(x, y){
         kutulariOlc();
