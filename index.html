@@ -661,29 +661,31 @@
 
   /* ---------- BASIN ---------- */
   .press{padding:var(--ritim) var(--kenar)}
-  .press-grid{
-    display:grid;
-    grid-template-columns:repeat(4, minmax(0,1fr));
-    gap:1.6rem;
+  .liste{list-style:none;border-top:1px solid #D2D0CB}
+  .kayit{
+    display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr) 3.2rem 1.4rem;
+    column-gap:clamp(1rem,2vw,2rem);align-items:baseline;
+    padding:1.05rem 0;border-bottom:1px solid #D2D0CB;color:inherit;text-decoration:none;
   }
-  .haber{display:block;text-decoration:none;color:inherit}
-  .haber .gorsel{
-    background:var(--tgri);aspect-ratio:4/3;margin-bottom:.85rem;
-    transition:filter .35s;
+  .kayit .yayin,.kayit .yil{font-family:var(--font-mono);font-size:var(--fs-label);line-height:1.4}
+  .kayit .yil{color:var(--metin-gri);text-align:right}
+  .kayit .baslik{font-size:1.15rem;font-weight:500;line-height:1.25;letter-spacing:-.01em;text-wrap:pretty;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+  .kayit .ok{font-weight:700;line-height:1;text-align:right;transition:transform .3s}
+  .gizli{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .press .baslik{font-size:clamp(1.4rem,2.35vw,2.4rem);line-height:1.12;letter-spacing:-.025em}
+  .kayit{position:relative}
+  @media (hover:hover) and (pointer:fine){
+    a.kayit:hover .baslik{transform:translateX(.7rem)}
+    a.kayit:hover .ok{transform:translate(3px,-3px)}
   }
-  .haber:hover .gorsel{filter:brightness(.96)}
-  .haber .ust-satir{
-    display:flex;justify-content:space-between;align-items:baseline;
-    font-family:var(--font-mono);
-    font-size:.7rem;font-weight:400;
-    padding-bottom:.55rem;margin-bottom:.55rem;
-    border-bottom:1px solid var(--cizgi);
+  a.kayit:focus-visible .baslik{transform:translateX(.7rem)}
+  @media (max-width:760px){
+    .kayit{grid-template-columns:minmax(0,1fr) auto 1.1rem;row-gap:.45rem;column-gap:.8rem;padding:1rem 0}
+    .kayit .baslik{grid-column:1/-1;grid-row:2}
+    .kayit .yil{grid-column:2}
+    .kayit .ok{grid-column:3}
   }
-  .haber .tarih{color:var(--metin-gri)}
-  .haber p{
-    font-size:var(--fs-body);line-height:1.6;color:var(--metin-gri);
-  }
-  .haber:hover .ust-satir{color:var(--tan)}
+  @media (prefers-reduced-motion: reduce){ .kayit .baslik,.kayit .ok{transition:none} }
 
   /* ---------- GIRIS ANIMASYONU ---------- */
   #introPerde{
@@ -799,7 +801,7 @@
 
   /* ---------- OZEL IMLEC ---------- */
   @media (hover:hover) and (pointer:fine){
-    .hero, .hero *, .is, .is *, .haber, .haber *{cursor:none}
+    .hero, .hero *, .is, .is *{cursor:none}
     #imlec{
       position:fixed;top:0;left:0;z-index:999;
       pointer-events:none;
@@ -861,7 +863,6 @@
     .dar{display:block}
     .is-grid{--kutu-h:calc((100vw - 2*var(--kenar)) * .5625)}
     .is-grid .hatlar i.kesik{display:none}
-    .press-grid{grid-template-columns:repeat(2, minmax(0,1fr))}
     /* Services: baslik ust satir, aciklama alta tam genislik */
     .hizmet{grid-template-columns:minmax(0,1fr)}
     .hizmet .aciklama{margin-top:.9rem}
@@ -952,7 +953,6 @@
     #logoSabit svg{width:calc(min(100vw - 2*var(--kenar) - 50px, 660px) * .95);transform:translateY(-9.7%)}
     .logo-lockup .g-slogan,.logo-lockup .g-yan{opacity:1 !important}
 
-    .press-grid{grid-template-columns:1fr}
     footer{flex-direction:column;align-items:flex-start}
 
     /* Sponsor logolari: mobilde 3 sutun grid; kapaliyken 2 sira (6 logo) gorunur */
@@ -1234,28 +1234,14 @@
   <div class="bolum-bas">
     <h2 class="bolum-ad" data-no="04" lang="en">Press</h2>    <a class="bolum-link" href="press.html" lang="en" aria-label="Read All"><span class="yazi" aria-hidden="true">Read All</span> <span class="ok" aria-hidden="true">&rarr;</span></a>
   </div>
-  <div class="press-grid">
-    <a class="haber" href="press-01.html">
-      <div class="gorsel"></div>
-      <div class="ust-satir"><span>Lorem Ipsum</span><span class="tarih">01.01.2026</span></div>
-      <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.</p>
-    </a>
-    <a class="haber" href="press-01.html">
-      <div class="gorsel"></div>
-      <div class="ust-satir"><span>Lorem Ipsum</span><span class="tarih">01.01.2026</span></div>
-      <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.</p>
-    </a>
-    <a class="haber" href="press-01.html">
-      <div class="gorsel"></div>
-      <div class="ust-satir"><span>Lorem Ipsum</span><span class="tarih">01.01.2026</span></div>
-      <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.</p>
-    </a>
-    <a class="haber" href="press-01.html">
-      <div class="gorsel"></div>
-      <div class="ust-satir"><span>Lorem Ipsum</span><span class="tarih">01.01.2026</span></div>
-      <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.</p>
-    </a>
-  </div>
+  <ul class="liste" lang="en">
+    <li><a class="kayit" href="https://vogue.com.tr/sanat/sanatci-kaan-tanhanin-ilk-kisisel-sergisi-vizor-sanatseverlerle-bulusuyor" target="_blank" rel="noopener"><span class="yayin">Vogue Türkiye</span><span class="baslik" lang="tr">Sanatçı Kaan Tanhan’ın İlk Kişisel Sergisi “Vizör”</span><span class="yil">2024</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
+    <li><a class="kayit" href="https://argonotlar.com/base-2023un-one-cikan-10-sanatcisi/" target="_blank" rel="noopener"><span class="yayin">Argonotlar</span><span class="baslik" lang="tr">BASE 2023’ün Öne Çıkan 10 Sanatçısı</span><span class="yil">2023</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
+    <li><a class="kayit" href="https://www.pikselbulten.com/posts/okudum-anladim-kabul-ediyorum" target="_blank" rel="noopener"><span class="yayin">Piksel.Bülten</span><span class="baslik" lang="tr">Okudum, Anladım, Kabul Ediyorum: Vizör</span><span class="yil">2024</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
+    <li><a class="kayit" href="https://artfulliving.com.tr/tr/sanat/gozetimin-golgesinde-gozetim-sanat-ve-alternatif-gelecek/30382" target="_blank" rel="noopener"><span class="yayin">Artful Living</span><span class="baslik" lang="tr">Gözetimin Gölgesinde: Gözetim, Sanat ve Alternatif Gelecek</span><span class="yil">2024</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
+    <li><a class="kayit" href="https://www.timeout.com/istanbul/tr/sanat/vizor" target="_blank" rel="noopener"><span class="yayin">Time Out</span><span class="baslik" lang="tr">Vizör</span><span class="yil">2024</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
+    <li><a class="kayit" href="https://t24.com.tr/kultur-sanat/esik-sergisi-istanbulda-sanatseverlerle-bulusuyor%2C1332503" target="_blank" rel="noopener"><span class="yayin">T24</span><span class="baslik" lang="tr">Eşik Sergisi İstanbul’da Sanatseverlerle Buluşuyor</span><span class="yil">2026</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
+  </ul>
 </section>
 
 <!-- ---------- FOOTER ---------- -->
@@ -1981,7 +1967,6 @@
     const bolgeler = [
       [document.querySelectorAll('.hero'),  'PLAY'],
       [document.querySelectorAll('.is'),    'EXPLORE'],
-      [document.querySelectorAll('.haber'), 'READ'],
     ];
     bolgeler.forEach(([eller, kelime])=>{
       eller.forEach(el=>{

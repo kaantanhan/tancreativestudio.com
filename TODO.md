@@ -6,7 +6,7 @@
 ---
 
 ## 🔴 0. ACİL — canlıda kırık
-- [ ] **press.html'de 3 kırık link**: `press-02.html`, `press-03.html`, `press-04.html` dosyaları **yok** ama press.html (satır 304/309/314) onlara link veriyor → tıklayan kullanıcı **404** alıyor.
+- [x] **press.html'de 3 kırık link**: `press-02.html`, `press-03.html`, `press-04.html` dosyaları **yok** ama press.html (satır 304/309/314) onlara link veriyor → tıklayan kullanıcı **404** alıyor.
       Seçenekler: (a) 3 sayfayı press-01 şablonundan üret, (b) gerçek içerik gelene kadar o kartların linkini kaldır.
 - [ ] Kök dizindeki `orks"#` (kazara oluşmuş) ve `.DS_Store` dosyalarını sil; `.gitignore`'a `.DS_Store` ekle.
 
@@ -28,9 +28,9 @@
 - [ ] Tüm projelerde **Credits** (Creative Direction / Design / Development / Motion / Photography) — şu an "—"
 
 **Press**
-- [ ] press-01 + press.html kartlarındaki **Lorem ipsum** → gerçek içerik
+- [x] press-01 + press.html kartlarındaki **Lorem ipsum** → gerçek içerik
 - [ ] Press görselleri (boş gri `.ph` kutuları)
-- [ ] index.html'deki press kartları da lorem — gerçek başlık/kaynak/özet
+- [x] index.html'deki press kartları da lorem — gerçek başlık/kaynak/özet
 
 **Kart kapakları**
 - [ ] work-03…09 kartları (index + works placeholder'ları) → kapak görseli/videosu
