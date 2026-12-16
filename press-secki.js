@@ -33,6 +33,9 @@
       {"id": "S06", "publisher": "T24", "title": "Eşik Sergisi İstanbul’da Sanatseverlerle Buluşuyor", "year": 2026, "url": "https://t24.com.tr/kultur-sanat/esik-sergisi-istanbulda-sanatseverlerle-bulusuyor%2C1332503", "published": null},
       {"id": "A04", "publisher": "Sanat Okur", "title": "Eşik Mardin’deki İlk Gösteriminin Ardından İstanbul’da", "year": 2026, "url": "https://sanatokur.com/esik-mardindeki-ilk-gosteriminin-ardindan-istanbulda/", "published": null},
       {"id": "P02", "publisher": "Akbank Sanat", "title": "Niyetler II — Sergi Kataloğu", "year": 2024, "url": "https://www.akbanksanat.com/content/file/aksanat.2024.0037niyetler2sergisikatalogv4_web.pdf#page=6", "published": null},
+      {"id": "N1", "publisher": "BASE İstanbul", "title": "Inline — Baselected 2024", "year": 2024, "url": "https://www.base.ist/eser/inline/", "published": null, "order": "2024-11-28"},
+      {"id": "N3", "publisher": "Galeri/Miz", "title": "Artweeks Istanbul 2024", "year": 2024, "url": "https://galerimiz.com/fuarlar/", "published": null, "order": "2024-10-01"},
+      {"id": "N2", "publisher": "Unlimited", "title": "Artweeks Istanbul X — Sanatçı Listesi", "year": 2024, "url": "https://www.unlimitedrag.com/_files/ugd/9c95f9_bce2265273b543afb332e116a5345ded.pdf#page=14", "published": null, "order": "2024-09-26"},
       {"id": "A12", "publisher": "Milliyet Sanat", "title": "Canlandıranlar Festivali İstanbul’u Büyülemeye Geliyor", "year": 2024, "url": "https://www.milliyetsanat.com/haberler/diger/canlandiranlar-festivali-istanbul-u-buyulemeye-geliyor/17367", "published": "2024-10-07"},
       {"id": "S05", "publisher": "Time Out", "title": "Vizör", "year": 2024, "url": "https://www.timeout.com/istanbul/tr/sanat/vizor", "published": "2024-06-10"},
       {"id": "S04", "publisher": "Artful Living", "title": "Gözetimin Gölgesinde: Gözetim, Sanat ve Alternatif Gelecek", "year": 2024, "url": "https://artfulliving.com.tr/tr/sanat/gozetimin-golgesinde-gozetim-sanat-ve-alternatif-gelecek/30382", "published": "2024-06-04"},
@@ -119,12 +122,13 @@
 
   // All Press: once secilenler (selected sirasiyla), sonra kalanlar yeniden eskiye.
   // Yil azalan, yil icinde published azalan; tarihsiz kayit yilinin sonunda
+  // "order": yayin gunu yazmayan sayfada yaklasik siralama tarihi (etkinlik / dosya tarihi)
   // (sort kararlidir: tarihsizlerin kendi arasindaki sirasi korunur)
   const tum = document.getElementById('tum');
   if(!tum) return;
   const secim = veri.selected.map(s=>bul.get(s.id)).filter(Boolean);
   const kalan = veri.articles.filter(a=>!secim.includes(a)).sort((x, y)=>
-    y.year - x.year || (y.published || '').localeCompare(x.published || '')
+    y.year - x.year || (y.published || y.order || '').localeCompare(x.published || x.order || '')
   );
   secim.concat(kalan).forEach(a=>{
     const satir = kap(a, 'kayit');
