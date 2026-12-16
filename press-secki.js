@@ -17,7 +17,7 @@
       "S01": {"src": "images/press-vizor-vogue.jpg", "w": 1420, "h": 986},
       "S04": {"src": "images/press-vizor-artful.jpg", "w": 1800, "h": 1200},
       "S02": {"src": "images/press-base-2023.jpg", "w": 1800, "h": 1200},
-      "S06": [{"src": "images/press-esik-1.jpg", "w": 1138, "h": 1138}, {"src": "images/press-esik-2.jpg", "w": 1134, "h": 1134}],
+      "S06": {"src": "images/press-esik.jpg", "w": 1104, "h": 1104},
       "P02": {"src": "images/press-niyetler-2.jpg", "w": 1125, "h": 1125},
       "S03": {"src": "images/press-vizor-piksel.jpg", "w": 1500, "h": 841}
     },
