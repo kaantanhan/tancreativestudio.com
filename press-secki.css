@@ -1,0 +1,53 @@
+/* Secili basin haberleri: press.html ve index.html ortak kullanir (veri: press-secki.js).
+   3 esit sutun, farkli kapak oranlari. Alt siradaki haber, ustundeki kapagin kisaligi
+   kadar yukari cekilir: kademeli dizilim. Sinif adlari pk- ile baslar ki ana sayfadaki
+   proje kartlariyla (.is) karismasin. Degistirince html'lerdeki ?v= sayisini artir. */
+.pk-secki{--g:clamp(1.6rem,2.2vw,2.6rem);position:relative}
+.pk-hat{position:absolute;inset:0;pointer-events:none;z-index:0}
+.pk-hat i{position:absolute;top:0;bottom:0;width:1px;background:rgba(11,11,11,.1)}
+.pk-hat i:first-child{left:calc((100% + var(--g)) / 3 - var(--g) / 2)}
+.pk-hat i:last-child{left:calc((100% + var(--g)) / 3 * 2 - var(--g) / 2)}
+.pk-grid{
+  --w:calc((100vw - 2*var(--kenar) - 2*var(--g)) / 3);   /* sutun eni */
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:repeat(3, minmax(0,1fr));align-items:start;
+  gap:clamp(2.6rem,3.6vw,4rem) var(--g);
+}
+.pk{position:relative;display:block;text-decoration:none;color:inherit}
+.pk:focus-visible{outline:2px solid var(--siyah);outline-offset:4px}
+.pk-kutu{position:relative;display:block;width:100%;aspect-ratio:16/9;background:var(--tgri);overflow:hidden}
+.pk:nth-child(6n+2) .pk-kutu,.pk:nth-child(6n+4) .pk-kutu,.pk:nth-child(6n+5) .pk-kutu,.pk:nth-child(6n+6) .pk-kutu{aspect-ratio:1/1}
+.pk:nth-child(6n+3) .pk-kutu{aspect-ratio:3/2}
+.pk:nth-child(6n+4){margin-top:calc(var(--w) * -.4375)}
+.pk:nth-child(6n+6){margin-top:calc(var(--w) * -.3333)}
+.pk-kutu img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+/* Donen kapak: yeni gorsel eskisinin ustunde belirir, arada zemin gorunmez */
+.pk-donen img{opacity:0;z-index:0;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity 0s .8s}
+.pk-donen img.etkin{opacity:1;z-index:1;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .8s ease}
+/* Yayin adi one cikar, haber basligi altinda kucuk kalir */
+.pk-kunye{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:.9rem}
+.pk-yayin{font-size:clamp(1.3rem,1.75vw,1.8rem);font-weight:500;letter-spacing:-.02em;line-height:1.15;transition:color .3s}
+.pk-yil{font-family:var(--font-mono);font-size:var(--fs-label);line-height:1.4;color:var(--metin-gri)}
+.pk-baslik{display:block;margin-top:.35rem;font-size:var(--fs-body);line-height:1.4;color:var(--metin-gri);text-wrap:pretty}
+.pk-gizli{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Haber sayfasina gider isareti: yalniz baglantisi olan kayitta, hep gorunur */
+a.pk .pk-yayin::after,a.kayit .yayin::after{
+  content:"";display:inline-block;width:.58em;height:.58em;margin-left:.42em;vertical-align:.06em;
+  background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M7%203H21V17H17V9.83L5.83%2021L3%2018.17L14.17%207H7Z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M7%203H21V17H17V9.83L5.83%2021L3%2018.17L14.17%207H7Z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;
+  transition:transform .3s cubic-bezier(.2,.7,.2,1);
+}
+@media (hover:hover) and (pointer:fine){
+  a.pk:hover .pk-kutu img{transform:scale(1.04)}
+  a.pk:hover .pk-yayin{color:var(--tan)}
+  a.pk:hover .pk-yayin::after,a.kayit:hover .yayin::after{transform:translate(.16em,-.16em)}
+}
+@media (max-width:900px){
+  .pk-grid{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .pk:nth-child(n){margin-top:0}
+  .pk:nth-child(n) .pk-kutu{aspect-ratio:16/9}
+  .pk:nth-child(6n+5) .pk-kutu,.pk:nth-child(6n+6) .pk-kutu{aspect-ratio:1/1}
+  .pk-hat{display:none}
+}
+@media (max-width:560px){ .pk-grid{grid-template-columns:minmax(0,1fr);row-gap:2.4rem} }
+@media (prefers-reduced-motion: reduce){ .pk-kutu img,.pk-donen img.etkin,.pk-yayin::after,.yayin::after{transition:none !important} }
