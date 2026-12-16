@@ -223,7 +223,7 @@
   /* Sabit logonun arkasini kapatir: satirlar logoyla cakismaz */
   .ust-maske{position:sticky;top:0;z-index:10;height:68px;background:var(--zemin);margin:0 calc(var(--kenar) * -1)}
   /* Acilis: baslik solda, sayfa cumlesi son kart sutununa hizali; ilk satirlari ayni cizgide */
-  .bas{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));column-gap:var(--g);align-items:baseline;margin-bottom:clamp(1.6rem,3vw,2.8rem)}
+  .bas{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));column-gap:var(--g);align-items:center;margin-bottom:clamp(1.6rem,3vw,2.8rem)}
   .bas h2{grid-column:1/3}
   .cumle{grid-column:3;font-size:clamp(1rem,1.2vw,1.2rem);line-height:1.45;text-wrap:pretty}
   .basin section{padding-top:clamp(4rem,8vw,8rem)}
@@ -233,25 +233,32 @@
   .gizli{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .basin a:focus-visible{outline:2px solid var(--siyah);outline-offset:4px}
 
-  /* Selected Press: 3 esit sutun; kutu, Works'teki genis proje kutusunun yarisi (16:9) */
+  /* Selected Press: 3 esit sutun, kapak oranlari farkli (16:9, 1:1, 5:4).
+     Alt siradaki haber, ustundeki kapagin kisaligi kadar yukari cekilir: kademeli dizilim */
   .secki{position:relative}
   .hatlar{position:absolute;inset:0;pointer-events:none;z-index:0}
-  .hatlar i{position:absolute;top:0;bottom:0;width:1px;background:rgba(11,11,11,.08)}
-  .h-0{left:0}.h-33{left:calc((100% + var(--g)) / 3)}.h-66{left:calc((100% + var(--g)) / 3 * 2)}.h-100{right:0}
+  .hatlar i{position:absolute;top:0;bottom:0;width:1px;background:rgba(11,11,11,.1)}
+  .h-33{left:calc((100% + var(--g)) / 3 - var(--g) / 2)}.h-66{left:calc((100% + var(--g)) / 3 * 2 - var(--g) / 2)}
   .is-grid{
+    --w:calc((100vw - 2*var(--kenar) - 2*var(--g)) / 3);   /* sutun eni */
     position:relative;z-index:1;
-    display:grid;grid-template-columns:repeat(3, minmax(0,1fr));
-    gap:clamp(2.8rem,4.2vw,4.6rem) var(--g);
+    display:grid;grid-template-columns:repeat(3, minmax(0,1fr));align-items:start;
+    gap:clamp(2.6rem,3.6vw,4rem) var(--g);
   }
+  .is:nth-child(6n+2) .gorsel{aspect-ratio:1/1}
+  .is:nth-child(6n+3) .gorsel{aspect-ratio:5/4}
+  .is:nth-child(6n+4){margin-top:calc(var(--w) * -.4375)}
+  .is:nth-child(6n+6){margin-top:calc(var(--w) * -.2)}
   .is{position:relative;display:block;text-decoration:none;color:inherit}
   .is .gorsel{position:relative;display:block;width:100%;aspect-ratio:16/9;background:var(--tgri);overflow:hidden}
   .is .gorsel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
   .is .kunye{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:1rem;font-family:var(--font-mono);font-size:var(--fs-label);line-height:1.4}
   .is .yil,.kayit .yil{color:var(--metin-gri)}
   .is > .baslik{display:block;margin-top:.35rem;font-size:clamp(1.1rem,1.45vw,1.5rem);font-weight:500;letter-spacing:-.015em;line-height:1.2;text-wrap:pretty;transition:color .3s}
-  /* Kapagi olmayan haber: temsili gorsel yok, baslik kutunun icinde durur */
-  .is.metin .gorsel{display:flex;align-items:flex-end;padding:clamp(1rem,1.3vw,1.4rem)}
-  .is.metin .baslik{font-size:clamp(1.35rem,1.8vw,1.9rem);font-weight:500;letter-spacing:-.025em;line-height:1.1;text-wrap:balance;transition:color .3s}
+  /* Kapagi olmayan haber: kutu yok, baslik buyur */
+  .is.metin{border-top:1px solid var(--siyah)}
+  .is.metin .kunye{margin-top:.8rem}
+  .is.metin .baslik{margin-top:.9rem;font-size:clamp(1.4rem,2vw,2.1rem);letter-spacing:-.025em;line-height:1.1}
 
   /* All Press: tek kesintisiz liste, yil en sagda */
   .liste{list-style:none;border-top:1px solid #D2D0CB}
@@ -267,12 +274,13 @@
   @media (hover:hover) and (pointer:fine){
     a.is:hover .gorsel img{transform:scale(1.04)}
     a.is:hover .baslik{color:var(--tan)}
-    a.is.metin:hover .baslik{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
     a.kayit:hover .baslik{transform:translateX(.7rem)}
   }
   @media (max-width:900px){
     .is-grid{grid-template-columns:repeat(2, minmax(0,1fr))}
-    .h-33,.h-66{display:none}
+    .is:nth-child(n){margin-top:0}
+    .is:nth-child(n) .gorsel{aspect-ratio:16/9}
+    .hatlar{display:none}
     .bas{grid-template-columns:repeat(2, minmax(0,1fr))}
     .bas h2{grid-column:1}
     .cumle{grid-column:2}
@@ -347,7 +355,7 @@
       <p class="cumle" data-en lang="en">A collection of press features, articles and reviews.</p>
     </div>
     <div class="secki">
-      <div class="hatlar" aria-hidden="true"><i class="h-0"></i><i class="h-33"></i><i class="h-66"></i><i class="h-100"></i></div>
+      <div class="hatlar" aria-hidden="true"><i class="h-33"></i><i class="h-66"></i></div>
       <div class="is-grid" id="secili"></div>
     </div>
   </section>
@@ -370,7 +378,7 @@
   ],
   "covers": {
     "S01": {"src": "images/press-vizor-1.jpg", "w": 1800, "h": 1048},
-    "S04": {"src": "images/press-vizor-2.jpg", "w": 1200, "h": 1400},
+    "S04": {"src": "images/press-vizor-2.jpg?2", "w": 1200, "h": 1200},
     "S03": {"src": "images/press-vizor-3.jpg", "w": 1200, "h": 1400}
   },
   "articles": [
@@ -424,16 +432,15 @@
       if(!a) return;
       const k = veri.covers[a.id];
       const kart = kap(a, 'is' + (k ? '' : ' metin'));
-      const kutu = el('span', 'gorsel');
       if(k){
+        const kutu = el('span', 'gorsel');
         const im = el('img');
         im.alt = ''; im.width = k.w; im.height = k.h; im.src = k.src;
-        kutu.append(im);
-      } else kutu.append(baslik(a));          // kapak yok: baslik kutunun icinde
+        kutu.append(im); kart.append(kutu);
+      }
       const ust = el('span', 'kunye');
       ust.append(el('span', '', a.publisher), el('span', 'yil', a.year));
-      kart.append(kutu, ust);
-      if(k) kart.append(baslik(a));
+      kart.append(ust, baslik(a));
       secili.append(bitir(kart));
     });
 
