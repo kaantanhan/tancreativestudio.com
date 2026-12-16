@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Press — TAN</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230B0B0B'/%3E%3Ctext x='50' y='72' font-family='Arial,sans-serif' font-size='74' font-weight='800' text-anchor='middle' fill='%23fff'%3ET%3C/text%3E%3C/svg%3E">
-<meta name="description" content="Press, exhibitions and publications featuring the work of Kaan Tanhan, Founder &amp; Director of TAN.">
+<meta name="description" content="Press featuring the work of Kaan Tanhan, Founder &amp; Director of TAN.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -179,13 +179,6 @@
   footer a:hover{color:var(--tan)}
   footer .buyuk{text-transform:uppercase}
 
-  /* ---------- SCROLL REVEAL ---------- */
-  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
-  .reveal.gorunur{opacity:1;transform:none}
-  @media (prefers-reduced-motion: reduce){
-    .reveal{opacity:1;transform:none;transition:none}
-  }
-
   /* ---------- RESPONSIVE ---------- */
   @media (max-width: 560px){
     /* Mobil header: TAN solda + hamburger sagda; linkler acilir panelde */
@@ -231,67 +224,69 @@
   .ust-maske{position:sticky;top:0;z-index:10;height:68px;background:var(--zemin);margin:0 calc(var(--kenar) * -1)}
   .cumle{max-width:24em;font-size:clamp(1.55rem,3.05vw,3.1rem);line-height:1.14;letter-spacing:-.025em;font-weight:500;text-wrap:pretty;padding:clamp(2.2rem,5vw,4.6rem) 0 0}
   .basin section{padding-top:clamp(4rem,8vw,8rem)}
-  .basin h2{font-size:clamp(2rem,3.4vw,3.4rem);font-weight:500;line-height:1;letter-spacing:-.035em;text-wrap:balance}
-  .secili h2,.yayinlar h2{margin-bottom:clamp(1.6rem,3vw,2.8rem)}
-  .secili .kayit{padding:clamp(1.1rem,1.7vw,1.7rem) 0}
+  .basin h2{font-size:clamp(2rem,3.4vw,3.4rem);font-weight:500;line-height:1;letter-spacing:-.035em;margin-bottom:clamp(1.6rem,3vw,2.8rem)}
+  .gizli{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .basin a:focus-visible{outline:2px solid var(--siyah);outline-offset:4px}
+
+  /* Selected Press: Works sayfasindaki proje kartlarinin olculeri (works.html) */
+  .secki{position:relative}
+  .hatlar{position:absolute;inset:0;pointer-events:none;z-index:0}
+  .hatlar i{position:absolute;top:0;bottom:0;width:1px;background:rgba(11,11,11,.08)}
+  .hatlar i.kesik{background:repeating-linear-gradient(180deg, rgba(11,11,11,.11) 0 3px, transparent 3px 9px)}
+  .h-0{left:0}.h-33{left:33.333%}.h-66{left:66.667%}.h-100{left:auto;right:0}
+  .h-16{left:16.667%}.h-50{left:50%}.h-83{left:83.333%}
+  .is-grid{
+    --oluk:clamp(.8rem,1.1vw,1.3rem);
+    --kutu-h:calc((100vw - 2*var(--kenar)) * .375);
+    position:relative;z-index:1;
+    display:grid;grid-template-columns:repeat(6, minmax(0,1fr));
+    row-gap:clamp(4.5rem,7vw,8rem);
+  }
+  .is{position:relative;display:block;text-decoration:none;color:inherit}
+  .is .gorsel{position:relative;display:block;width:100%;height:var(--kutu-h);background:var(--tgri);overflow:hidden}
+  .is .gorsel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .is .kunye{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:1rem;font-family:var(--font-mono);font-size:var(--fs-label);line-height:1.4}
+  .is .yil,.kayit .yil{color:var(--metin-gri)}
+  .is > .baslik{display:block;margin-top:.35rem;font-size:clamp(1.1rem,1.45vw,1.5rem);font-weight:500;letter-spacing:-.015em;line-height:1.2;text-wrap:pretty;transition:color .3s}
+  /* Kapagi olmayan haber: temsili gorsel yok, baslik kutunun icinde durur */
+  .is.metin .gorsel{display:flex;align-items:flex-end;padding:clamp(1.1rem,1.8vw,1.9rem)}
+  .is.metin .baslik{font-size:clamp(1.5rem,2.9vw,3rem);font-weight:500;letter-spacing:-.03em;line-height:1.08;text-wrap:balance;transition:color .3s}
+  /* Satirlar cift: genis (2/3) + dar (1/3), sonra tersi */
+  .is:nth-child(4n+1){grid-column:1/5;padding-right:calc(var(--oluk)*2)}
+  .is:nth-child(4n+2){grid-column:5/7}
+  .is:nth-child(4n+3){grid-column:1/3;padding-right:calc(var(--oluk)*2)}
+  .is:nth-child(4n+4){grid-column:3/7}
+  .is.metin:nth-child(4n+2) .baslik,.is.metin:nth-child(4n+3) .baslik{font-size:clamp(1.5rem,2.1vw,2.2rem)}
+
+  /* All Press: tek kesintisiz liste, yil en sagda */
   .liste{list-style:none;border-top:1px solid #D2D0CB}
   .kayit{
-    display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr) 3.2rem 1.4rem;
+    position:relative;
+    display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr) 3.2rem;
     column-gap:clamp(1rem,2vw,2rem);align-items:baseline;
     padding:1.05rem 0;border-bottom:1px solid #D2D0CB;color:inherit;text-decoration:none;
   }
   .kayit .yayin,.kayit .yil{font-family:var(--font-mono);font-size:var(--fs-label);line-height:1.4}
-  .kayit .yil{color:var(--metin-gri);text-align:right}
+  .kayit .yil{text-align:right}
   .kayit .baslik{font-size:1.15rem;font-weight:500;line-height:1.25;letter-spacing:-.01em;text-wrap:pretty;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
-  .kayit .ok{font-weight:700;line-height:1;text-align:right;transition:transform .3s}
-  .gizli{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .secili .baslik{font-size:clamp(1.4rem,2.35vw,2.4rem);line-height:1.12;letter-spacing:-.025em}
-  .kayit{position:relative}
   @media (hover:hover) and (pointer:fine){
+    a.is:hover .gorsel img{transform:scale(1.04)}
+    a.is:hover .baslik{color:var(--tan)}
+    a.is.metin:hover .baslik{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
     a.kayit:hover .baslik{transform:translateX(.7rem)}
-    a.kayit:hover .ok{transform:translate(3px,-3px)}
   }
-  a.kayit:focus-visible .baslik{transform:translateX(.7rem)}
-  @media (max-width:760px){
-    .kayit{grid-template-columns:minmax(0,1fr) auto 1.1rem;row-gap:.45rem;column-gap:.8rem;padding:1rem 0}
-    .kayit .baslik{grid-column:1/-1;grid-row:2}
-    .kayit .yil{grid-column:2}
-    .kayit .ok{grid-column:3}
+  @media (max-width:900px){
+    .is-grid{row-gap:3.2rem;--kutu-h:calc((100vw - 2*var(--kenar)) * .5625)}
+    .is-grid > .is:nth-child(n){grid-column:1/-1;padding:0}
+    .hatlar i.kesik{display:none}
   }
-  @media (prefers-reduced-motion: reduce){ .kayit .baslik,.kayit .ok{transition:none} }
-  .tur{font-family:var(--font-mono);font-size:var(--fs-micro);line-height:1;border:1px solid currentColor;padding:.12rem .3rem;margin-left:.45rem}
-  .ikili{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:2rem clamp(2rem,5vw,5rem);align-items:start}
-  .yan{position:sticky;top:92px}
-  .filtreler{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;margin-top:1.8rem}
-  .filtreler button{
-    font:500 1rem/1.2 var(--font);color:var(--metin-gri);background:none;border:0;border-radius:0;
-    padding:.4rem 0;cursor:pointer;display:flex;align-items:center;transition:color .25s;
-  }
-  .filtreler button::before{content:"";width:0;height:.62rem;background:var(--siyah);transition:width .3s cubic-bezier(.2,.7,.2,1),margin .3s}
-  .filtreler button:hover,.filtreler button[aria-pressed="true"]{color:var(--siyah)}
-  .filtreler button[aria-pressed="true"]::before{width:.62rem;margin-right:.6rem}
-  #arsiv li[hidden]{display:none}
-
-  .raf{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2.4rem 1.6rem}
-  .eser{position:relative;display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit}
-  .kapak{display:flex;align-items:flex-end;aspect-ratio:1/1.415;margin-bottom:1rem}
-  .kapak img{width:auto;height:auto;max-width:100%;max-height:100%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-  .eser .baslik{font-size:var(--fs-body);font-weight:500;line-height:1.3;margin-bottom:.8rem}
-  .eser.metin .baslik{font-size:var(--fs-h3);line-height:1.15;letter-spacing:-.01em}   /* kapagi olmayan kayit: baslik tasir */
-  .eser .alt{display:flex;align-items:center;margin-top:auto;padding-top:.6rem;border-top:1px solid #D2D0CB;font-family:var(--font-mono);font-size:var(--fs-label);line-height:1.4}
-  .eser .alt .yil{margin-left:auto;color:var(--metin-gri)}
-  @media (hover:hover) and (pointer:fine){ a.eser:hover .kapak img{transform:translateY(-6px)} a.eser.metin:hover .baslik{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em} }
-  @media (max-width:1000px){ .raf{grid-template-columns:repeat(3,minmax(0,1fr))} }
   @media (max-width:760px){
     .ust-maske{height:62px}
-    .ikili{grid-template-columns:minmax(0,1fr)}
-    .yan{position:static}
-    .filtreler{flex-direction:row;flex-wrap:wrap;gap:.2rem 1.2rem;margin-top:1.2rem}
-    .filtreler button{min-height:44px}
-    .raf{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.2rem 1.2rem}
-    .kapak{aspect-ratio:auto}
+    .kayit{grid-template-columns:minmax(0,1fr) 3.2rem;row-gap:.4rem;column-gap:.8rem;padding:1rem 0}
+    .kayit .yayin,.kayit .baslik{grid-column:1}
+    .kayit .yil{grid-column:2;grid-row:1}
   }
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .kapak img,.filtreler button::before{transition:none} }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .is .gorsel img,.kayit .baslik{transition:none} }
 </style>
 </head>
 <body>
@@ -336,79 +331,119 @@
   <h1 lang="en">Press</h1>
 </header>
 
-<!-- ---------- PRESS: Kaan Tanhan'in basin ve yayin gecmisi (33 kayit) ---------- -->
+<!-- ---------- PRESS: Kaan Tanhan'in basin gecmisi ----------
+     Iki bolum de asagidaki tek veriden beslenir. Seckiyi degistirmek icin yalniz
+     "selected" dizisini duzenle; kapagi olan haber "covers"tan gorselini alir,
+     olmayan metin kart olur. "published" yalniz siralama icindir, ekranda gorunmez. -->
 <main class="basin" lang="en">
   <div class="ust-maske" aria-hidden="true"></div>
+  <p class="cumle">Press featuring the work of Kaan Tanhan, Founder &amp; Director of TAN.</p>
 
-  <p class="cumle reveal">Press, exhibitions and publications featuring the work of Kaan Tanhan, Founder &amp; Director of TAN.</p>
-
-  <section class="secili" aria-labelledby="b-secili">
+  <section aria-labelledby="b-secili">
     <h2 id="b-secili">Selected Press</h2>
-    <ul class="liste reveal">
-      <li><a class="kayit" href="https://vogue.com.tr/sanat/sanatci-kaan-tanhanin-ilk-kisisel-sergisi-vizor-sanatseverlerle-bulusuyor" target="_blank" rel="noopener"><span class="yayin">Vogue Türkiye</span><span class="baslik" lang="tr">Sanatçı Kaan Tanhan’ın İlk Kişisel Sergisi “Vizör”</span><span class="yil">2024</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li><a class="kayit" href="https://argonotlar.com/base-2023un-one-cikan-10-sanatcisi/" target="_blank" rel="noopener"><span class="yayin">Argonotlar</span><span class="baslik" lang="tr">BASE 2023’ün Öne Çıkan 10 Sanatçısı</span><span class="yil">2023</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li><a class="kayit" href="https://www.pikselbulten.com/posts/okudum-anladim-kabul-ediyorum" target="_blank" rel="noopener"><span class="yayin">Piksel.Bülten</span><span class="baslik" lang="tr">Okudum, Anladım, Kabul Ediyorum: Vizör</span><span class="yil">2024</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li><a class="kayit" href="https://artfulliving.com.tr/tr/sanat/gozetimin-golgesinde-gozetim-sanat-ve-alternatif-gelecek/30382" target="_blank" rel="noopener"><span class="yayin">Artful Living</span><span class="baslik" lang="tr">Gözetimin Gölgesinde: Gözetim, Sanat ve Alternatif Gelecek</span><span class="yil">2024</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li><a class="kayit" href="https://www.timeout.com/istanbul/tr/sanat/vizor" target="_blank" rel="noopener"><span class="yayin">Time Out</span><span class="baslik" lang="tr">Vizör</span><span class="yil">2024</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li><a class="kayit" href="https://t24.com.tr/kultur-sanat/esik-sergisi-istanbulda-sanatseverlerle-bulusuyor%2C1332503" target="_blank" rel="noopener"><span class="yayin">T24</span><span class="baslik" lang="tr">Eşik Sergisi İstanbul’da Sanatseverlerle Buluşuyor</span><span class="yil">2026</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
-    </ul>
-  </section>
-
-  <section class="ikili" aria-labelledby="b-arsiv">
-    <div class="yan">
-      <h2 id="b-arsiv">Press Archive</h2>
-      <div class="filtreler" role="group" aria-label="Filter press archive">
-        <button type="button" data-filtre="All" aria-pressed="true">All</button>
-        <button type="button" data-filtre="Features &amp; Reviews" aria-pressed="false">Features &amp; Reviews</button>
-        <button type="button" data-filtre="Exhibitions" aria-pressed="false">Exhibitions</button>
-        <button type="button" data-filtre="Talks &amp; Events" aria-pressed="false">Talks &amp; Events</button>
-        <button type="button" data-filtre="Awards" aria-pressed="false">Awards</button>
-      </div>
-      <p class="gizli" id="arsivDurum" role="status"></p>
+    <div class="secki">
+      <div class="hatlar" aria-hidden="true"><i class="h-0"></i><i class="h-16 kesik"></i><i class="h-33"></i><i class="h-50 kesik"></i><i class="h-66"></i><i class="h-83 kesik"></i><i class="h-100"></i></div>
+      <div class="is-grid" id="secili"></div>
     </div>
-    <ul class="liste" id="arsiv">
-      <li data-tur="Features &amp; Reviews"><a class="kayit" href="https://www.artfulliving.com.tr/sanat/gecmis-ile-gelecek-arasinda-esik-sergisi-i-35096" target="_blank" rel="noopener"><span class="yayin">Artful Living</span><span class="baslik" lang="tr">Geçmiş ile Gelecek Arasında: Eşik Sergisi</span><span class="yil">2026</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li data-tur="Exhibitions"><a class="kayit" href="https://www.artfulliving.com.tr/gundem/esik-sergisi-mardinden-sonra-istanbulda-i-35004" target="_blank" rel="noopener"><span class="yayin">Artful Living</span><span class="baslik" lang="tr">Eşik Sergisi Mardin’den Sonra İstanbul’da</span><span class="yil">2026</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li data-tur="Exhibitions"><a class="kayit" href="https://www.artfulliving.com.tr/gundem/galeri-miz-esik-sergisiyle-mardin-meyman-sanatevinde-i-34818" target="_blank" rel="noopener"><span class="yayin">Artful Living</span><span class="baslik" lang="tr">Galeri/Miz, Eşik Sergisiyle Mardin Meyman Sanatevi’nde</span><span class="yil">2026</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li data-tur="Exhibitions"><a class="kayit" href="https://sanatokur.com/esik-mardindeki-ilk-gosteriminin-ardindan-istanbulda/" target="_blank" rel="noopener"><span class="yayin">Sanat Okur</span><span class="baslik" lang="tr">Eşik Mardin’deki İlk Gösteriminin Ardından İstanbul’da</span><span class="yil">2026</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li data-tur="Exhibitions"><a class="kayit" href="https://www.arttv.com.tr/amp/sergiler/diger/esik-galeri-miz" target="_blank" rel="noopener"><span class="yayin">ArtTV</span><span class="baslik" lang="tr">Eşik — Galeri/Miz</span><span class="yil">2026</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li data-tur="Exhibitions"><a class="kayit" href="https://www.alem.com.tr/sergiler/temmuz-2026da-kacirilmamasi-gereken-sergiler-1087820" target="_blank" rel="noopener"><span class="yayin">Alem</span><span class="baslik" lang="tr">Temmuz 2026’da Kaçırılmaması Gereken Sergiler</span><span class="yil">2026</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li data-tur="Exhibitions"><a class="kayit" href="https://kultur.istanbul/ne-var-ne-yok-81/" target="_blank" rel="noopener"><span class="yayin">Kültür İstanbul</span><span class="baslik" lang="tr">Ne Var Ne Yok?</span><span class="yil">2026</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li data-tur="Talks &amp; Events"><a class="kayit" href="https://sanattasarimgazetesi.com/?p=88027" target="_blank" rel="noopener"><span class="yayin">Sanat Tasarım Gazetesi</span><span class="baslik" lang="tr">Mekânsal Akıl Yürütmeler: Yaratıcı Eğitimde Disiplinlerarası Yaklaşımlar</span><span class="yil">2026</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li data-tur="Exhibitions"><a class="kayit" href="https://sanatokur.com/kaan-tanhanin-ilk-kisisel-sergisi-vizor-galeri-mizde/" target="_blank" rel="noopener"><span class="yayin">Sanat Okur</span><span class="baslik" lang="tr">Kaan Tanhan’ın İlk Kişisel Sergisi “Vizör” Galeri/Miz’de</span><span class="yil">2024</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li data-tur="Exhibitions"><a class="kayit" href="https://www.arttv.com.tr/sergiler/diger/kaan-tanhan-vizor-galerimiz" target="_blank" rel="noopener"><span class="yayin">ArtTV</span><span class="baslik" lang="tr">Kaan Tanhan — Vizör — Galeri/Miz</span><span class="yil">2024</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li data-tur="Exhibitions"><a class="kayit" href="https://www.artfulliving.com.tr/gundem/kaan-tanhanin-ilk-sergisi-vizor-galeri-mizde-i-30208" target="_blank" rel="noopener"><span class="yayin">Artful Living</span><span class="baslik" lang="tr">Kaan Tanhan’ın İlk Sergisi “Vizör” Galeri/Miz’de</span><span class="yil">2024</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li data-tur="Talks &amp; Events"><a class="kayit" href="https://www.milliyetsanat.com/haberler/diger/canlandiranlar-festivali-istanbul-u-buyulemeye-geliyor/17367" target="_blank" rel="noopener"><span class="yayin">Milliyet Sanat</span><span class="baslik" lang="tr">Canlandıranlar Festivali İstanbul’u Büyülemeye Geliyor</span><span class="yil">2024</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li data-tur="Talks &amp; Events"><a class="kayit" href="https://www.gazetekadikoy.com.tr/kultur-sanat/yasasin-animasyon" target="_blank" rel="noopener"><span class="yayin">Gazete Kadıköy</span><span class="baslik" lang="tr">Yaşasın Animasyon</span><span class="yil">2023</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li data-tur="Exhibitions"><a class="kayit" href="https://www.mimarizm.com/etkinlikler/sergiler/42-grafik-tasarim-sergisi-acildi_136408" target="_blank" rel="noopener"><span class="yayin">Mimarizm</span><span class="baslik" lang="tr">42. Grafik Tasarım Sergisi Açıldı</span><span class="yil">2023</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li data-tur="Awards"><a class="kayit" href="https://tr.linkedin.com/posts/gmk---grafik-tasar%C4%B1mc%C4%B1lar-meslek-kurulu%C5%9Fu_42-grafik-tasar%C4%B1m-sergisi-en-i%CC%87yi-%C3%B6%C4%9Frenci-mezuniyet-activity-7148994786404847616-trT5" target="_blank" rel="noopener"><span class="yayin">GMK</span><span class="baslik" lang="tr">En İyi Öğrenci — Mezuniyet Projesi Ödülleri</span><span class="yil">2023</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li data-tur="Talks &amp; Events"><a class="kayit" href="https://www.indyturk.com/node/564321/k%C3%BClt%C3%BCr/ev-sinemas%C4%B1ndan-vizyona-bu-hafta-alt%C4%B1n-portakala-damgas%C4%B1n%C4%B1-vuran-bir-film-fareli" target="_blank" rel="noopener"><span class="yayin">Independent Türkçe</span><span class="baslik" lang="tr">Sinema ve Festival Gündemi</span><span class="yil">2022</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
-    </ul>
   </section>
 
-  <section class="yayinlar" aria-labelledby="b-yayin">
-    <h2 id="b-yayin">Catalogues &amp; Publications</h2>
-    <ul class="raf reveal">
-      <li><a class="eser metin" href="https://yahsiworkshops.com/tasarim-calismalari/56" target="_blank" rel="noopener"><span class="baslik" lang="tr">56. Tasarım Atölyesi</span><span class="alt"><span>Yahşibey</span><span class="yil">2026</span></span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li><a class="eser" href="https://www.akbanksanat.com/content/file/aksanat.2024.0037niyetler2sergisikatalogv4_web.pdf#page=59" target="_blank" rel="noopener"><span class="kapak"><img src="images/yayin-niyetler-2.jpg" width="800" height="800" alt="" loading="lazy"></span><span class="baslik" lang="tr">Niyetler II — Sergi Kataloğu</span><span class="alt"><span>Akbank Sanat</span><span class="tur">PDF</span><span class="yil">2024</span></span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li><a class="eser metin" href="https://www.base.ist/edisyonlar/base-2023/" target="_blank" rel="noopener"><span class="baslik" lang="tr">BASE 2023 — Sanatçı ve Eser Seçkisi</span><span class="alt"><span>BASE</span><span class="yil">2023</span></span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li><a class="eser" href="https://yahsiworkshops.com/docs/YW_50.pdf#page=167" target="_blank" rel="noopener"><span class="kapak"><img src="images/yayin-yahsibey-50.jpg" width="800" height="601" alt="" loading="lazy"></span><span class="baslik" lang="tr">50. Tasarım Atölyesi Kataloğu</span><span class="alt"><span>Yahşibey</span><span class="tur">PDF</span><span class="yil">2023</span></span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li><a class="eser" href="https://acikerisim.msgsu.edu.tr/xmlui/bitstream/handle/20.500.14124/5583/SON-EKIM-2023_compressed.pdf?isAllowed=y&amp;sequence=4#page=7" target="_blank" rel="noopener"><span class="kapak"><img src="images/yayin-ayin-izi.jpg" width="566" height="800" alt="" loading="lazy"></span><span class="baslik" lang="tr">Cumhuriyet’in 100. Yılı — Ayın İzi</span><span class="alt"><span>MSGSÜ</span><span class="tur">PDF</span><span class="yil">2023</span></span><span class="gizli">(opens in a new tab)</span></a></li>
-    </ul>
-  </section>
-
-  <section class="ikili" aria-labelledby="b-kurum">
-    <div class="yan"><h2 id="b-kurum">Institutional References</h2></div>
-    <ul class="liste">
-      <li><a class="kayit" href="https://galerimiz.com/en/exhibition/threshold/" target="_blank" rel="noopener"><span class="yayin">Galeri/Miz</span><span class="baslik" lang="en">Threshold</span><span class="yil">2026</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li><a class="kayit" href="https://galerimiz.com/sergi/esik-2/" target="_blank" rel="noopener"><span class="yayin">Galeri/Miz</span><span class="baslik" lang="tr">Eşik — İstanbul</span><span class="yil">2026</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li><a class="kayit" href="https://galerimiz.com/en/exhibition/visor/" target="_blank" rel="noopener"><span class="yayin">Galeri/Miz</span><span class="baslik" lang="en">Visor</span><span class="yil">2024</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li><a class="kayit" href="https://www.base.ist/etkinlik/base-projects/baselected-2024/" target="_blank" rel="noopener"><span class="yayin">BASE</span><span class="baslik" lang="en">Baselected 2024</span><span class="yil">2024</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li><a class="kayit" href="https://www.base.ist/eser/inline/" target="_blank" rel="noopener"><span class="yayin">BASE</span><span class="baslik" lang="en">Inline — Artist &amp; Artwork</span><span class="yil">2024</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
-      <li><a class="kayit" href="https://msgsu.edu.tr/wp-content/uploads/2022/08/Grafik-Tasarim-Uygulama-ve-Arastirma.pdf#page=4" target="_blank" rel="noopener"><span class="yayin">MSGSÜ <span class="tur">PDF</span></span><span class="baslik" lang="tr">140. Kuruluş Yıldönümü Tasarım Projesi</span><span class="yil">2022</span><span class="ok" aria-hidden="true">&#8599;&#xFE0E;</span><span class="gizli">(opens in a new tab)</span></a></li>
-    </ul>
+  <section aria-labelledby="b-tum">
+    <h2 id="b-tum">All Press</h2>
+    <ul class="liste" id="tum"></ul>
   </section>
 </main>
+
+<script type="application/json" id="pressVeri">
+{
+  "selected": [
+    {"id": "S01", "coverSubject": "Vizör"},
+    {"id": "S04", "coverSubject": "Gözetimin Gölgesinde — Vizör"},
+    {"id": "S03", "coverSubject": "Vizör — sergi detayı"},
+    {"id": "S02", "coverSubject": "BASE 2023 — İnteraktif-Akıllı Yazı Karakteri Tasarımı"},
+    {"id": "S06", "coverSubject": "Eşik — İstanbul"},
+    {"id": "A05", "coverSubject": "Eşik — sergi detayı"}
+  ],
+  "covers": {
+    "S01": {"src": "images/press-vizor-1.jpg", "w": 1800, "h": 1048},
+    "S04": {"src": "images/press-vizor-2.jpg", "w": 1200, "h": 1400},
+    "S03": {"src": "images/press-vizor-3.jpg", "w": 1200, "h": 1400}
+  },
+  "articles": [
+    {"id": "A01", "publisher": "Artful Living", "title": "Geçmiş ile Gelecek Arasında: Eşik Sergisi", "year": 2026, "url": "https://www.artfulliving.com.tr/sanat/gecmis-ile-gelecek-arasinda-esik-sergisi-i-35096", "published": "2026-07-28"},
+    {"id": "A07", "publisher": "Kültür İstanbul", "title": "Ne Var Ne Yok?", "year": 2026, "url": "https://kultur.istanbul/ne-var-ne-yok-81/", "published": "2026-07-08"},
+    {"id": "A02", "publisher": "Artful Living", "title": "Eşik Sergisi Mardin’den Sonra İstanbul’da", "year": 2026, "url": "https://www.artfulliving.com.tr/gundem/esik-sergisi-mardinden-sonra-istanbulda-i-35004", "published": "2026-07-03"},
+    {"id": "A06", "publisher": "Alem", "title": "Temmuz 2026’da Kaçırılmaması Gereken Sergiler", "year": 2026, "url": "https://www.alem.com.tr/sergiler/temmuz-2026da-kacirilmamasi-gereken-sergiler-1087820", "published": "2026-06-30"},
+    {"id": "A08", "publisher": "Sanat Tasarım Gazetesi", "title": "Mekânsal Akıl Yürütmeler: Yaratıcı Eğitimde Disiplinlerarası Yaklaşımlar", "year": 2026, "url": "https://sanattasarimgazetesi.com/?p=88027", "published": "2026-06-24"},
+    {"id": "A05", "publisher": "ArtTV", "title": "Eşik — Galeri/Miz", "year": 2026, "url": "https://www.arttv.com.tr/amp/sergiler/diger/esik-galeri-miz", "published": "2026-06-22"},
+    {"id": "A03", "publisher": "Artful Living", "title": "Galeri/Miz, Eşik Sergisiyle Mardin Meyman Sanatevi’nde", "year": 2026, "url": "https://www.artfulliving.com.tr/gundem/galeri-miz-esik-sergisiyle-mardin-meyman-sanatevinde-i-34818", "published": "2026-05-22"},
+    {"id": "A10", "publisher": "ArtTV", "title": "Kaan Tanhan — Vizör — Galeri/Miz", "year": 2026, "url": "https://www.arttv.com.tr/sergiler/diger/kaan-tanhan-vizor-galerimiz", "published": "2026-02-25"},
+    {"id": "S06", "publisher": "T24", "title": "Eşik Sergisi İstanbul’da Sanatseverlerle Buluşuyor", "year": 2026, "url": "https://t24.com.tr/kultur-sanat/esik-sergisi-istanbulda-sanatseverlerle-bulusuyor%2C1332503", "published": null},
+    {"id": "A04", "publisher": "Sanat Okur", "title": "Eşik Mardin’deki İlk Gösteriminin Ardından İstanbul’da", "year": 2026, "url": "https://sanatokur.com/esik-mardindeki-ilk-gosteriminin-ardindan-istanbulda/", "published": null},
+    {"id": "A12", "publisher": "Milliyet Sanat", "title": "Canlandıranlar Festivali İstanbul’u Büyülemeye Geliyor", "year": 2024, "url": "https://www.milliyetsanat.com/haberler/diger/canlandiranlar-festivali-istanbul-u-buyulemeye-geliyor/17367", "published": "2024-10-07"},
+    {"id": "S05", "publisher": "Time Out", "title": "Vizör", "year": 2024, "url": "https://www.timeout.com/istanbul/tr/sanat/vizor", "published": "2024-06-10"},
+    {"id": "S04", "publisher": "Artful Living", "title": "Gözetimin Gölgesinde: Gözetim, Sanat ve Alternatif Gelecek", "year": 2024, "url": "https://artfulliving.com.tr/tr/sanat/gozetimin-golgesinde-gozetim-sanat-ve-alternatif-gelecek/30382", "published": "2024-06-04"},
+    {"id": "S01", "publisher": "Vogue Türkiye", "title": "Sanatçı Kaan Tanhan’ın İlk Kişisel Sergisi “Vizör”", "year": 2024, "url": "https://vogue.com.tr/sanat/sanatci-kaan-tanhanin-ilk-kisisel-sergisi-vizor-sanatseverlerle-bulusuyor", "published": "2024-06-03"},
+    {"id": "A11", "publisher": "Artful Living", "title": "Kaan Tanhan’ın İlk Sergisi “Vizör” Galeri/Miz’de", "year": 2024, "url": "https://www.artfulliving.com.tr/gundem/kaan-tanhanin-ilk-sergisi-vizor-galeri-mizde-i-30208", "published": "2024-05-08"},
+    {"id": "S03", "publisher": "Piksel.Bülten", "title": "Okudum, Anladım, Kabul Ediyorum: Vizör", "year": 2024, "url": "https://www.pikselbulten.com/posts/okudum-anladim-kabul-ediyorum", "published": null},
+    {"id": "A09", "publisher": "Sanat Okur", "title": "Kaan Tanhan’ın İlk Kişisel Sergisi “Vizör” Galeri/Miz’de", "year": 2024, "url": "https://sanatokur.com/kaan-tanhanin-ilk-kisisel-sergisi-vizor-galeri-mizde/", "published": null},
+    {"id": "S02", "publisher": "Argonotlar", "title": "BASE 2023’ün Öne Çıkan 10 Sanatçısı", "year": 2023, "url": "https://argonotlar.com/base-2023un-one-cikan-10-sanatcisi/", "published": "2023-12-15"},
+    {"id": "A14", "publisher": "Mimarizm", "title": "42. Grafik Tasarım Sergisi Açıldı", "year": 2023, "url": "https://www.mimarizm.com/etkinlikler/sergiler/42-grafik-tasarim-sergisi-acildi_136408", "published": "2023-12-13"},
+    {"id": "A13", "publisher": "Gazete Kadıköy", "title": "Yaşasın Animasyon", "year": 2023, "url": "https://www.gazetekadikoy.com.tr/kultur-sanat/yasasin-animasyon", "published": "2023-02-07"},
+    {"id": "A16", "publisher": "Independent Türkçe", "title": "Sinema ve Festival Gündemi", "year": 2022, "url": "https://www.indyturk.com/node/564321/k%C3%BClt%C3%BCr/ev-sinemas%C4%B1ndan-vizyona-bu-hafta-alt%C4%B1n-portakala-damgas%C4%B1n%C4%B1-vuran-bir-film-fareli", "published": "2022-10-15"}
+  ]
+}
+</script>
+<script>
+  (function(){
+    const veri = JSON.parse(document.getElementById('pressVeri').textContent);
+    const bul = new Map(veri.articles.map(a=>[a.id, a]));
+    const EN = /^https:\/\//;
+    function el(ad, sinif, metin){
+      const n = document.createElement(ad);
+      if(sinif) n.className = sinif;
+      if(metin != null) n.textContent = metin;
+      return n;
+    }
+    // Adresi olan kayit baglanti, olmayan duz metin
+    function kap(a, sinif){
+      const n = el(a.url && EN.test(a.url) ? 'a' : 'div', sinif);
+      if(n.tagName === 'A'){ n.href = a.url; n.target = '_blank'; n.rel = 'noopener noreferrer'; }
+      return n;
+    }
+    function baslik(a){ const b = el('span', 'baslik', a.title); b.lang = 'tr'; return b; }
+    function bitir(n){ if(n.tagName === 'A') n.append(el('span', 'gizli', ' (opens in a new tab)')); return n; }
+
+    const secili = document.getElementById('secili');
+    veri.selected.forEach(s=>{
+      const a = bul.get(s.id);
+      if(!a) return;
+      const k = veri.covers[a.id];
+      const kart = kap(a, 'is' + (k ? '' : ' metin'));
+      const kutu = el('span', 'gorsel');
+      if(k){
+        const im = el('img');
+        im.alt = ''; im.width = k.w; im.height = k.h; im.src = k.src;
+        kutu.append(im);
+      } else kutu.append(baslik(a));          // kapak yok: baslik kutunun icinde
+      const ust = el('span', 'kunye');
+      ust.append(el('span', '', a.publisher), el('span', 'yil', a.year));
+      kart.append(kutu, ust);
+      if(k) kart.append(baslik(a));
+      secili.append(bitir(kart));
+    });
+
+    // All Press: yil azalan, yil icinde published azalan; tarihsiz kayit yilinin sonunda
+    // (sort kararlidir: tarihsizlerin kendi arasindaki sirasi korunur)
+    const tum = document.getElementById('tum');
+    veri.articles.slice().sort((x, y)=>
+      y.year - x.year || (y.published || '').localeCompare(x.published || '')
+    ).forEach(a=>{
+      const satir = kap(a, 'kayit');
+      satir.append(el('span', 'yayin', a.publisher), baslik(a), el('span', 'yil', a.year));
+      const li = el('li'); li.append(bitir(satir)); tum.append(li);
+    });
+  })();
+</script>
 
 <!-- ---------- FOOTER ---------- -->
 <footer>
@@ -452,26 +487,6 @@
       perde.classList.add('aktif');
       setTimeout(()=>{ location.href = link.getAttribute('href'); }, 380);
     });
-  })();
-
-  // Kaydirma ile belirme
-  const io = new IntersectionObserver(girisler=>{
-    girisler.forEach(g=>{ if(g.isIntersecting){ g.target.classList.add('gorunur'); io.unobserve(g.target);} });
-  },{threshold:.08});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-  // Arsiv filtreleri: yalniz Press Archive kayitlarini etkiler, sira degismez
-  (function(){
-    const dugmeler = document.querySelectorAll('.filtreler button');
-    const kayitlar = document.querySelectorAll('#arsiv li');
-    const durum = document.getElementById('arsivDurum');
-    dugmeler.forEach(d=> d.addEventListener('click', ()=>{
-      const f = d.dataset.filtre;
-      let n = 0;
-      dugmeler.forEach(x=> x.setAttribute('aria-pressed', x === d ? 'true' : 'false'));
-      kayitlar.forEach(k=>{ k.hidden = f !== 'All' && k.dataset.tur !== f; if(!k.hidden) n++; });
-      durum.textContent = n + (n === 1 ? ' record' : ' records');
-    }));
   })();
 
   // ---------- Dil butonu (dunya ikonu): TR <-> EN ----------
