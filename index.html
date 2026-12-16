@@ -537,7 +537,12 @@
     transition:opacity .4s ease;pointer-events:none;
   }
   .is:hover .gorsel img,.is:hover .gorsel video{transform:scale(1.04)}
-  .is:hover .gorsel::after{opacity:.05}
+  /* Kapaklar hafif karanlik durur; uzerine gelinen (ya da klavyeyle secilen) netlesir.
+     Fare olmayan cihazlarda karartma yok: kapaklar hep net. */
+  @media (hover:hover) and (pointer:fine){
+    .is .gorsel::after{opacity:.2}
+    .is:hover .gorsel::after,.is:focus-visible .gorsel::after{opacity:0}
+  }
 
   /* Yerlesim — works ile ayni: dar (1/3) + genis (2/3) ciftler, oluk
      soldaki kartta; hat sagdaki projenin soluna dokunur */
@@ -977,7 +982,7 @@
     .logo-duvari li:has(svg[aria-label="ParibuArt"]) svg{max-width:79.2%}
   }
 </style>
-<link rel="stylesheet" href="press-secki.css?v=1">
+<link rel="stylesheet" href="press-secki.css?v=2">
 </head>
 <body>
 <script>
