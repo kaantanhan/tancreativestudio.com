@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Capabilities — TAN</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230B0B0B'/%3E%3Ctext x='50' y='72' font-family='Arial,sans-serif' font-size='74' font-weight='800' text-anchor='middle' fill='%23fff'%3ET%3C/text%3E%3C/svg%3E">
-<meta name="description" content="TAN — tüm işler.">
+<meta name="description" content="İstanbul merkezli TAN; görsel iletişim tasarımı, interaktif deneyimler, yaratıcı teknolojiler, dijital ürünler ve yapay zekâ destekli sistemler geliştirir.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -301,10 +301,17 @@
   .hizmet .no{font-family:var(--font-mono);font-size:var(--fs-sm);font-weight:400;letter-spacing:.08em;color:var(--metin-gri);padding-top:.6rem}
   .hizmet .baslik{margin:0;font-size:var(--fs-h3);font-weight:500;line-height:1.1;letter-spacing:-.01em;transition:color .3s}
   .hizmet .aciklama p{margin:0;font-size:var(--fs-body);line-height:1.6;color:var(--metin-gri);max-width:38rem}
+  .hizmet .aciklama p + p,.giris p + p{margin-top:1rem}
+  .hizmet .alt-baslik{margin:0 0 1rem;font-size:var(--fs-body);font-weight:500;line-height:1.4}
+  .hizmet .liste-ad{margin-top:1.8rem;font-family:var(--font-mono);font-size:var(--fs-label);font-weight:400;letter-spacing:.04em;line-height:1.4}
+  /* Giris metni: hizmet satirlarinin aciklama sutunuyla ayni hizada */
+  .giris{display:grid;grid-template-columns:4rem minmax(0,1.1fr) minmax(0,1.3fr);gap:1.6rem;padding:0 0 2.4rem}
+  .giris > div{grid-column:3}
+  .giris p{font-size:var(--fs-body);line-height:1.6;max-width:38rem}
   .hizmet .etiketler{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.45rem .5rem}
-  .hizmet .etiketler span{font-family:var(--font-mono);font-size:var(--fs-micro);font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--metin-gri);border:1px solid var(--cizgi);border-radius:999px;padding:.28rem .72rem}
+  .hizmet .etiketler li{list-style:none;font-family:var(--font-mono);font-size:var(--fs-micro);font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--metin-gri);border:1px solid var(--cizgi);border-radius:999px;padding:.28rem .72rem}
   @media (hover:hover) and (pointer:fine){ .hizmet:hover{padding-left:1.1rem} .hizmet:hover .baslik{color:var(--tan)} }
-  @media (max-width:560px){ .hizmet{grid-template-columns:2.5rem minmax(0,1fr);gap:.5rem 1.2rem} .hizmet .aciklama{grid-column:2/-1;margin-top:.5rem} }
+  @media (max-width:560px){ .giris{display:block} .hizmet{grid-template-columns:2.5rem minmax(0,1fr);gap:.5rem 1.2rem} .hizmet .aciklama{grid-column:2/-1;margin-top:.5rem} }
 </style>
 </head>
 <body>
@@ -351,29 +358,170 @@
 
 <!-- ---------- TUM ISLER ---------- -->
 <main class="works-govde">
+  <div class="giris reveal">
+    <div data-tr lang="tr">
+      <p>TAN, tasarım, deneyim ve teknoloji alanlarındaki uzmanlıklarını bir araya getirerek markalar, kültür ve sanat kurumları ve yaratıcı endüstriler için projeler, ürünler ve sistemler geliştirir.</p>
+      <p>Araştırma ve konsept geliştirmeden tasarım, yazılım geliştirme ve uygulamaya kadar uzanan bütüncül bir üretim yaklaşımı benimser. Her projenin ihtiyaçlarına göre farklı disiplinleri bir araya getirerek fiziksel ve dijital dünyalar arasında yeni ilişkiler kurar.</p>
+    </div>
+    <div data-en lang="en">
+      <p>TAN brings together expertise across design, experience and technology to develop projects, products and systems for brands, cultural institutions and the creative industries.</p>
+      <p>Its integrated approach spans research and concept development, design, software development and implementation. By combining disciplines in response to the needs of each project, TAN creates new relationships between physical and digital environments.</p>
+    </div>
+  </div>
   <ul class="hizmetler">
     <li class="hizmet reveal">
       <span class="no">01</span>
-      <h3 class="baslik" lang="en">Design Systems</h3>
-      <div class="aciklama" lang="en">
-        <p>Visual identities, art direction, publications, and flexible design systems developed across physical and digital touchpoints.</p>
-        <div class="etiketler"><span>Identity</span><span>Art Direction</span><span>Editorial</span><span>Design Systems</span></div>
+      <h3 class="baslik" lang="en">Design</h3>
+      <div class="aciklama">
+        <h4 class="alt-baslik" lang="en">Visual Communication &amp; Creative Direction</h4>
+        <div data-tr lang="tr">
+          <p>TAN, markaların ve kurumların görsel iletişim stratejileri, tasarım dilleri ve yaratıcı sistemleri üzerine çalışır. Araştırma, konsept geliştirme, tipografi, sanat yönetimi ve dijital tasarım aracılığıyla farklı temas noktalarında bütüncül ve sürdürülebilir görsel iletişim sistemleri geliştirir.</p>
+          <p>Tasarımı yalnızca estetik bir üretim olarak değil, bilginin aktarılması, anlatıların oluşturulması ve insanların markalarla, kurumlarla ve kültürel içeriklerle kurduğu ilişkinin şekillendirilmesi için bir araç olarak ele alır.</p>
+          <h5 class="liste-ad">Uzmanlık alanları</h5>
+          <ul class="etiketler">
+            <li>Görsel iletişim tasarımı</li>
+            <li>Görsel iletişim stratejisi</li>
+            <li>Marka tasarım sistemleri</li>
+            <li>Sanat yönetimi ve yaratıcı direktörlük</li>
+            <li>Araştırma ve konsept geliştirme</li>
+            <li>Tipografi ve tipografik sistemler</li>
+            <li>Kampanya tasarımı</li>
+            <li>Sergi ve kültür-sanat iletişimi</li>
+            <li>Editoryal tasarım</li>
+            <li>Dijital tasarım</li>
+            <li>Kullanıcı arayüzü ve deneyim tasarımı</li>
+            <li>Bilgi tasarımı ve veri görselleştirme</li>
+            <li>Üretken ve algoritmik tasarım</li>
+          </ul>
+        </div>
+        <div data-en lang="en">
+          <p>TAN works on visual communication strategies, design languages and creative systems for brands and institutions. Through research, concept development, typography, art direction and digital design, TAN develops cohesive and sustainable visual communication systems across multiple touchpoints.</p>
+          <p>TAN approaches design not merely as an aesthetic practice, but as a means of communicating information, building narratives and shaping the relationships people form with brands, institutions and cultural content.</p>
+          <h5 class="liste-ad">Capabilities</h5>
+          <ul class="etiketler">
+            <li>Visual Communication Design</li>
+            <li>Visual Communication Strategy</li>
+            <li>Brand Design Systems</li>
+            <li>Art Direction &amp; Creative Direction</li>
+            <li>Research &amp; Concept Development</li>
+            <li>Typography &amp; Typographic Systems</li>
+            <li>Campaign Design</li>
+            <li>Exhibition, Arts &amp; Cultural Communication</li>
+            <li>Editorial Design</li>
+            <li>Digital Design</li>
+            <li>User Interface &amp; User Experience Design</li>
+            <li>Information Design &amp; Data Visualization</li>
+            <li>Generative &amp; Algorithmic Design</li>
+          </ul>
+        </div>
       </div>
     </li>
     <li class="hizmet reveal">
       <span class="no">02</span>
-      <h3 class="baslik" lang="en">Experiences</h3>
-      <div class="aciklama" lang="en">
-        <p>Exhibitions, spatial projects, installations, and cultural experiences shaped from concept and narrative to production and delivery.</p>
-        <div class="etiketler"><span>Exhibition</span><span>Spatial</span><span>Installation</span><span>Cultural</span></div>
+      <h3 class="baslik" lang="en">Experience</h3>
+      <div class="aciklama">
+        <h4 class="alt-baslik" lang="en">Interactive &amp; Immersive Experiences</h4>
+        <div data-tr lang="tr">
+          <p>TAN, insanların fiziksel ve dijital çevreleriyle kurduğu etkileşimleri araştırarak interaktif, mekânsal ve dijital deneyimler tasarlar ve geliştirir.</p>
+          <p>Kültür-sanat kurumları, müzeler, sergiler, markalar ve kamusal alanlar için izleyicinin deneyimin aktif bir parçasına dönüştüğü çalışmalar üretir. Bilgisayarlı görü, hareket takibi, gerçek zamanlı görsel sistemler ve yaratıcı kodlama gibi teknolojileri tasarım süreçleriyle bir araya getirir.</p>
+          <p>Konsept geliştirmeden yazılım, prototipleme ve mekâna entegrasyona kadar deneyimin farklı katmanlarını birlikte ele alır.</p>
+          <h5 class="liste-ad">Uzmanlık alanları</h5>
+          <ul class="etiketler">
+            <li>İnteraktif deneyim tasarımı</li>
+            <li>İnteraktif enstalasyonlar</li>
+            <li>Dijital sanat enstalasyonları</li>
+            <li>Sürükleyici deneyimler (<span lang="en">Immersive Experiences</span>)</li>
+            <li>Mekânsal deneyim tasarımı</li>
+            <li>Sergi ve müze deneyimleri</li>
+            <li>Deneyimsel marka projeleri</li>
+            <li>İnsan-bilgisayar etkileşimi</li>
+            <li>Bilgisayarlı görü (<span lang="en">Computer Vision</span>)</li>
+            <li>Hareket ve insan takibi (<span lang="en">Motion &amp; Person Tracking</span>)</li>
+            <li>Yaratıcı kodlama (<span lang="en">Creative Coding</span>)</li>
+            <li>Üretken görsel sistemler (<span lang="en">Generative Visual Systems</span>)</li>
+            <li>Gerçek zamanlı görsel üretim</li>
+            <li>İnteraktif yazılım ve prototip geliştirme</li>
+            <li>Deneysel oyun ve etkileşim mekanikleri</li>
+          </ul>
+        </div>
+        <div data-en lang="en">
+          <p>TAN explores how people interact with their physical and digital surroundings, designing and developing interactive, spatial and digital experiences.</p>
+          <p>For cultural institutions, museums, exhibitions, brands and public spaces, TAN creates work that transforms audiences into active participants in the experience. Technologies such as computer vision, motion tracking, real-time visual systems and creative coding are integrated into the design process.</p>
+          <p>TAN works across the different layers of an experience, from concept development to software, prototyping and spatial integration.</p>
+          <h5 class="liste-ad">Capabilities</h5>
+          <ul class="etiketler">
+            <li>Interactive Experience Design</li>
+            <li>Interactive Installations</li>
+            <li>Digital Art Installations</li>
+            <li>Immersive Experiences</li>
+            <li>Spatial Experience Design</li>
+            <li>Exhibition &amp; Museum Experiences</li>
+            <li>Experiential Brand Projects</li>
+            <li>Human–Computer Interaction</li>
+            <li>Computer Vision</li>
+            <li>Motion &amp; Person Tracking</li>
+            <li>Creative Coding</li>
+            <li>Generative Visual Systems</li>
+            <li>Real-Time Visual Production</li>
+            <li>Interactive Software Development &amp; Prototyping</li>
+            <li>Experimental Game &amp; Interaction Mechanics</li>
+          </ul>
+        </div>
       </div>
     </li>
     <li class="hizmet reveal">
       <span class="no">03</span>
-      <h3 class="baslik" lang="en">Creative Technologies</h3>
-      <div class="aciklama" lang="en">
-        <p>Interactive experiences, generative systems, digital tools, and data-informed technologies built through design and code.</p>
-        <div class="etiketler"><span>Interactive</span><span>Generative</span><span>Digital Tools</span><span>Data-Informed</span></div>
+      <h3 class="baslik" lang="en">Technology</h3>
+      <div class="aciklama">
+        <h4 class="alt-baslik" lang="en">Creative Technologies &amp; Intelligent Systems</h4>
+        <div data-tr lang="tr">
+          <p>TAN, yaratıcı endüstrilerin değişen ihtiyaçlarına yönelik dijital ürünler, özel yazılımlar ve yapay zekâ destekli sistemler geliştirir.</p>
+          <p>Teknolojiyi yalnızca mevcut süreçleri hızlandıran bir araç olarak değil, yeni yaratıcı üretim biçimlerinin ortaya çıkmasını sağlayan bir araştırma ve geliştirme alanı olarak ele alır.</p>
+          <p>Markaların, tasarım stüdyolarının, kreatif ajansların ve yaratıcı ekiplerin bilgi, araştırma, karar alma ve üretim süreçlerini destekleyen sistemler üzerine çalışır. İnsan yaratıcılığını ve yaratıcı karar mekanizmalarını merkeze alarak yapay zekânın tasarım ve üretim süreçlerine entegrasyonunu araştırır.</p>
+          <p>Müşterilerine yönelik özel teknolojik projelerin yanı sıra yaratıcı endüstriler için kendi dijital ürünlerini ve teknolojilerini geliştirir.</p>
+          <h5 class="liste-ad">Uzmanlık ve geliştirme alanları</h5>
+          <ul class="etiketler">
+            <li>Yaratıcı teknolojiler (<span lang="en">Creative Technology</span>)</li>
+            <li>Dijital ürün tasarımı ve geliştirme</li>
+            <li>Özel yazılım geliştirme</li>
+            <li>Yapay zekâ destekli sistemler</li>
+            <li>Yapay zekâ entegrasyonu</li>
+            <li>Yapay zekâ ajanları (<span lang="en">AI Agents</span>)</li>
+            <li>Üretken yapay zekâ (<span lang="en">Generative AI</span>)</li>
+            <li>Yaratıcı zekâ sistemleri (<span lang="en">Creative Intelligence Systems</span>)</li>
+            <li>Yaratıcı üretim platformları</li>
+            <li>Marka hafızası ve bilgi sistemleri</li>
+            <li>Yapay zekâ destekli yaratıcı karar mekanizmaları</li>
+            <li>Yaratıcı iş akışlarının otomasyonu</li>
+            <li>Yapay zekâ ve veri analizi</li>
+            <li>İnsan ve yapay zekâ iş birliği</li>
+            <li>Araştırma, geliştirme ve teknolojik prototipleme</li>
+          </ul>
+        </div>
+        <div data-en lang="en">
+          <p>TAN develops digital products, custom software and AI-powered systems in response to the evolving needs of the creative industries.</p>
+          <p>TAN approaches technology not only as a means of accelerating existing processes, but as an area of research and development that enables new forms of creative production.</p>
+          <p>Its work explores systems that support the knowledge, research, decision-making and production processes of brands, design studios, creative agencies and creative teams. Placing human creativity and creative decision-making at the centre, TAN investigates how artificial intelligence can be integrated into design and production workflows.</p>
+          <p>Alongside custom technology projects for clients, TAN develops its own digital products and technologies for the creative industries.</p>
+          <h5 class="liste-ad">Capabilities &amp; Areas of Development</h5>
+          <ul class="etiketler">
+            <li>Creative Technology</li>
+            <li>Digital Product Design &amp; Development</li>
+            <li>Custom Software Development</li>
+            <li>AI-Powered Systems</li>
+            <li>AI Integration</li>
+            <li>AI Agents</li>
+            <li>Generative AI</li>
+            <li>Creative Intelligence Systems</li>
+            <li>Creative Production Platforms</li>
+            <li>Brand Memory &amp; Knowledge Systems</li>
+            <li>AI-Assisted Creative Decision-Making</li>
+            <li>Creative Workflow Automation</li>
+            <li>Artificial Intelligence &amp; Data Analysis</li>
+            <li>Human–AI Collaboration</li>
+            <li>Research, Development &amp; Technology Prototyping</li>
+          </ul>
+        </div>
       </div>
     </li>
   </ul>
