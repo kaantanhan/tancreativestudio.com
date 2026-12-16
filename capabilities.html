@@ -295,23 +295,96 @@
     .is.kare,.is.kucuk{grid-column:1/-1}
   }
 
-  /* ---------- SERVICES / HIZMETLER ---------- */
-  .hizmetler{border-top:1px solid var(--cizgi)}
-  .hizmet{display:grid;grid-template-columns:4rem minmax(0,1.1fr) minmax(0,1.3fr);gap:1.6rem;align-items:start;padding:2.4rem 0;border-bottom:1px solid var(--cizgi);transition:padding-left .4s cubic-bezier(.2,.7,.2,1)}
-  .hizmet .no{font-family:var(--font-mono);font-size:var(--fs-sm);font-weight:400;letter-spacing:.08em;color:var(--metin-gri);padding-top:.6rem}
-  .hizmet .baslik{margin:0;font-size:var(--fs-h3);font-weight:500;line-height:1.1;letter-spacing:-.01em;transition:color .3s}
-  .hizmet .aciklama p{margin:0;font-size:var(--fs-body);line-height:1.6;color:var(--metin-gri);max-width:38rem}
-  .hizmet .aciklama p + p,.giris p + p{margin-top:1rem}
-  .hizmet .alt-baslik{margin:0 0 1rem;font-size:var(--fs-body);font-weight:500;line-height:1.4}
-  .hizmet .liste-ad{margin-top:1.8rem;font-family:var(--font-mono);font-size:var(--fs-label);font-weight:400;letter-spacing:.04em;line-height:1.4}
-  /* Giris metni: hizmet satirlarinin aciklama sutunuyla ayni hizada */
-  .giris{display:grid;grid-template-columns:4rem minmax(0,1.1fr) minmax(0,1.3fr);gap:1.6rem;padding:0 0 2.4rem}
-  .giris > div{grid-column:3}
-  .giris p{font-size:var(--fs-body);line-height:1.6;max-width:38rem}
-  .hizmet .etiketler{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.45rem .5rem}
-  .hizmet .etiketler li{list-style:none;font-family:var(--font-mono);font-size:var(--fs-micro);font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--metin-gri);border:1px solid var(--cizgi);border-radius:999px;padding:.28rem .72rem}
-  @media (hover:hover) and (pointer:fine){ .hizmet:hover{padding-left:1.1rem} .hizmet:hover .baslik{color:var(--tan)} }
-  @media (max-width:560px){ .giris{display:block} .hizmet{grid-template-columns:2.5rem minmax(0,1fr);gap:.5rem 1.2rem} .hizmet .aciklama{grid-column:2/-1;margin-top:.5rem} }
+  /* ---------- CAPABILITIES ----------
+     Her alan kendi zeminini tasir; renkler degiskenle gelir. */
+  .works-bas{padding:0}
+  .acilis,.alan{
+    --z:var(--zemin);--m:var(--siyah);--ikincil:var(--metin-gri);--c:#D2D0CB;--v:var(--tan);
+    --serit-y:68px;
+    position:relative;background:var(--z);color:var(--m);padding:0 var(--kenar);
+  }
+  .alan.experience{--z:var(--siyah);--m:var(--zemin);--ikincil:rgba(239,237,233,.68);--c:rgba(239,237,233,.22)}
+  .alan.technology{--z:var(--tan);--ikincil:rgba(11,11,11,.76);--c:rgba(11,11,11,.24);--v:var(--beyaz)}
+  /* Sabit logonun arkasini kapatan yapiskan serit: icerik logoyla cakismaz */
+  .ust-maske,.serit{position:sticky;top:0;z-index:10;height:var(--serit-y);background:var(--z);margin:0 calc(var(--kenar) * -1)}
+  .serit{
+    display:flex;justify-content:flex-end;align-items:center;gap:1.2rem;padding:0 var(--kenar);
+    font-family:var(--font-mono);font-size:var(--fs-label);letter-spacing:.05em;text-transform:uppercase;
+  }
+  .pikto{display:block;width:44px;height:44px;overflow:visible}
+  .pikto .v{fill:var(--v);transform-box:fill-box;transform-origin:center;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+
+  .acilis-metin{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:2rem clamp(2rem,7vw,7rem);align-items:end;padding:clamp(2.2rem,5vw,4.6rem) 0 clamp(3rem,6vw,5.4rem)}
+  .cumle{font-size:clamp(1.55rem,3.05vw,3.1rem);line-height:1.14;letter-spacing:-.025em;font-weight:500;text-wrap:pretty}
+  .ek{font-size:var(--fs-body);line-height:1.6;color:var(--ikincil)}
+  .dizin{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--c)}
+  .dizin li + li{border-left:1px solid var(--c)}
+  .dizin a{
+    position:relative;display:grid;grid-template-columns:auto 1fr;gap:.3rem .9rem;align-items:baseline;
+    padding:1.6rem 1.6rem 2rem;text-decoration:none;height:100%;transition:background .3s;
+  }
+  .dizin li:first-child a{padding-left:0}
+  .dizin .pikto{grid-column:1/-1;width:64px;height:64px;margin-bottom:clamp(2.4rem,5vw,4.6rem)}
+  .dizin .no{font-family:var(--font-mono);font-size:var(--fs-label);color:var(--ikincil)}
+  .dizin .ad{font-size:var(--fs-h3);font-weight:500;letter-spacing:-.01em;line-height:1.1}
+  .dizin .alt{grid-column:2;font-size:.92rem;color:var(--ikincil)}
+  .dizin .ok{position:absolute;top:1.5rem;right:1.6rem;font-size:1.2rem;font-weight:700;transition:transform .3s}
+
+  .alan{padding-bottom:clamp(3.5rem,6vw,6rem)}
+  .alan.design{border-top:1px solid var(--c)}
+  .alan-ust{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:2rem clamp(2rem,5vw,5rem);align-items:start;padding-top:clamp(1rem,2.4vw,2.2rem)}
+  .desen{display:block;width:100%;aspect-ratio:1/1}
+  .alan h2{font-size:clamp(3.2rem,9.4vw,9.6rem);font-weight:500;line-height:.86;letter-spacing:-.05em;margin-left:-.05em}
+  .alan-metin h3{font-size:var(--fs-h3);font-weight:500;line-height:1.2;letter-spacing:-.01em;margin:clamp(1.6rem,3vw,2.8rem) 0 1.3rem}
+  .paragraflar{columns:2;column-gap:clamp(1.6rem,2.6vw,2.6rem)}
+  .paragraflar p{font-size:var(--fs-body);line-height:1.6;color:var(--ikincil);break-inside:avoid;padding-bottom:1rem}
+  .liste-ad{font-family:var(--font-mono);font-size:var(--fs-label);font-weight:400;letter-spacing:.05em;text-transform:uppercase;margin:clamp(2.6rem,5vw,4.6rem) 0 1rem}
+  .gruplar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--c)}
+  .grup{padding:1.6rem 1.4rem .4rem}
+  .grup:first-child{padding-left:0}
+  .grup:last-child{padding-right:0}
+  .grup + .grup{border-left:1px solid var(--c)}
+  .grup h4{font-size:1.15rem;font-weight:500;letter-spacing:-.01em;line-height:1.2;margin:2rem 0 1.1rem}
+  .grup ul{list-style:none}
+  .grup li{font-size:.95rem;line-height:1.35;padding:.6rem 0;border-top:1px solid var(--c)}
+  .grup .ing{display:block;font-size:.84rem;color:var(--ikincil)}
+
+  /* Sabit logo, altindaki seridin rengine uyar */
+  body.logo-acik .mini-logo,body.logo-acik .sayfa-adi{color:var(--zemin)}
+  @media (hover:hover) and (pointer:fine){
+    .grup:hover .pikto .v,.dizin a:hover .pikto .v{transform:scale(.6)}
+    .dizin a:hover .ok{transform:translateY(5px)}
+    body.logo-acik .mini-logo:hover{color:var(--tan)}
+    body.logo-tan .mini-logo:hover{color:var(--beyaz)}
+  }
+  @media (max-width:1000px){
+    .gruplar{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grup:nth-child(odd){padding-left:0;border-left:0}
+    .grup:nth-child(even){padding-right:0}
+    .grup:nth-child(n+3){border-top:1px solid var(--c);margin-top:1.6rem}
+    .paragraflar{columns:1}
+  }
+  @media (max-width:760px){
+    .acilis,.alan{--serit-y:62px}
+    .acilis-metin,.alan-ust{grid-template-columns:minmax(0,1fr)}
+    .dizin{grid-template-columns:minmax(0,1fr)}
+    .dizin li + li{border-left:0;border-top:1px solid var(--c)}
+    .dizin a,.dizin li:first-child a{grid-template-columns:44px auto 1fr;padding:1.2rem 0}
+    .dizin .pikto{grid-column:1;grid-row:1/3;width:40px;height:40px;margin:0;align-self:center}
+    .dizin .alt{grid-column:2/-1;font-size:.86rem}
+    .dizin .ok{right:0}
+    .alan h2{font-size:clamp(3.2rem,17.5vw,6rem)}
+    .desen{aspect-ratio:4/3}
+  }
+  @media (max-width:560px){
+    .serit span + span{display:none}   /* sayfa adiyla cakismasin: yalniz numara */
+    .gruplar{grid-template-columns:minmax(0,1fr)}
+    .grup,.grup:nth-child(n){display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 1.1rem;padding:1.4rem 0;margin:0;border-left:0}
+    .grup + .grup{border-top:1px solid var(--c)}
+    .grup .pikto{width:36px;height:36px}
+    .grup h4{margin:.45rem 0 1rem}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .pikto .v,.dizin .ok{transition:none} }
 </style>
 </head>
 <body>
@@ -356,58 +429,115 @@
   <h1 lang="en">Capabilities</h1>
 </header>
 
-<!-- ---------- TUM ISLER ---------- -->
-<main class="works-govde">
-  <div class="giris reveal">
-    <div data-tr lang="tr">
-      <p>TAN, tasarım, deneyim ve teknoloji alanlarındaki uzmanlıklarını bir araya getirerek markalar, kültür ve sanat kurumları ve yaratıcı endüstriler için projeler, ürünler ve sistemler geliştirir.</p>
-      <p>Araştırma ve konsept geliştirmeden tasarım, yazılım geliştirme ve uygulamaya kadar uzanan bütüncül bir üretim yaklaşımı benimser. Her projenin ihtiyaçlarına göre farklı disiplinleri bir araya getirerek fiziksel ve dijital dünyalar arasında yeni ilişkiler kurar.</p>
+<!-- ---------- CAPABILITIES ---------- -->
+<main>
+  <!-- Giris: buyuk cumle + uc alanin dizini -->
+  <section class="acilis">
+    <div class="ust-maske" aria-hidden="true"></div>
+    <div class="acilis-metin reveal">
+      <p class="cumle" data-tr lang="tr">TAN, tasarım, deneyim ve teknoloji alanlarındaki uzmanlıklarını bir araya getirerek markalar, kültür ve sanat kurumları ve yaratıcı endüstriler için projeler, ürünler ve sistemler geliştirir.</p>
+      <p class="ek" data-tr lang="tr">Araştırma ve konsept geliştirmeden tasarım, yazılım geliştirme ve uygulamaya kadar uzanan bütüncül bir üretim yaklaşımı benimser. Her projenin ihtiyaçlarına göre farklı disiplinleri bir araya getirerek fiziksel ve dijital dünyalar arasında yeni ilişkiler kurar.</p>
+      <p class="cumle" data-en lang="en">TAN brings together expertise across design, experience and technology to develop projects, products and systems for brands, cultural institutions and the creative industries.</p>
+      <p class="ek" data-en lang="en">Its integrated approach spans research and concept development, design, software development and implementation. By combining disciplines in response to the needs of each project, TAN creates new relationships between physical and digital environments.</p>
     </div>
-    <div data-en lang="en">
-      <p>TAN brings together expertise across design, experience and technology to develop projects, products and systems for brands, cultural institutions and the creative industries.</p>
-      <p>Its integrated approach spans research and concept development, design, software development and implementation. By combining disciplines in response to the needs of each project, TAN creates new relationships between physical and digital environments.</p>
-    </div>
-  </div>
-  <ul class="hizmetler">
-    <li class="hizmet reveal">
-      <span class="no">01</span>
-      <h3 class="baslik" lang="en">Design</h3>
-      <div class="aciklama">
-        <h4 class="alt-baslik" lang="en">Visual Communication &amp; Creative Direction</h4>
-        <div data-tr lang="tr">
+    <ul class="dizin reveal">
+      <li><a href="#design" lang="en"><svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="22" height="22"/><circle class="v" cx="37" cy="11" r="11"/><path d="M0 48L11 26 22 48z"/><path d="M26 48V26a22 22 0 0 1 22 22z"/></svg><span class="no">01</span><span class="ad">Design</span><span class="alt">Visual Communication &amp; Creative Direction</span><span class="ok" aria-hidden="true">&darr;</span></a></li>
+      <li><a href="#experience" lang="en"><svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="6"/><circle class="v" cx="24" cy="24" r="9"/></svg><span class="no">02</span><span class="ad">Experience</span><span class="alt">Interactive &amp; Immersive Experiences</span><span class="ok" aria-hidden="true">&darr;</span></a></li>
+      <li><a href="#technology" lang="en"><svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="8" height="8"/><rect x="0" y="20" width="8" height="8"/><rect x="0" y="40" width="8" height="8"/><rect x="20" y="0" width="8" height="8"/><rect x="20" y="40" width="8" height="8"/><rect x="40" y="0" width="8" height="8"/><rect x="40" y="20" width="8" height="8"/><rect x="40" y="40" width="8" height="8"/><circle class="v" cx="24" cy="24" r="9"/></svg><span class="no">03</span><span class="ad">Technology</span><span class="alt">Creative Technologies &amp; Intelligent Systems</span><span class="ok" aria-hidden="true">&darr;</span></a></li>
+    </ul>
+  </section>
+
+  <section class="alan design" id="design">
+    <div class="serit" lang="en" aria-hidden="true"><span>01</span><span>Design</span></div>
+    <div class="alan-ust">
+      <canvas class="desen" data-desen="design" aria-hidden="true"></canvas>
+      <div class="alan-metin reveal">
+        <h2 lang="en">Design</h2>
+        <h3 lang="en">Visual Communication &amp; Creative Direction</h3>
+        <div class="paragraflar" data-tr lang="tr">
           <p>TAN, markaların ve kurumların görsel iletişim stratejileri, tasarım dilleri ve yaratıcı sistemleri üzerine çalışır. Araştırma, konsept geliştirme, tipografi, sanat yönetimi ve dijital tasarım aracılığıyla farklı temas noktalarında bütüncül ve sürdürülebilir görsel iletişim sistemleri geliştirir.</p>
           <p>Tasarımı yalnızca estetik bir üretim olarak değil, bilginin aktarılması, anlatıların oluşturulması ve insanların markalarla, kurumlarla ve kültürel içeriklerle kurduğu ilişkinin şekillendirilmesi için bir araç olarak ele alır.</p>
-          <h5 class="liste-ad">Uzmanlık alanları</h5>
-          <ul class="etiketler">
-            <li>Görsel iletişim tasarımı</li>
+        </div>
+        <div class="paragraflar" data-en lang="en">
+          <p>TAN works on visual communication strategies, design languages and creative systems for brands and institutions. Through research, concept development, typography, art direction and digital design, TAN develops cohesive and sustainable visual communication systems across multiple touchpoints.</p>
+          <p>TAN approaches design not merely as an aesthetic practice, but as a means of communicating information, building narratives and shaping the relationships people form with brands, institutions and cultural content.</p>
+        </div>
+      </div>
+    </div>
+    <h3 class="liste-ad" data-tr lang="tr">Uzmanlık alanları</h3>
+    <h3 class="liste-ad" data-en lang="en">Capabilities</h3>
+    <div class="gruplar reveal">
+      <div class="grup">
+        <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><rect x="0" y="32" width="16" height="16"/><rect x="16" y="24" width="16" height="24"/><rect x="32" y="16" width="16" height="32"/><circle class="v" cx="40" cy="8" r="8"/></svg>
+        <div class="grup-ic" data-tr lang="tr">
+          <h4>Strateji ve Yön</h4>
+          <ul>
             <li>Görsel iletişim stratejisi</li>
-            <li>Marka tasarım sistemleri</li>
-            <li>Sanat yönetimi ve yaratıcı direktörlük</li>
             <li>Araştırma ve konsept geliştirme</li>
+            <li>Sanat yönetimi ve yaratıcı direktörlük</li>
+          </ul>
+        </div>
+        <div class="grup-ic" data-en lang="en">
+          <h4>Strategy &amp; Direction</h4>
+          <ul>
+            <li>Visual Communication Strategy</li>
+            <li>Research &amp; Concept Development</li>
+            <li>Art Direction &amp; Creative Direction</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grup">
+        <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="22" height="22"/><circle class="v" cx="37" cy="11" r="11"/><path d="M0 48L11 26 22 48z"/><path d="M26 48V26a22 22 0 0 1 22 22z"/></svg>
+        <div class="grup-ic" data-tr lang="tr">
+          <h4>Kimlik ve Sistem</h4>
+          <ul>
+            <li>Görsel iletişim tasarımı</li>
+            <li>Marka tasarım sistemleri</li>
             <li>Tipografi ve tipografik sistemler</li>
+          </ul>
+        </div>
+        <div class="grup-ic" data-en lang="en">
+          <h4>Identity &amp; Systems</h4>
+          <ul>
+            <li>Visual Communication Design</li>
+            <li>Brand Design Systems</li>
+            <li>Typography &amp; Typographic Systems</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grup">
+        <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><rect x="0" y="6" width="22" height="36"/><rect class="v" x="26" y="6" width="22" height="16"/><rect x="26" y="26" width="22" height="4"/><rect x="26" y="32" width="22" height="4"/><rect x="26" y="38" width="14" height="4"/></svg>
+        <div class="grup-ic" data-tr lang="tr">
+          <h4>Kampanya ve Yayın</h4>
+          <ul>
             <li>Kampanya tasarımı</li>
             <li>Sergi ve kültür-sanat iletişimi</li>
             <li>Editoryal tasarım</li>
+          </ul>
+        </div>
+        <div class="grup-ic" data-en lang="en">
+          <h4>Campaign &amp; Editorial</h4>
+          <ul>
+            <li>Campaign Design</li>
+            <li>Exhibition, Arts &amp; Cultural Communication</li>
+            <li>Editorial Design</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grup">
+        <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="48" height="10"/><rect x="0" y="30" width="12" height="18"/><rect class="v" x="18" y="18" width="12" height="30"/><rect x="36" y="24" width="12" height="24"/></svg>
+        <div class="grup-ic" data-tr lang="tr">
+          <h4>Dijital ve Veri</h4>
+          <ul>
             <li>Dijital tasarım</li>
             <li>Kullanıcı arayüzü ve deneyim tasarımı</li>
             <li>Bilgi tasarımı ve veri görselleştirme</li>
             <li>Üretken ve algoritmik tasarım</li>
           </ul>
         </div>
-        <div data-en lang="en">
-          <p>TAN works on visual communication strategies, design languages and creative systems for brands and institutions. Through research, concept development, typography, art direction and digital design, TAN develops cohesive and sustainable visual communication systems across multiple touchpoints.</p>
-          <p>TAN approaches design not merely as an aesthetic practice, but as a means of communicating information, building narratives and shaping the relationships people form with brands, institutions and cultural content.</p>
-          <h5 class="liste-ad">Capabilities</h5>
-          <ul class="etiketler">
-            <li>Visual Communication Design</li>
-            <li>Visual Communication Strategy</li>
-            <li>Brand Design Systems</li>
-            <li>Art Direction &amp; Creative Direction</li>
-            <li>Research &amp; Concept Development</li>
-            <li>Typography &amp; Typographic Systems</li>
-            <li>Campaign Design</li>
-            <li>Exhibition, Arts &amp; Cultural Communication</li>
-            <li>Editorial Design</li>
+        <div class="grup-ic" data-en lang="en">
+          <h4>Digital &amp; Data</h4>
+          <ul>
             <li>Digital Design</li>
             <li>User Interface &amp; User Experience Design</li>
             <li>Information Design &amp; Data Visualization</li>
@@ -415,51 +545,105 @@
           </ul>
         </div>
       </div>
-    </li>
-    <li class="hizmet reveal">
-      <span class="no">02</span>
-      <h3 class="baslik" lang="en">Experience</h3>
-      <div class="aciklama">
-        <h4 class="alt-baslik" lang="en">Interactive &amp; Immersive Experiences</h4>
-        <div data-tr lang="tr">
+    </div>
+  </section>
+
+  <section class="alan experience" id="experience">
+    <div class="serit" lang="en" aria-hidden="true"><span>02</span><span>Experience</span></div>
+    <div class="alan-ust">
+      <canvas class="desen" data-desen="experience" aria-hidden="true"></canvas>
+      <div class="alan-metin reveal">
+        <h2 lang="en">Experience</h2>
+        <h3 lang="en">Interactive &amp; Immersive Experiences</h3>
+        <div class="paragraflar" data-tr lang="tr">
           <p>TAN, insanların fiziksel ve dijital çevreleriyle kurduğu etkileşimleri araştırarak interaktif, mekânsal ve dijital deneyimler tasarlar ve geliştirir.</p>
           <p>Kültür-sanat kurumları, müzeler, sergiler, markalar ve kamusal alanlar için izleyicinin deneyimin aktif bir parçasına dönüştüğü çalışmalar üretir. Bilgisayarlı görü, hareket takibi, gerçek zamanlı görsel sistemler ve yaratıcı kodlama gibi teknolojileri tasarım süreçleriyle bir araya getirir.</p>
           <p>Konsept geliştirmeden yazılım, prototipleme ve mekâna entegrasyona kadar deneyimin farklı katmanlarını birlikte ele alır.</p>
-          <h5 class="liste-ad">Uzmanlık alanları</h5>
-          <ul class="etiketler">
+        </div>
+        <div class="paragraflar" data-en lang="en">
+          <p>TAN explores how people interact with their physical and digital surroundings, designing and developing interactive, spatial and digital experiences.</p>
+          <p>For cultural institutions, museums, exhibitions, brands and public spaces, TAN creates work that transforms audiences into active participants in the experience. Technologies such as computer vision, motion tracking, real-time visual systems and creative coding are integrated into the design process.</p>
+          <p>TAN works across the different layers of an experience, from concept development to software, prototyping and spatial integration.</p>
+        </div>
+      </div>
+    </div>
+    <h3 class="liste-ad" data-tr lang="tr">Uzmanlık alanları</h3>
+    <h3 class="liste-ad" data-en lang="en">Capabilities</h3>
+    <div class="gruplar reveal">
+      <div class="grup">
+        <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="6"/><circle class="v" cx="24" cy="24" r="9"/></svg>
+        <div class="grup-ic" data-tr lang="tr">
+          <h4>Enstalasyon</h4>
+          <ul>
             <li>İnteraktif deneyim tasarımı</li>
             <li>İnteraktif enstalasyonlar</li>
             <li>Dijital sanat enstalasyonları</li>
-            <li>Sürükleyici deneyimler (<span lang="en">Immersive Experiences</span>)</li>
+            <li>Sürükleyici deneyimler <span class="ing" lang="en">Immersive Experiences</span></li>
+          </ul>
+        </div>
+        <div class="grup-ic" data-en lang="en">
+          <h4>Installation</h4>
+          <ul>
+            <li>Interactive Experience Design</li>
+            <li>Interactive Installations</li>
+            <li>Digital Art Installations</li>
+            <li>Immersive Experiences</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grup">
+        <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M0 0L16 16V32L0 48z"/><path d="M48 0L32 16V32L48 48z"/><rect class="v" x="16" y="16" width="16" height="16"/></svg>
+        <div class="grup-ic" data-tr lang="tr">
+          <h4>Mekân</h4>
+          <ul>
             <li>Mekânsal deneyim tasarımı</li>
             <li>Sergi ve müze deneyimleri</li>
             <li>Deneyimsel marka projeleri</li>
+          </ul>
+        </div>
+        <div class="grup-ic" data-en lang="en">
+          <h4>Space</h4>
+          <ul>
+            <li>Spatial Experience Design</li>
+            <li>Exhibition &amp; Museum Experiences</li>
+            <li>Experiential Brand Projects</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grup">
+        <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M0 24Q24-6 48 24Q24 54 0 24z"/><circle class="v" cx="24" cy="24" r="8"/></svg>
+        <div class="grup-ic" data-tr lang="tr">
+          <h4>Algılama</h4>
+          <ul>
             <li>İnsan-bilgisayar etkileşimi</li>
-            <li>Bilgisayarlı görü (<span lang="en">Computer Vision</span>)</li>
-            <li>Hareket ve insan takibi (<span lang="en">Motion &amp; Person Tracking</span>)</li>
-            <li>Yaratıcı kodlama (<span lang="en">Creative Coding</span>)</li>
-            <li>Üretken görsel sistemler (<span lang="en">Generative Visual Systems</span>)</li>
+            <li>Bilgisayarlı görü <span class="ing" lang="en">Computer Vision</span></li>
+            <li>Hareket ve insan takibi <span class="ing" lang="en">Motion &amp; Person Tracking</span></li>
+          </ul>
+        </div>
+        <div class="grup-ic" data-en lang="en">
+          <h4>Sensing</h4>
+          <ul>
+            <li>Human–Computer Interaction</li>
+            <li>Computer Vision</li>
+            <li>Motion &amp; Person Tracking</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grup">
+        <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M18 4v10L9 24l9 10v10L0 24z"/><path d="M30 4v10l9 10-9 10v10l18-20z"/><circle class="v" cx="24" cy="24" r="5"/></svg>
+        <div class="grup-ic" data-tr lang="tr">
+          <h4>Kod ve Gerçek Zaman</h4>
+          <ul>
+            <li>Yaratıcı kodlama <span class="ing" lang="en">Creative Coding</span></li>
+            <li>Üretken görsel sistemler <span class="ing" lang="en">Generative Visual Systems</span></li>
             <li>Gerçek zamanlı görsel üretim</li>
             <li>İnteraktif yazılım ve prototip geliştirme</li>
             <li>Deneysel oyun ve etkileşim mekanikleri</li>
           </ul>
         </div>
-        <div data-en lang="en">
-          <p>TAN explores how people interact with their physical and digital surroundings, designing and developing interactive, spatial and digital experiences.</p>
-          <p>For cultural institutions, museums, exhibitions, brands and public spaces, TAN creates work that transforms audiences into active participants in the experience. Technologies such as computer vision, motion tracking, real-time visual systems and creative coding are integrated into the design process.</p>
-          <p>TAN works across the different layers of an experience, from concept development to software, prototyping and spatial integration.</p>
-          <h5 class="liste-ad">Capabilities</h5>
-          <ul class="etiketler">
-            <li>Interactive Experience Design</li>
-            <li>Interactive Installations</li>
-            <li>Digital Art Installations</li>
-            <li>Immersive Experiences</li>
-            <li>Spatial Experience Design</li>
-            <li>Exhibition &amp; Museum Experiences</li>
-            <li>Experiential Brand Projects</li>
-            <li>Human–Computer Interaction</li>
-            <li>Computer Vision</li>
-            <li>Motion &amp; Person Tracking</li>
+        <div class="grup-ic" data-en lang="en">
+          <h4>Code &amp; Real Time</h4>
+          <ul>
             <li>Creative Coding</li>
             <li>Generative Visual Systems</li>
             <li>Real-Time Visual Production</li>
@@ -468,63 +652,117 @@
           </ul>
         </div>
       </div>
-    </li>
-    <li class="hizmet reveal">
-      <span class="no">03</span>
-      <h3 class="baslik" lang="en">Technology</h3>
-      <div class="aciklama">
-        <h4 class="alt-baslik" lang="en">Creative Technologies &amp; Intelligent Systems</h4>
-        <div data-tr lang="tr">
+    </div>
+  </section>
+
+  <section class="alan technology" id="technology">
+    <div class="serit" lang="en" aria-hidden="true"><span>03</span><span>Technology</span></div>
+    <div class="alan-ust">
+      <canvas class="desen" data-desen="technology" aria-hidden="true"></canvas>
+      <div class="alan-metin reveal">
+        <h2 lang="en">Technology</h2>
+        <h3 lang="en">Creative Technologies &amp; Intelligent Systems</h3>
+        <div class="paragraflar" data-tr lang="tr">
           <p>TAN, yaratıcı endüstrilerin değişen ihtiyaçlarına yönelik dijital ürünler, özel yazılımlar ve yapay zekâ destekli sistemler geliştirir.</p>
           <p>Teknolojiyi yalnızca mevcut süreçleri hızlandıran bir araç olarak değil, yeni yaratıcı üretim biçimlerinin ortaya çıkmasını sağlayan bir araştırma ve geliştirme alanı olarak ele alır.</p>
           <p>Markaların, tasarım stüdyolarının, kreatif ajansların ve yaratıcı ekiplerin bilgi, araştırma, karar alma ve üretim süreçlerini destekleyen sistemler üzerine çalışır. İnsan yaratıcılığını ve yaratıcı karar mekanizmalarını merkeze alarak yapay zekânın tasarım ve üretim süreçlerine entegrasyonunu araştırır.</p>
           <p>Müşterilerine yönelik özel teknolojik projelerin yanı sıra yaratıcı endüstriler için kendi dijital ürünlerini ve teknolojilerini geliştirir.</p>
-          <h5 class="liste-ad">Uzmanlık ve geliştirme alanları</h5>
-          <ul class="etiketler">
-            <li>Yaratıcı teknolojiler (<span lang="en">Creative Technology</span>)</li>
-            <li>Dijital ürün tasarımı ve geliştirme</li>
-            <li>Özel yazılım geliştirme</li>
-            <li>Yapay zekâ destekli sistemler</li>
-            <li>Yapay zekâ entegrasyonu</li>
-            <li>Yapay zekâ ajanları (<span lang="en">AI Agents</span>)</li>
-            <li>Üretken yapay zekâ (<span lang="en">Generative AI</span>)</li>
-            <li>Yaratıcı zekâ sistemleri (<span lang="en">Creative Intelligence Systems</span>)</li>
-            <li>Yaratıcı üretim platformları</li>
-            <li>Marka hafızası ve bilgi sistemleri</li>
-            <li>Yapay zekâ destekli yaratıcı karar mekanizmaları</li>
-            <li>Yaratıcı iş akışlarının otomasyonu</li>
-            <li>Yapay zekâ ve veri analizi</li>
-            <li>İnsan ve yapay zekâ iş birliği</li>
-            <li>Araştırma, geliştirme ve teknolojik prototipleme</li>
-          </ul>
         </div>
-        <div data-en lang="en">
+        <div class="paragraflar" data-en lang="en">
           <p>TAN develops digital products, custom software and AI-powered systems in response to the evolving needs of the creative industries.</p>
           <p>TAN approaches technology not only as a means of accelerating existing processes, but as an area of research and development that enables new forms of creative production.</p>
           <p>Its work explores systems that support the knowledge, research, decision-making and production processes of brands, design studios, creative agencies and creative teams. Placing human creativity and creative decision-making at the centre, TAN investigates how artificial intelligence can be integrated into design and production workflows.</p>
           <p>Alongside custom technology projects for clients, TAN develops its own digital products and technologies for the creative industries.</p>
-          <h5 class="liste-ad">Capabilities &amp; Areas of Development</h5>
-          <ul class="etiketler">
+        </div>
+      </div>
+    </div>
+    <h3 class="liste-ad" data-tr lang="tr">Uzmanlık ve geliştirme alanları</h3>
+    <h3 class="liste-ad" data-en lang="en">Capabilities &amp; Areas of Development</h3>
+    <div class="gruplar reveal">
+      <div class="grup">
+        <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path class="v" d="M24 0L48 12 24 24 0 12z"/><path d="M0 18l24 12 24-12v7L24 37 0 25z"/><path d="M0 30l24 12 24-12v6L24 48 0 36z"/></svg>
+        <div class="grup-ic" data-tr lang="tr">
+          <h4>Ürün ve Yazılım</h4>
+          <ul>
+            <li>Yaratıcı teknolojiler <span class="ing" lang="en">Creative Technology</span></li>
+            <li>Dijital ürün tasarımı ve geliştirme</li>
+            <li>Özel yazılım geliştirme</li>
+            <li>Araştırma, geliştirme ve teknolojik prototipleme</li>
+          </ul>
+        </div>
+        <div class="grup-ic" data-en lang="en">
+          <h4>Product &amp; Software</h4>
+          <ul>
             <li>Creative Technology</li>
             <li>Digital Product Design &amp; Development</li>
             <li>Custom Software Development</li>
-            <li>AI-Powered Systems</li>
-            <li>AI Integration</li>
-            <li>AI Agents</li>
-            <li>Generative AI</li>
-            <li>Creative Intelligence Systems</li>
-            <li>Creative Production Platforms</li>
-            <li>Brand Memory &amp; Knowledge Systems</li>
-            <li>AI-Assisted Creative Decision-Making</li>
-            <li>Creative Workflow Automation</li>
-            <li>Artificial Intelligence &amp; Data Analysis</li>
-            <li>Human–AI Collaboration</li>
             <li>Research, Development &amp; Technology Prototyping</li>
           </ul>
         </div>
       </div>
-    </li>
-  </ul>
+      <div class="grup">
+        <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="8" height="8"/><rect x="0" y="20" width="8" height="8"/><rect x="0" y="40" width="8" height="8"/><rect x="20" y="0" width="8" height="8"/><rect x="20" y="40" width="8" height="8"/><rect x="40" y="0" width="8" height="8"/><rect x="40" y="20" width="8" height="8"/><rect x="40" y="40" width="8" height="8"/><circle class="v" cx="24" cy="24" r="9"/></svg>
+        <div class="grup-ic" data-tr lang="tr">
+          <h4>Yapay Zekâ</h4>
+          <ul>
+            <li>Yapay zekâ destekli sistemler</li>
+            <li>Yapay zekâ entegrasyonu</li>
+            <li>Yapay zekâ ajanları <span class="ing" lang="en">AI Agents</span></li>
+            <li>Üretken yapay zekâ <span class="ing" lang="en">Generative AI</span></li>
+          </ul>
+        </div>
+        <div class="grup-ic" data-en lang="en">
+          <h4>Artificial Intelligence</h4>
+          <ul>
+            <li>AI-Powered Systems</li>
+            <li>AI Integration</li>
+            <li>AI Agents</li>
+            <li>Generative AI</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grup">
+        <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><circle cx="17" cy="24" r="17"/><circle cx="31" cy="24" r="17"/><path class="v" d="M24 8.51A17 17 0 0 1 24 39.49A17 17 0 0 1 24 8.51z"/></svg>
+        <div class="grup-ic" data-tr lang="tr">
+          <h4>Yaratıcı Zekâ</h4>
+          <ul>
+            <li>Yaratıcı zekâ sistemleri <span class="ing" lang="en">Creative Intelligence Systems</span></li>
+            <li>Marka hafızası ve bilgi sistemleri</li>
+            <li>Yapay zekâ destekli yaratıcı karar mekanizmaları</li>
+            <li>İnsan ve yapay zekâ iş birliği</li>
+          </ul>
+        </div>
+        <div class="grup-ic" data-en lang="en">
+          <h4>Creative Intelligence</h4>
+          <ul>
+            <li>Creative Intelligence Systems</li>
+            <li>Brand Memory &amp; Knowledge Systems</li>
+            <li>AI-Assisted Creative Decision-Making</li>
+            <li>Human–AI Collaboration</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grup">
+        <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="16" height="16"/><path d="M16 5h27v15h5l-8 10-8-10h5v-9H16z"/><rect class="v" x="32" y="34" width="16" height="14"/><rect x="0" y="34" width="28" height="14"/></svg>
+        <div class="grup-ic" data-tr lang="tr">
+          <h4>Üretim ve İş Akışı</h4>
+          <ul>
+            <li>Yaratıcı üretim platformları</li>
+            <li>Yaratıcı iş akışlarının otomasyonu</li>
+            <li>Yapay zekâ ve veri analizi</li>
+          </ul>
+        </div>
+        <div class="grup-ic" data-en lang="en">
+          <h4>Production &amp; Workflow</h4>
+          <ul>
+            <li>Creative Production Platforms</li>
+            <li>Creative Workflow Automation</li>
+            <li>Artificial Intelligence &amp; Data Analysis</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <!-- ---------- FOOTER ---------- -->
@@ -617,6 +855,130 @@
     });
     document.documentElement.addEventListener('mouseleave', gizle);
   }
+  // ---------- Logo rengi: ustundeki alanin zeminine gore ----------
+  (function(){
+    const koyu = document.getElementById('experience'), tan = document.getElementById('technology');
+    const ustunde = el=>{ const r = el.getBoundingClientRect(); return r.top <= 34 && r.bottom > 34; };
+    function guncelle(){
+      document.body.classList.toggle('logo-acik', ustunde(koyu));
+      document.body.classList.toggle('logo-tan', ustunde(tan));
+    }
+    addEventListener('scroll', guncelle, {passive:true});
+    addEventListener('resize', guncelle);
+    guncelle();
+  })();
+
+  // ---------- Desenler: ayni moduler izgara, uc davranis ----------
+  // design: karolar ceyrek tur donerek yeni kompozisyon kurar
+  // experience: noktalar imlece (yoksa gezinen bir noktaya) tepki verir
+  // technology: izgarada yuruyen sinyaller iz birakir
+  (function(){
+    const durgun = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const SIYAH='#0B0B0B', ZEMIN='#EFEDE9', TAN='#E6C299';
+    let tohum = 11;
+    const rast = ()=> (tohum = (tohum * 16807) % 2147483647) / 2147483647;
+
+    function tasarim(){
+      let karo = [], anahtar = '', sonraki = 0;
+      return (c, w, h, t)=>{
+        const nx = 6, b = w / nx, ny = Math.max(1, Math.round(h / b)), by = h / ny;
+        if(anahtar !== nx + 'x' + ny){
+          anahtar = nx + 'x' + ny; karo = [];
+          for(let i = 0; i < nx * ny; i++) karo.push({tur:Math.floor(rast()*4), a:Math.floor(rast()*4), b0:0, bas:-9, tan:rast() < .14});
+        }
+        if(t > sonraki){
+          sonraki = t + .28;
+          const k = karo[Math.floor(rast()*karo.length)];
+          if(t - k.bas > 1){ k.a += 1; k.bas = t; }
+        }
+        karo.forEach((k, i)=>{
+          const p = Math.min(1, Math.max(0, (t - k.bas) / .8)), y = 1 - Math.pow(1 - p, 3);
+          c.save();
+          c.translate((i % nx + .5) * b, (Math.floor(i / nx) + .5) * by);
+          c.rotate((k.a - 1 + y) * Math.PI / 2);
+          c.fillStyle = k.tan ? TAN : SIYAH;
+          const r = b / 2;
+          c.beginPath();
+          if(k.tur === 0){ c.moveTo(-r,-r); c.arc(-r,-r, b, 0, Math.PI/2); }
+          else if(k.tur === 1){ c.moveTo(-r,-r); c.lineTo(r,-r); c.lineTo(-r,r); }
+          else if(k.tur === 2){ c.rect(-r,-r, b, r); }
+          else { c.arc(0,0, r * .5, 0, 7); }
+          c.fill();
+          c.restore();
+        });
+      };
+    }
+    function deneyim(durum){
+      let x = .5, y = .5;
+      return (c, w, h, t)=>{
+        const hx = durum.imlec ? durum.imlec[0] : w * (.5 + .34 * Math.cos(t * .5));
+        const hy = durum.imlec ? durum.imlec[1] : h * (.5 + .34 * Math.sin(t * .8));
+        x += (hx / w - x) * .08; y += (hy / h - y) * .08;
+        const n = 16, b = w / n, ny = Math.round(h / b), by = h / ny;
+        for(let j = 0; j < ny; j++) for(let i = 0; i < n; i++){
+          const cx = (i + .5) * b, cy = (j + .5) * by;
+          const u = Math.hypot(cx - x * w, cy - y * h) / w;
+          const guc = Math.max(0, 1 - u / .55);
+          const dalga = .5 + .5 * Math.sin(u * 26 - t * 3);
+          c.fillStyle = u < .13 ? TAN : ZEMIN;
+          c.beginPath();
+          c.arc(cx, cy, b * (.07 + .4 * guc * (.45 + .55 * dalga)), 0, 7);
+          c.fill();
+        }
+      };
+    }
+    function teknoloji(){
+      const n = 14; let iz = new Float32Array(n * n), gez = [], son = 0;
+      for(let i = 0; i < 7; i++) gez.push({x:Math.floor(rast()*n), y:Math.floor(rast()*n), d:Math.floor(rast()*4)});
+      function adim(){
+        iz = iz.map(v=> v * .93);
+        gez.forEach(g=>{
+          if(rast() < .22) g.d = (g.d + (rast() < .5 ? 1 : 3)) % 4;
+          g.x = (g.x + [1,0,-1,0][g.d] + n) % n;
+          g.y = (g.y + [0,1,0,-1][g.d] + n) % n;
+          iz[g.y * n + g.x] = 1;
+        });
+      }
+      for(let i = 0; i < 40; i++) adim();
+      return (c, w, h, t)=>{
+        if(t - son > .11){ son = t; adim(); }
+        const b = w / n, ny = Math.round(h / b), by = h / ny;
+        for(let j = 0; j < ny; j++) for(let i = 0; i < n; i++){
+          const v = iz[j * n + i], s = b * (.12 + .8 * v);
+          c.fillStyle = v > .99 ? '#FFFFFF' : SIYAH;
+          c.fillRect((i + .5) * b - s/2, (j + .5) * by - s/2, s, s);
+        }
+      };
+    }
+
+    document.querySelectorAll('canvas.desen').forEach(tuval=>{
+      const c = tuval.getContext('2d'), durum = {imlec:null};
+      const ciz = {design:tasarim, experience:deneyim, technology:teknoloji}[tuval.dataset.desen](durum);
+      let w = 0, h = 0, kare = 0;
+      function kareCiz(ms){
+        if(!w) return;
+        c.clearRect(0, 0, w, h);
+        ciz(c, w, h, ms / 1000);
+      }
+      function dongu(ms){ kareCiz(ms); kare = requestAnimationFrame(dongu); }
+      new ResizeObserver(()=>{
+        const o = Math.min(2, devicePixelRatio || 1);
+        w = tuval.clientWidth; h = tuval.clientHeight;
+        tuval.width = w * o; tuval.height = h * o;
+        c.setTransform(o, 0, 0, o, 0, 0);
+        kareCiz(durgun ? 0 : performance.now());
+      }).observe(tuval);
+      if(durgun) return;
+      tuval.addEventListener('pointermove', e=>{ durum.imlec = [e.offsetX, e.offsetY]; });
+      tuval.addEventListener('pointerleave', ()=>{ durum.imlec = null; });
+      // yalnizca ekrandayken calisir
+      new IntersectionObserver(g=>{
+        cancelAnimationFrame(kare);
+        if(g[g.length - 1].isIntersecting) kare = requestAnimationFrame(dongu);
+      }).observe(tuval);
+    });
+  })();
+
   // ---------- Dil butonu (dunya ikonu): TR <-> EN ----------
   // <html lang> degisir; [data-tr]/[data-en] esleri CSS ile gosterilir/gizlenir.
   // Tercih 'tan-dil' anahtarinda tutulur -> sayfalar arasi korunur.
