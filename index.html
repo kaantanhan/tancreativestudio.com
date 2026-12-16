@@ -1833,22 +1833,22 @@
         cancelAnimationFrame(kare);
         if(acik && ekranda && !durgun) kare = requestAnimationFrame(dongu);
       }
-      // Yazilarin kapladigi alanlar (baslik 1.7 kat buyumus haliyle), satir koordinatinda
+      // Yazi sutunlari (baslik 1.7 kat buyumus haliyle) satir boyunca bos kalir:
+      // desen yazilarin ustune/altina degil, yalnizca sagina ve soluna gelir.
       function kutulariOlc(){
         durum.kutular = [];
         if(hepsi.matches) return;
-        const pay = 12, bas = satir.querySelector('.baslik'), ad = bas.querySelector('a');
-        const ekle = (x, y, g, y2)=> durum.kutular.push([x - pay, y - pay, x + g + pay, y + y2 + pay]);
-        const oy = bas.offsetTop + bas.offsetHeight / 2, by = bas.offsetHeight * 1.7;
-        ekle(bas.offsetLeft, oy - by / 2, ad.offsetWidth * 1.7, by);
-        const ac = satir.querySelector('.aciklama');
-        const yer = satir.getBoundingClientRect();
-        ac.querySelectorAll('p, .etiketler').forEach(p=>{
+        const pay = 14, yer = satir.getBoundingClientRect(), bas = satir.querySelector('.baslik');
+        const sutun = (sol, sag)=> durum.kutular.push([sol - pay, -1e4, sag + pay, 1e4]);
+        sutun(-1e4, bas.offsetLeft + bas.querySelector('a').offsetWidth * 1.7);
+        let sol = 1e9, sag = -1e9;
+        satir.querySelectorAll('.aciklama p, .aciklama .etiketler').forEach(p=>{
           if(!p.offsetWidth) return;                       // gizli dil
           const ar = document.createRange(); ar.selectNodeContents(p);
           const m = ar.getBoundingClientRect();
-          ekle(m.left - yer.left, m.top - yer.top, m.width, m.height);
+          sol = Math.min(sol, m.left - yer.left); sag = Math.max(sag, m.right - yer.left);
         });
+        if(sag > sol) sutun(sol, sag);
       }
       function ac(x, y){
         kutulariOlc();
