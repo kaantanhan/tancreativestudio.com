@@ -349,23 +349,10 @@
   .grup li{font-size:.95rem;line-height:1.35;padding:.6rem 0;border-top:1px solid var(--c)}
   .grup .ing{display:block;font-size:.84rem;color:var(--ikincil)}
 
-  /* Hedef sektorler: buyuk satirlar */
-  .sektorler{padding-bottom:clamp(3.5rem,6vw,6rem)}
-  .sektorler h2{font-size:clamp(2rem,4.4vw,4.4rem);font-weight:500;line-height:1;letter-spacing:-.035em;padding:clamp(1rem,2.4vw,2.2rem) 0 clamp(2rem,4vw,3.6rem)}
-  .sektor-liste{list-style:none;border-top:1px solid var(--c)}
-  .sektor-liste li{
-    display:grid;grid-template-columns:44px minmax(0,4fr) minmax(0,7fr);column-gap:clamp(1.4rem,2.4vw,2.4rem);align-items:center;
-    padding:1.35rem 0;border-bottom:1px solid var(--c);transition:padding-left .4s cubic-bezier(.2,.7,.2,1);
-  }
-  .sektor-liste h3{font-size:var(--fs-h3);font-weight:500;line-height:1.15;letter-spacing:-.01em}
-  .sektor-liste p{font-size:var(--fs-body);line-height:1.5;color:var(--ikincil)}
-
   /* Sabit logo, altindaki seridin rengine uyar */
   body.logo-acik .mini-logo,body.logo-acik .sayfa-adi{color:var(--zemin)}
   @media (hover:hover) and (pointer:fine){
     .grup:hover .pikto .v,.dizin a:hover .pikto .v{transform:scale(.6)}
-    .sektor-liste li:hover{padding-left:1.1rem}
-    .sektor-liste li:hover .pikto .v{transform:scale(.6)}
     .dizin a:hover .ok{transform:translateY(5px)}
     body.logo-acik .mini-logo:hover{color:var(--tan)}
     body.logo-tan .mini-logo:hover{color:var(--beyaz)}
@@ -390,9 +377,6 @@
     .desen{aspect-ratio:4/3}
   }
   @media (max-width:560px){
-    .sektor-liste li{grid-template-columns:36px minmax(0,1fr);column-gap:1.6rem;row-gap:.3rem}
-    .sektor-liste .pikto{width:36px;height:36px;grid-row:1/3}
-    .sektor-liste p{grid-column:2}
     .serit span + span{display:none}   /* sayfa adiyla cakismasin: yalniz numara */
     .gruplar{grid-template-columns:minmax(0,1fr)}
     .grup,.grup:nth-child(n){display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 1.1rem;padding:1.4rem 0;margin:0;border-left:0}
@@ -400,7 +384,7 @@
     .grup .pikto{width:36px;height:36px}
     .grup h4{margin:.45rem 0 1rem}
   }
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .pikto .v,.dizin .ok,.sektor-liste li{transition:none} }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .pikto .v,.dizin .ok{transition:none} }
 </style>
 </head>
 <body>
@@ -480,7 +464,7 @@
         </div>
       </div>
     </div>
-    <h3 class="liste-ad" data-tr lang="tr">Uzmanlık alanları</h3>
+    <h3 class="liste-ad" data-tr lang="tr">Çalışma alanları</h3>
     <h3 class="liste-ad" data-en lang="en">Capabilities</h3>
     <div class="gruplar reveal">
       <div class="grup">
@@ -583,7 +567,7 @@
         </div>
       </div>
     </div>
-    <h3 class="liste-ad" data-tr lang="tr">Uzmanlık alanları</h3>
+    <h3 class="liste-ad" data-tr lang="tr">Çalışma alanları</h3>
     <h3 class="liste-ad" data-en lang="en">Capabilities</h3>
     <div class="gruplar reveal">
       <div class="grup">
@@ -692,7 +676,7 @@
         </div>
       </div>
     </div>
-    <h3 class="liste-ad" data-tr lang="tr">Uzmanlık ve geliştirme alanları</h3>
+    <h3 class="liste-ad" data-tr lang="tr">Çalışma ve geliştirme alanları</h3>
     <h3 class="liste-ad" data-en lang="en">Capabilities &amp; Areas of Development</h3>
     <div class="gruplar reveal">
       <div class="grup">
@@ -778,44 +762,6 @@
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- Hedef sektorler: musteri listesi DEGIL, calisilabilecek alanlar -->
-  <section class="acilis sektorler">
-    <div class="ust-maske" aria-hidden="true"></div>
-    <h2 class="reveal"><span data-tr lang="tr">Hedef çalışma alanları</span><span data-en lang="en">Who We Work With</span></h2>
-    <ul class="sektor-liste reveal">
-      <li>
-        <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h48v48H0zM8 8v32h32V8z"/><circle class="v" cx="24" cy="24" r="9"/></svg>
-        <h3><span data-tr lang="tr">Sanat ve Kültür</span><span data-en lang="en">Art &amp; Culture</span></h3>
-        <p><span data-tr lang="tr">Müzeler, galeriler, sanat kurumları ve sergiler</span><span data-en lang="en">Museums, galleries, cultural institutions and exhibitions</span></p>
-      </li>
-      <li>
-        <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M0 0h28l20 20-28 28L0 28z"/><circle class="v" cx="13" cy="13" r="6"/></svg>
-        <h3><span data-tr lang="tr">Markalar</span><span data-en lang="en">Brands</span></h3>
-        <p><span data-tr lang="tr">Ulusal ve uluslararası markalar</span><span data-en lang="en">National and international brands</span></p>
-      </li>
-      <li>
-        <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M4 30L34 0l14 14L18 44z"/><path class="v" d="M0 48V34l14 14z"/></svg>
-        <h3><span data-tr lang="tr">Yaratıcı Endüstriler</span><span data-en lang="en">Creative Industries</span></h3>
-        <p><span data-tr lang="tr">Kreatif ajanslar, tasarım ve prodüksiyon stüdyoları</span><span data-en lang="en">Creative agencies, design and production studios</span></p>
-      </li>
-      <li>
-        <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 0L48 15H0z"/><rect x="2" y="20" width="10" height="20"/><rect class="v" x="19" y="20" width="10" height="20"/><rect x="36" y="20" width="10" height="20"/><rect y="43" width="48" height="5"/></svg>
-        <h3><span data-tr lang="tr">Mimarlık ve Mekânlar</span><span data-en lang="en">Architecture &amp; Spaces</span></h3>
-        <p><span data-tr lang="tr">Mimari projeler ve deneyim alanları</span><span data-en lang="en">Architectural projects and experience spaces</span></p>
-      </li>
-      <li>
-        <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M16 0h16v16h16v16H32v16H16V32H0V16h16z"/><circle class="v" cx="24" cy="24" r="6"/></svg>
-        <h3><span data-tr lang="tr">Oyun ve Eğlence</span><span data-en lang="en">Gaming &amp; Entertainment</span></h3>
-        <p><span data-tr lang="tr">Oyun ve eğlence endüstrileri</span><span data-en lang="en">Game and entertainment industries</span></p>
-      </li>
-      <li>
-        <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><rect x="8" y="8" width="32" height="32"/><rect x="11" width="5" height="5"/><rect x="11" y="43" width="5" height="5"/><rect y="11" width="5" height="5"/><rect x="43" y="11" width="5" height="5"/><rect x="21.5" width="5" height="5"/><rect x="21.5" y="43" width="5" height="5"/><rect y="21.5" width="5" height="5"/><rect x="43" y="21.5" width="5" height="5"/><rect x="32" width="5" height="5"/><rect x="32" y="43" width="5" height="5"/><rect y="32" width="5" height="5"/><rect x="43" y="32" width="5" height="5"/><rect class="v" x="17" y="17" width="14" height="14"/></svg>
-        <h3><span data-tr lang="tr">Teknoloji</span><span data-en lang="en">Technology</span></h3>
-        <p><span data-tr lang="tr">Teknoloji şirketleri ve dijital ürün girişimleri</span><span data-en lang="en">Technology companies and digital product ventures</span></p>
-      </li>
-    </ul>
   </section>
 </main>
 
