@@ -245,7 +245,7 @@
     display:grid;grid-template-columns:repeat(3, minmax(0,1fr));align-items:start;
     gap:clamp(2.6rem,3.6vw,4rem) var(--g);
   }
-  .is:nth-child(6n+2) .gorsel,.is:nth-child(6n+4) .gorsel,.is:nth-child(6n+6) .gorsel{aspect-ratio:1/1}
+  .is:nth-child(6n+2) .gorsel,.is:nth-child(6n+4) .gorsel,.is:nth-child(6n+5) .gorsel,.is:nth-child(6n+6) .gorsel{aspect-ratio:1/1}
   .is:nth-child(6n+3) .gorsel{aspect-ratio:3/2}
   .is:nth-child(6n+4){margin-top:calc(var(--w) * -.4375)}
   .is:nth-child(6n+6){margin-top:calc(var(--w) * -.3333)}
@@ -253,6 +253,9 @@
   .is .gorsel{position:relative;display:block;width:100%;aspect-ratio:16/9;background:var(--tgri);overflow:hidden}
   .is .gorsel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
   /* Yayin adi one cikar, haber basligi altinda kucuk kalir */
+  /* Donen kapak: yeni gorsel eskisinin ustunde belirir, arada zemin gorunmez */
+  .is .donen img{opacity:0;z-index:0;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity 0s .8s}
+  .is .donen img.etkin{opacity:1;z-index:1;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .8s ease}
   .is .kunye{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:.9rem}
   .is .yayin{font-size:clamp(1.3rem,1.75vw,1.8rem);font-weight:500;letter-spacing:-.02em;line-height:1.15;transition:color .3s}
   .is .yil{font-family:var(--font-mono);font-size:var(--fs-label);line-height:1.4}
@@ -288,6 +291,7 @@
     .is-grid{grid-template-columns:repeat(2, minmax(0,1fr))}
     .is:nth-child(n){margin-top:0}
     .is:nth-child(n) .gorsel{aspect-ratio:16/9}
+    .is:nth-child(6n+5) .gorsel,.is:nth-child(6n+6) .gorsel{aspect-ratio:1/1}
     .hatlar{display:none}
     .bas{grid-template-columns:repeat(2, minmax(0,1fr))}
     .bas h2{grid-column:1}
@@ -305,7 +309,7 @@
     .kayit .yayin,.kayit .baslik{grid-column:1}
     .kayit .yil{grid-column:2;grid-row:1}
   }
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .is .gorsel img,.kayit .yayin,.yayin::after{transition:none !important} }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .is .donen img,.is .donen img.etkin,.is .gorsel img,.kayit .yayin,.yayin::after{transition:none !important} }
 </style>
 </head>
 <body>
@@ -388,6 +392,7 @@
     "S01": {"src": "images/press-vizor-vogue.jpg", "w": 1420, "h": 986},
     "S04": {"src": "images/press-vizor-2.jpg?2", "w": 1200, "h": 1200},
     "S02": {"src": "images/press-base-2023.jpg", "w": 1800, "h": 1200},
+    "S06": [{"src": "images/press-esik-1.jpg", "w": 1138, "h": 1138}, {"src": "images/press-esik-2.jpg", "w": 1134, "h": 1134}],
     "P02": {"src": "images/yayin-niyetler-2.jpg", "w": 800, "h": 800},
     "S03": {"src": "images/press-vizor-piksel.jpg", "w": 1500, "h": 841}
   },
@@ -437,6 +442,31 @@
     function baslik(a){ const b = el('span', 'baslik', a.title); b.lang = 'tr'; return b; }
     function bitir(n){ if(n.tagName === 'A') n.append(el('span', 'gizli', ' (opens in a new tab)')); return n; }
 
+    // Birden cok kapagi olan haber: gorseller 3,5 sn'de bir yumusak gecisle degisir,
+    // fare/klavye odagi gelince hemen sonrakine gecer. Ekranda degilken durur;
+    // hareket azaltma aciksa kendiliginden donmez.
+    function dondur(kart, kutu){
+      kutu.classList.add('donen');
+      const gorseller = kutu.children;
+      let i = 0, sayac = null, gorunur = false, son = -1e4;
+      const azalt = matchMedia('(prefers-reduced-motion: reduce)');
+      function sonraki(){
+        gorseller[i].classList.remove('etkin');
+        i = (i + 1) % gorseller.length;
+        gorseller[i].classList.add('etkin');
+        son = performance.now();
+      }
+      // gecis bitmeden ikinci kez degistirme (fare kenardan girip cikinca titremesin)
+      function simdi(){ if(performance.now() - son > 900){ sonraki(); kur(); } }
+      function kur(){
+        clearInterval(sayac);
+        if(gorunur && !azalt.matches) sayac = setInterval(sonraki, 3500);
+      }
+      kart.addEventListener('pointerenter', e=>{ if(e.pointerType === 'mouse') simdi(); });
+      kart.addEventListener('focus', ()=>{ if(kart.matches(':focus-visible')) simdi(); });
+      new IntersectionObserver(g=>{ gorunur = g[0].isIntersecting; kur(); }, {threshold:.2}).observe(kutu);
+    }
+
     const secili = document.getElementById('secili');
     veri.selected.forEach(s=>{
       const a = bul.get(s.id);
@@ -445,9 +475,13 @@
       const kart = kap(a, 'is');
       const kutu = el('span', 'gorsel');       // kapak yoksa kutu bos kalir
       if(k){
-        const im = el('img');
-        im.alt = ''; im.width = k.w; im.height = k.h; im.src = k.src;
-        kutu.append(im);
+        const kapaklar = [].concat(k);         // tek gorsel ya da sirayla donen dizi
+        kapaklar.forEach((g, i)=>{
+          const im = el('img', i ? '' : 'etkin');
+          im.alt = ''; im.width = g.w; im.height = g.h; im.src = g.src;
+          kutu.append(im);
+        });
+        if(kapaklar.length > 1) dondur(kart, kutu);
       }
       kart.append(kutu);
       const ust = el('span', 'kunye');
