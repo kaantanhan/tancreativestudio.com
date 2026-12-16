@@ -306,19 +306,15 @@
     font-size:clamp(1rem,1.3vw,1.12rem);line-height:1.65;
   }
 
-  /* Kurucu: isim govde metninin ustunde (musteri adlariyla ayni punto) */
+  /* Kurucu: isim govde metninin ustunde (govdeden bir kademe buyuk) */
   .bolum .kisi{font-size:clamp(1.05rem,1.6vw,1.4rem);font-weight:500;letter-spacing:-.01em;line-height:1.2}
 
   /* Clients */
-  .musteri-intro{
-    font-size:clamp(1rem,1.3vw,1.12rem);line-height:1.6;color:var(--metin-gri);
-    max-width:42rem;margin-bottom:2.2rem;
-  }
-  .musteri-liste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(2rem,4vw,4rem)}
+  .musteri-liste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(1.4rem,2.4vw,2.4rem)}
   .musteri-liste span{
     display:block;
-    font-size:clamp(1.05rem,1.6vw,1.4rem);font-weight:500;letter-spacing:-.01em;
-    padding:.95rem 0;border-top:1px solid var(--cizgi);
+    font-size:.95rem;font-weight:500;letter-spacing:-.01em;
+    line-height:1.35;padding:.7rem 0;border-top:1px solid var(--cizgi);
     transition:color .25s,padding-left .3s cubic-bezier(.2,.7,.2,1);
   }
   .musteri-liste span:hover{color:var(--tan);padding-left:.55rem}
@@ -377,7 +373,7 @@
     .govde .etiket{margin-bottom:.4rem}
     .bolum{grid-template-columns:1fr;gap:.9rem}
     .bolum > .b-etiket{position:static;top:auto;margin-bottom:.3rem}
-    .musteri-liste{grid-template-columns:1fr;gap:0}
+    .musteri-liste{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.2rem}
     .iletisim .satir{grid-template-columns:1fr;gap:.25rem}
   }
   @media (max-width: 560px){
@@ -532,15 +528,16 @@
 <section class="bolum">
   <span class="b-etiket" data-tr>Müşteriler &amp; İş Birlikleri</span>
   <span class="b-etiket" data-en lang="en">Clients &amp; Collaborations</span>
-  <div>
-    <p class="musteri-intro" data-tr>Hassasiyete ve uzun soluklu iş birliğine değer veren kurum ve markalarla çalışıyoruz.</p>
-    <p class="musteri-intro" data-en lang="en">We work with institutions and brands that value precision and long-term collaboration.</p>
-    <div class="musteri-liste" lang="en">
-      <span>Akbank Sanat</span><span>Borusan Contemporary</span>
-      <span>Borusan Sanat</span><span>Yapı Kredi Kültür Sanat</span>
-      <span>Les Benjamins</span><span>Paribu</span>
-      <span>Allianz</span><span>Emaar</span>
-    </div>
+  <div class="musteri-liste" lang="tr">
+    <span>Les Benjamins</span><span>Borusan Sanat</span><span>Akbank Sanat</span>
+    <span>Paribu</span><span>Beymen</span><span>Yapı Kredi Kültür Sanat</span>
+    <span>Allianz</span><span>İstanbul Büyükşehir Belediyesi</span><span>İstanbul Devlet Resim ve Heykel Müzesi</span>
+    <span>Borusan Contemporary</span><span>Beymen Club</span><span>Borusan Kocabıyık Vakfı</span>
+    <span>Lu Beauté</span><span>Emaar</span><span>Sinopale</span>
+    <span>CRN</span><span>Base</span><span>Canlandıranlar</span>
+    <span>Galeri Miz</span><span>Tophane-i Amire Kültür ve Sanat Merkezi</span><span>Unrig</span>
+    <span>Çanakkale Bienali</span><span>Demir Tasarım</span><span>Ördek.co</span>
+    <span>Fol</span><span>Bob</span><span>Mimar Sinan Güzel Sanatlar Üniversitesi</span>
   </div>
 </section>
 
