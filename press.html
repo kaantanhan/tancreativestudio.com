@@ -252,24 +252,28 @@
   .is{position:relative;display:block;text-decoration:none;color:inherit}
   .is .gorsel{position:relative;display:block;width:100%;aspect-ratio:16/9;background:var(--tgri);overflow:hidden}
   .is .gorsel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-  .is .kunye{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:1rem;font-family:var(--font-mono);font-size:var(--fs-label);line-height:1.4}
+  /* Yayin adi one cikar, haber basligi altinda kucuk kalir */
+  .is .kunye{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:.9rem}
+  .is .yayin{font-size:clamp(1.3rem,1.75vw,1.8rem);font-weight:500;letter-spacing:-.02em;line-height:1.15;transition:color .3s}
+  .is .yil{font-family:var(--font-mono);font-size:var(--fs-label);line-height:1.4}
   .is .yil,.kayit .yil{color:var(--metin-gri)}
-  .is > .baslik{display:block;margin-top:.35rem;font-size:clamp(1.1rem,1.45vw,1.5rem);font-weight:500;letter-spacing:-.015em;line-height:1.2;text-wrap:pretty;transition:color .3s}
+  .is > .baslik{display:block;margin-top:.35rem;font-size:var(--fs-body);line-height:1.4;color:var(--metin-gri);text-wrap:pretty}
   /* All Press: tek kesintisiz liste, yil en sagda */
   .liste{list-style:none;border-top:1px solid #D2D0CB}
   .kayit{
     position:relative;
-    display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr) 3.2rem;
+    display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr) 3.2rem;
     column-gap:clamp(1rem,2vw,2rem);align-items:baseline;
     padding:1.05rem 0;border-bottom:1px solid #D2D0CB;color:inherit;text-decoration:none;
   }
-  .kayit .yayin,.kayit .yil{font-family:var(--font-mono);font-size:var(--fs-label);line-height:1.4}
+  .kayit .yayin{font-size:1.3rem;font-weight:500;line-height:1.2;letter-spacing:-.015em;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+  .kayit .yil{font-family:var(--font-mono);font-size:var(--fs-label);line-height:1.4}
   .kayit .yil{text-align:right}
-  .kayit .baslik{font-size:1.15rem;font-weight:500;line-height:1.25;letter-spacing:-.01em;text-wrap:pretty;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+  .kayit .baslik{font-size:var(--fs-body);line-height:1.4;color:var(--metin-gri);text-wrap:pretty}
   @media (hover:hover) and (pointer:fine){
     a.is:hover .gorsel img{transform:scale(1.04)}
-    a.is:hover .baslik{color:var(--tan)}
-    a.kayit:hover .baslik{transform:translateX(.7rem)}
+    a.is:hover .yayin{color:var(--tan)}
+    a.kayit:hover .yayin{transform:translateX(.7rem)}
   }
   @media (max-width:900px){
     .is-grid{grid-template-columns:repeat(2, minmax(0,1fr))}
@@ -292,7 +296,7 @@
     .kayit .yayin,.kayit .baslik{grid-column:1}
     .kayit .yil{grid-column:2;grid-row:1}
   }
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .is .gorsel img,.kayit .baslik{transition:none} }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .is .gorsel img,.kayit .yayin{transition:none} }
 </style>
 </head>
 <body>
@@ -437,7 +441,7 @@
       }
       kart.append(kutu);
       const ust = el('span', 'kunye');
-      ust.append(el('span', '', a.publisher), el('span', 'yil', a.year));
+      ust.append(el('span', 'yayin', a.publisher), el('span', 'yil', a.year));
       kart.append(ust, baslik(a));
       secili.append(bitir(kart));
     });
