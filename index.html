@@ -981,6 +981,19 @@
     /* ParibuArt GENISLIKTEN sinirli (max-height'i degistirmek kucultmez) -> max-width -%10 */
     .logo-duvari li:has(svg[aria-label="ParibuArt"]) svg{max-width:79.2%}
   }
+
+  /* Tablet araligi: Turkce menu adlari uzun, logo ve sayfa adiyla cakismasin */
+  @media (min-width:561px) and (max-width:860px){
+    nav,.nav-links{gap:1rem}
+    nav a{font-size:.66rem;white-space:nowrap}
+    nav a.contact{padding:.4rem .7rem}
+  }
+  @media (min-width:561px) and (max-width:700px){
+    .sayfa-adi{display:none}
+    nav,.nav-links{gap:.7rem}
+    nav a{font-size:.6rem;letter-spacing:0}
+    nav a.contact{padding:.4rem .55rem}
+  }
 </style>
 <link rel="stylesheet" href="press-secki.css?v=2">
 </head>
@@ -1019,11 +1032,11 @@
     <span></span><span></span><span></span>
   </button>
   <div class="nav-links" id="navLinks">
-    <a href="works.html">Works</a>
-    <a href="capabilities.html">Capabilities</a>
-    <a href="press.html">Press</a>
-    <a href="about.html">About</a>
-    <a class="contact" href="mailto:info@tancreativestudio.com">Contact</a>
+    <a href="works.html"><span data-tr lang="tr">Projeler</span><span data-en lang="en">Works</span></a>
+    <a href="capabilities.html"><span data-tr lang="tr">Çalışma Alanları</span><span data-en lang="en">Capabilities</span></a>
+    <a href="press.html"><span data-tr lang="tr">Basın</span><span data-en lang="en">Press</span></a>
+    <a href="about.html"><span data-tr lang="tr">Hakkında</span><span data-en lang="en">About</span></a>
+    <a class="contact" href="mailto:info@tancreativestudio.com"><span data-tr lang="tr">İletişim</span><span data-en lang="en">Contact</span></a>
     <button type="button" class="dil-btn" id="dilBtn" aria-label="Dil / Language" title="Türkçe / English">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
         <circle cx="12" cy="12" r="9"/>
@@ -1163,7 +1176,7 @@
   </div>
   <ul class="hizmetler">
     <li class="hizmet design">
-      <h3 class="baslik" lang="en"><a href="capabilities.html#design">Design</a></h3>
+      <h3 class="baslik"><a href="capabilities.html#design"><span data-tr lang="tr">Tasarım</span><span data-en lang="en">Design</span></a></h3>
       <div class="aciklama">
         <div data-tr lang="tr">
           <p>TAN, görsel iletişim tasarımı, yaratıcı direktörlük ve dijital tasarım aracılığıyla bütüncül tasarım sistemleri geliştirir.</p>
@@ -1178,7 +1191,7 @@
       <a class="tam" href="capabilities.html#design" tabindex="-1" aria-hidden="true"></a>
     </li>
     <li class="hizmet experience">
-      <h3 class="baslik" lang="en"><a href="capabilities.html#experience">Experience</a></h3>
+      <h3 class="baslik"><a href="capabilities.html#experience"><span data-tr lang="tr">Deneyim</span><span data-en lang="en">Experience</span></a></h3>
       <div class="aciklama">
         <div data-tr lang="tr">
           <p>TAN, fiziksel ve dijital dünyaları bir araya getiren interaktif, mekânsal ve sürükleyici deneyimler tasarlar.</p>
@@ -1193,7 +1206,7 @@
       <a class="tam" href="capabilities.html#experience" tabindex="-1" aria-hidden="true"></a>
     </li>
     <li class="hizmet technology">
-      <h3 class="baslik" lang="en"><a href="capabilities.html#technology">Technology</a></h3>
+      <h3 class="baslik"><a href="capabilities.html#technology"><span data-tr lang="tr">Teknoloji</span><span data-en lang="en">Technology</span></a></h3>
       <div class="aciklama">
         <div data-tr lang="tr">
           <p>TAN, yaratıcı endüstriler için dijital ürünler, yaratıcı teknolojiler ve yapay zekâ destekli sistemler geliştirir.</p>
@@ -2504,12 +2517,16 @@
   };
   (function(){
     function kur(){
-      document.querySelectorAll('nav a.contact').forEach(function(a){ window.tanDalga(a, true); });
+      // iki dilin yazisi ayri span; gizli olan olculemedigi icin dil degisince bolunur
+      document.querySelectorAll('nav a.contact > span').forEach(function(s){ if(s.offsetWidth) window.tanDalga(s, true); });
     }
     const fontHazir = (document.fonts && document.fonts.ready)
       ? Promise.race([document.fonts.ready, new Promise(function(r){ setTimeout(r, 1500); })])
       : Promise.resolve();
-    fontHazir.then(kur).catch(function(){ try{ kur(); }catch(e){} });
+    fontHazir.then(function(){
+      kur();
+      new MutationObserver(kur).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+    }).catch(function(){ try{ kur(); }catch(e){} });
   })();
 
 </script>
