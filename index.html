@@ -596,54 +596,58 @@
 
   /* ---------- SERVICES / HIZMETLER ---------- */
   .services{padding:var(--ritim) var(--kenar)}
-  /* Uc satirdan biri hep acik: acik satir kendi zeminini alir ve altindan
-     Capabilities sayfasindaki canli desen serit olarak cikar. Toplam yukseklik
-     sabit kaldigi icin alttaki bolumler oynamaz. */
+  /* Satir boyu SABIT: uzerine gelince satir kendi zeminini alir ve canli desen
+     satirin icinde, yazilarin cevresinden dolasarak belirir. */
   .hizmet{
     --z:var(--zemin);--m:var(--siyah);--ikincil:var(--metin-gri);
     position:relative;
     display:grid;
     grid-template-columns:4rem minmax(0,1.1fr) minmax(0,1.3fr);
-    column-gap:1.6rem;align-items:start;
-    margin:0 calc(var(--kenar) * -1);padding:2.2rem var(--kenar) 0;
+    column-gap:1.6rem;align-items:center;
+    min-height:176px;
+    margin:0 calc(var(--kenar) * -1);padding:0 var(--kenar);
     color:var(--siyah);
-    transition:background-color .5s,color .5s;
+    transition:background-color .35s,color .35s;
   }
   .hizmet::after{
     content:"";position:absolute;left:var(--kenar);right:var(--kenar);bottom:0;height:1px;
     background:var(--cizgi);transition:opacity .3s;
   }
-  .hizmet.experience{--z:var(--siyah);--m:var(--zemin);--ikincil:rgba(239,237,233,.7)}
-  .hizmet.technology{--z:var(--tan);--ikincil:rgba(11,11,11,.78)}
+  .hizmet.experience{--z:var(--siyah);--m:var(--zemin);--ikincil:rgba(239,237,233,.76)}
+  .hizmet.technology{--z:var(--tan);--ikincil:rgba(11,11,11,.82)}
   .hizmet.acik{background-color:var(--z);color:var(--m)}
   .hizmet.acik::after{opacity:0}
+  .hizmet .no,.hizmet .baslik,.hizmet .aciklama{position:relative;z-index:1}
   .hizmet .no{
     font-family:var(--font-mono);
     font-size:var(--fs-sm);font-weight:400;letter-spacing:.08em;
-    color:var(--metin-gri);padding-top:.6rem;transition:color .5s;
+    color:var(--metin-gri);transition:color .35s;
   }
   .hizmet .baslik{
     margin:0;
     font-size:var(--fs-h3);
     font-weight:500;line-height:1.1;letter-spacing:-.01em;
-    transform-origin:0 0;transition:transform .6s cubic-bezier(.2,.7,.2,1);
+    transform-origin:0 50%;transition:transform .5s cubic-bezier(.2,.7,.2,1);
   }
-  .hizmet.acik .baslik{transform:scale(2)}
+  .hizmet.acik .baslik{transform:scale(1.7)}
   .hizmet .baslik a{text-decoration:none;color:inherit}
-  .hizmet .aciklama{padding-bottom:2.2rem}
-  .hizmet .aciklama p{margin:0;font-size:var(--fs-body);line-height:1.6;color:var(--metin-gri);max-width:34rem;transition:color .5s}
+  .hizmet .aciklama p{margin:0;font-size:var(--fs-body);line-height:1.6;color:var(--metin-gri);max-width:34rem;transition:color .35s}
   .hizmet.acik .no,.hizmet.acik .aciklama p{color:var(--ikincil)}
-  .desen-kutu{
-    grid-column:1/-1;margin:0 calc(var(--kenar) * -1);
-    display:grid;grid-template-rows:0fr;
-    transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1);
+  .hizmet .desen{
+    position:absolute;inset:0;width:100%;height:100%;display:block;
+    opacity:0;transition:opacity .35s;
   }
-  .desen-kutu > div{overflow:hidden;min-height:0}
-  .hizmet.acik .desen-kutu{grid-template-rows:1fr}
-  .desen{display:block;width:100%;height:clamp(180px,17vw,290px)}
+  .hizmet.acik .desen{opacity:1}
   /* Baglanti tum satiri kaplar */
-  .hizmetler{position:relative}
-  .hizmet .tam{position:absolute;inset:0;z-index:1}
+  .hizmet .tam{position:absolute;inset:0;z-index:2}
+  /* Dokunmatik / dar ekran: imlec yok, desen yazinin altinda sabit serit olarak durur */
+  @media (hover:none),(max-width:900px){
+    .hizmet{min-height:0;align-items:start;padding-top:2.2rem}
+    .hizmet .no{padding-top:.6rem}
+    .hizmet .aciklama{padding-bottom:2.2rem}
+    .hizmet.acik .baslik{transform:none}
+    .hizmet .desen{position:static;grid-column:1/-1;width:calc(100% + 2 * var(--kenar));height:180px;margin:0 calc(var(--kenar) * -1)}
+  }
 
   /* ---------- BASIN ---------- */
   .press{padding:var(--ritim) var(--kenar)}
@@ -808,7 +812,7 @@
   }
   @media (prefers-reduced-motion: reduce){
     #imlec #imlecMetin::after{animation:none}
-    .hizmet,.hizmet .baslik,.desen-kutu{transition:none}
+    .hizmet,.hizmet .baslik,.hizmet .desen{transition:none}
   }
 
   .is .gorsel .yakinda{
@@ -1174,7 +1178,7 @@
         <p data-tr lang="tr">Görsel iletişim tasarımı, yaratıcı direktörlük ve dijital tasarım aracılığıyla bütüncül tasarım sistemleri geliştiririz.</p>
         <p data-en>We develop cohesive design systems through visual communication design, creative direction and digital design.</p>
       </div>
-      <div class="desen-kutu" aria-hidden="true"><div><canvas class="desen" data-desen="design"></canvas></div></div>
+      <canvas class="desen" aria-hidden="true" data-desen="design"></canvas>
       <a class="tam" href="capabilities.html#design" tabindex="-1" aria-hidden="true"></a>
     </li>
     <li class="hizmet experience">
@@ -1184,7 +1188,7 @@
         <p data-tr lang="tr">Fiziksel ve dijital dünyaları bir araya getiren interaktif, mekânsal ve sürükleyici deneyimler tasarlarız.</p>
         <p data-en>We design interactive, spatial and immersive experiences that connect physical and digital worlds.</p>
       </div>
-      <div class="desen-kutu" aria-hidden="true"><div><canvas class="desen" data-desen="experience"></canvas></div></div>
+      <canvas class="desen" aria-hidden="true" data-desen="experience"></canvas>
       <a class="tam" href="capabilities.html#experience" tabindex="-1" aria-hidden="true"></a>
     </li>
     <li class="hizmet technology">
@@ -1194,7 +1198,7 @@
         <p data-tr lang="tr">Yaratıcı endüstriler için dijital ürünler, yaratıcı teknolojiler ve yapay zekâ destekli sistemler geliştiririz.</p>
         <p data-en>We develop digital products, creative technologies and AI-powered systems for the creative industries.</p>
       </div>
-      <div class="desen-kutu" aria-hidden="true"><div><canvas class="desen" data-desen="technology"></canvas></div></div>
+      <canvas class="desen" aria-hidden="true" data-desen="technology"></canvas>
       <a class="tam" href="capabilities.html#technology" tabindex="-1" aria-hidden="true"></a>
     </li>
   </ul>
@@ -1685,22 +1689,13 @@
 
   // ---------- Ozel imlec: T harfi; isler uzerinde "EXPLORE" klavye animasyonuyla yazilir ----------
   // (Yalnizca fare/trackpad; dokunmatikte imlec yok — ama NAV rengi yukarida ayri calisir.)
-  // ---------- Capabilities satirlari: ac/kapa + canli desenler ----------
-  // Imleci olan cihazda satirin uzerine gelince o satir acilir, digeri kapanir.
-  // Dokunmatikte ve dar ekranda uc satir da aciktir.
+  // ---------- Capabilities satirlari: satir icinde canli desen ----------
+  // Varsayilan: hepsi sakin. Imlec satira girince desen giris noktasindan disa
+  // dogru belirir, yazilarin oldugu hucreler bos kalir. Satir boyu degismez.
+  // Dokunmatikte ve dar ekranda desen yazinin altinda surekli gorunur.
   (function(){
-    const satirlar = [...document.querySelectorAll('.hizmet')];
-    if(!satirlar.length) return;
+    if(!document.querySelector('.hizmet')) return;
     const hepsi = matchMedia('(hover:none), (max-width:900px)');
-    let secili = satirlar[0];
-    function uygula(){ satirlar.forEach(s=> s.classList.toggle('acik', hepsi.matches || s === secili)); }
-    satirlar.forEach(s=>{
-      const sec = ()=>{ secili = s; uygula(); };
-      s.addEventListener('pointerenter', sec);
-      s.addEventListener('focusin', sec);
-    });
-    hepsi.addEventListener('change', uygula);
-    uygula();
 
     const durgun = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const SIYAH='#0B0B0B', ZEMIN='#EFEDE9', TAN='#E6C299';
@@ -1708,12 +1703,21 @@
     const rast = ()=> (tohum = (tohum * 16807) % 2147483647) / 2147483647;
     const izgara = (w, h, satir)=>{ const n = Math.max(1, Math.round(w / (h / satir))); return [n, satir, w / n, h / satir]; };
 
+    // Hucrenin gorunurlugu: yaziya degiyorsa 0, degilse giris noktasina uzakligina gore acilir
+    function gorunur(d, cx, cy, yari, t){
+      for(const k of d.kutular)
+        if(cx + yari > k[0] && cx - yari < k[2] && cy + yari > k[1] && cy - yari < k[3]) return 0;
+      if(durgun || !d.giris) return 1;
+      const p = Math.min(1, Math.max(0, (t - d.giris[2] - Math.hypot(cx - d.giris[0], cy - d.giris[1]) / 1900) / .32));
+      return 1 - Math.pow(1 - p, 3);
+    }
+
     // design: imlecin degdigi karo ceyrek tur doner, yeni kompozisyon kurulur
     function tasarim(durum){
       let karo = [], eski = -1, sonraki = 0;
       const don = (k, t)=>{ if(k && t - k.bas > .7){ k.a++; k.bas = t; } };
       return (c, w, h, t)=>{
-        const [nx, ny, b, by] = izgara(w, h, 2);
+        const [nx, ny, b, by] = izgara(w, h, hepsi.matches ? 2 : 3);
         while(karo.length < nx * ny) karo.push({tur:[0,1,2,0,3,1,0,2,1][(karo.length * 5 + Math.floor(rast()*3)) % 9], a:Math.floor(rast()*4), bas:-9, tan:rast() < .16});
         if(durum.imlec){
           const i = Math.floor(durum.imlec[0] / b) + nx * Math.min(ny - 1, Math.max(0, Math.floor(durum.imlec[1] / by)));
@@ -1721,10 +1725,12 @@
         } else eski = -1;
         if(t > sonraki){ sonraki = t + .35; don(karo[Math.floor(rast() * nx * ny)], t); }
         for(let i = 0; i < nx * ny; i++){
+          const g = gorunur(durum, (i % nx + .5) * b, (Math.floor(i / nx) + .5) * by, b / 2 - 1, t);
+          if(!g) continue;
           const k = karo[i], p = Math.min(1, (t - k.bas) / .7), y = 1 - Math.pow(1 - p, 3), q = b / 2, u = by / 2;
           c.save();
           c.translate((i % nx + .5) * b, (Math.floor(i / nx) + .5) * by);
-          c.scale(1, u / q);
+          c.scale(g, g * u / q);
           c.rotate((k.a - 1 + y) * Math.PI / 2);
           c.fillStyle = k.tan ? TAN : SIYAH;
           c.beginPath();
@@ -1748,10 +1754,12 @@
         const [nx, ny, b, by] = izgara(w, h, 10);
         for(let j = 0; j < ny; j++) for(let i = 0; i < nx; i++){
           const cx = (i + .5) * b, cy = (j + .5) * by, u = Math.hypot(cx - x, cy - y) / h;
+          const g = gorunur(durum, cx, cy, b / 2, t);
+          if(!g) continue;
           const guc = Math.max(0, 1 - u / 1.5), dalga = .5 + .5 * Math.sin(u * 13 - t * 3);
           c.fillStyle = u < .24 ? TAN : ZEMIN;
           c.beginPath();
-          c.arc(cx, cy, b * (.07 + .4 * guc * (.4 + .6 * dalga)), 0, 7);
+          c.arc(cx, cy, g * b * (.07 + .4 * guc * (.4 + .6 * dalga)), 0, 7);
           c.fill();
         }
       };
@@ -1781,7 +1789,9 @@
           if(i >= 0 && i < nx && j >= 0 && j < ny) iz[j * nx + i] = 1;
         }
         for(let j = 0; j < ny; j++) for(let i = 0; i < nx; i++){
-          const v = iz[j * nx + i], s = b * (.12 + .8 * v);
+          const g = gorunur(durum, (i + .5) * b, (j + .5) * by, b / 2, t);
+          if(!g) continue;
+          const v = iz[j * nx + i], s = g * b * (.12 + .8 * v);
           c.fillStyle = v > .99 ? '#FFFFFF' : SIYAH;
           c.fillRect((i + .5) * b - s/2, (j + .5) * by - s/2, s, s);
         }
@@ -1789,7 +1799,7 @@
     }
 
     document.querySelectorAll('canvas.desen').forEach(tuval=>{
-      const c = tuval.getContext('2d'), durum = {imlec:null}, satir = tuval.closest('.hizmet');
+      const c = tuval.getContext('2d'), durum = {imlec:null, giris:null, kutular:[]}, satir = tuval.closest('.hizmet');
       const ciz = {design:tasarim, experience:deneyim, technology:teknoloji}[tuval.dataset.desen](durum);
       let w = 0, h = 0, kare = 0;
       function kareCiz(ms){ if(w){ c.clearRect(0, 0, w, h); ciz(c, w, h, ms / 1000); } }
@@ -1801,17 +1811,56 @@
         c.setTransform(o, 0, 0, o, 0, 0);
         kareCiz(performance.now());
       }).observe(tuval);
-      if(durgun) return;
-      satir.addEventListener('pointermove', e=>{
-        const k = tuval.getBoundingClientRect();
-        durum.imlec = [e.clientX - k.left, e.clientY - k.top];
-      });
-      satir.addEventListener('pointerleave', ()=>{ durum.imlec = null; });
-      // yalnizca ekranda ve acikken calisir (kapali satirda serit kirpildigi icin gorunmez sayilir)
-      new IntersectionObserver(g=>{
+      let ekranda = false, acik = false;
+      function calistir(){
         cancelAnimationFrame(kare);
-        if(g[g.length - 1].isIntersecting) kare = requestAnimationFrame(dongu);
-      }).observe(tuval);
+        if(acik && ekranda && !durgun) kare = requestAnimationFrame(dongu);
+      }
+      // Yazilarin kapladigi alanlar (baslik 1.7 kat buyumus haliyle), satir koordinatinda
+      function kutulariOlc(){
+        durum.kutular = [];
+        if(hepsi.matches) return;
+        const pay = 12, no = satir.querySelector('.no'), bas = satir.querySelector('.baslik'), ad = bas.querySelector('a');
+        const ekle = (x, y, g, y2)=> durum.kutular.push([x - pay, y - pay, x + g + pay, y + y2 + pay]);
+        const nr = document.createRange(); nr.selectNodeContents(no);
+        ekle(no.offsetLeft, no.offsetTop, nr.getBoundingClientRect().width, no.offsetHeight);
+        const oy = bas.offsetTop + bas.offsetHeight / 2, by = bas.offsetHeight * 1.7;
+        ekle(bas.offsetLeft, oy - by / 2, ad.offsetWidth * 1.7, by);
+        const ac = satir.querySelector('.aciklama');
+        [...ac.children].forEach(p=>{
+          if(!p.offsetWidth) return;                       // gizli dil
+          const ar = document.createRange(); ar.selectNodeContents(p);
+          ekle(ac.offsetLeft + p.offsetLeft, ac.offsetTop + p.offsetTop, ar.getBoundingClientRect().width, p.offsetHeight);
+        });
+      }
+      function ac(x, y){
+        kutulariOlc();
+        durum.giris = [x, y, performance.now() / 1000];
+        acik = true; satir.classList.add('acik');
+        if(durgun) kareCiz(performance.now());
+        calistir();
+      }
+      function kapat(){
+        if(hepsi.matches) return;
+        durum.imlec = null; acik = false;
+        satir.classList.remove('acik');
+        calistir();
+      }
+      const konum = e=>{ const k = tuval.getBoundingClientRect(); return [e.clientX - k.left, e.clientY - k.top]; };
+      satir.addEventListener('pointerenter', e=>{ if(!hepsi.matches){ durum.imlec = konum(e); ac(...durum.imlec); } });
+      satir.addEventListener('pointermove', e=>{ durum.imlec = konum(e); });
+      satir.addEventListener('pointerleave', ()=>{ durum.imlec = null; kapat(); });
+      satir.addEventListener('focusin', ()=>{ if(!acik) ac(0, h / 2); });
+      satir.addEventListener('focusout', kapat);
+      // yalnizca ekranda ve acikken calisir
+      new IntersectionObserver(g=>{ ekranda = g[g.length - 1].isIntersecting; calistir(); }).observe(tuval);
+      const kip = ()=>{
+        durum.giris = null; durum.kutular = [];
+        acik = hepsi.matches; satir.classList.toggle('acik', acik); calistir();
+      };
+      hepsi.addEventListener('change', kip);
+      window.addEventListener('pageshow', e=>{ if(e.persisted) kip(); });   // geri tusuyla donuste acik kalmasin
+      kip();
     });
   })();
 
