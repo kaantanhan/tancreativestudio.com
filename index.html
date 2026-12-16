@@ -1083,7 +1083,7 @@
 
 <!-- ---------- MUSTERILER ---------- -->
 <section class="clients reveal">
-  <h2 class="bolum-baslik" data-no="01" lang="en">Clients &amp; Collaborations</h2>
+  <h2 class="bolum-baslik" data-no="01"><span data-tr lang="tr">Markalar ve İş Birlikleri</span><span data-en lang="en">Clients &amp; Collaborations</span></h2>
 
   <!-- Kurum logolari: onceki sayfada gomulu 11 SVG buraya tasinacak.
        Simdilik ayni dizilimde metin vekilleri duruyor. -->
@@ -1125,7 +1125,7 @@
 <!-- ---------- SECILMIS ISLER ---------- -->
 <section class="works reveal" id="works">
   <div class="bolum-bas">
-    <h2 class="bolum-ad" data-no="02" lang="en">Selected Works</h2>    <a class="bolum-link" href="works.html" lang="en" aria-label="View All"><span class="yazi" aria-hidden="true">View All</span> <span class="ok" aria-hidden="true">&rarr;</span></a>
+    <h2 class="bolum-ad" data-no="02"><span data-tr lang="tr">Seçili Projeler</span><span data-en lang="en">Selected Works</span></h2>    <a class="bolum-link" href="works.html"><span class="pk-gizli"><span data-tr lang="tr">Tümünü Gör</span><span data-en lang="en">View All</span></span><span class="yazi" data-tr lang="tr" aria-hidden="true">Tümünü Gör</span><span class="yazi" data-en lang="en" aria-hidden="true">View All</span> <span class="ok" aria-hidden="true">&rarr;</span></a>
   </div>
 
   <div class="is-grid">
@@ -1172,7 +1172,7 @@
 <!-- ---------- SERVICES ---------- -->
 <section class="services reveal" id="capabilities">
   <div class="bolum-bas">
-    <h2 class="bolum-ad" data-no="03"><span data-tr lang="tr">Çalışma Alanları</span><span data-en lang="en">Capabilities</span></h2>    <a class="bolum-link" href="capabilities.html" lang="en" aria-label="More Detail"><span class="yazi" aria-hidden="true">More Detail</span> <span class="ok" aria-hidden="true">&rarr;</span></a>
+    <h2 class="bolum-ad" data-no="03"><span data-tr lang="tr">Çalışma Alanları</span><span data-en lang="en">Capabilities</span></h2>    <a class="bolum-link" href="capabilities.html"><span class="pk-gizli"><span data-tr lang="tr">Detaylar</span><span data-en lang="en">More Detail</span></span><span class="yazi" data-tr lang="tr" aria-hidden="true">Detaylar</span><span class="yazi" data-en lang="en" aria-hidden="true">More Detail</span> <span class="ok" aria-hidden="true">&rarr;</span></a>
   </div>
   <ul class="hizmetler">
     <li class="hizmet design">
@@ -1226,7 +1226,7 @@
 <!-- ---------- BASIN / PRESS ---------- -->
 <section class="press reveal" id="news">
   <div class="bolum-bas">
-    <h2 class="bolum-ad" data-no="04" lang="en">Press</h2>    <a class="bolum-link" href="press.html" lang="en" aria-label="Read All"><span class="yazi" aria-hidden="true">Read All</span> <span class="ok" aria-hidden="true">&rarr;</span></a>
+    <h2 class="bolum-ad" data-no="04"><span data-tr lang="tr">Basın</span><span data-en lang="en">Press</span></h2>    <a class="bolum-link" href="press.html"><span class="pk-gizli"><span data-tr lang="tr">Tümünü Gör</span><span data-en lang="en">Read All</span></span><span class="yazi" data-tr lang="tr" aria-hidden="true">Tümünü Gör</span><span class="yazi" data-en lang="en" aria-hidden="true">Read All</span> <span class="ok" aria-hidden="true">&rarr;</span></a>
   </div>
   <!-- press.html ile ayni secki: veri press-secki.js icinde -->
   <div class="pk-secki" lang="en">
@@ -2356,7 +2356,7 @@
     if(!butonlar.length) return;
     function kur(){
       butonlar.forEach(etiket=>{
-        if(etiket.dataset.bolundu) return;
+        if(etiket.dataset.bolundu || !etiket.offsetWidth) return;   // gizli dil: gorununce bolunur
         etiket.dataset.bolundu = '1';
         const harfler = Array.from(etiket.textContent);
         const n = harfler.length;
@@ -2379,7 +2379,10 @@
     const fontHazir = (document.fonts && document.fonts.ready)
       ? Promise.race([document.fonts.ready, new Promise(r=>setTimeout(r, 1500))])
       : Promise.resolve();
-    fontHazir.then(kur).catch(()=>{ try{ kur(); }catch(e){} });
+    fontHazir.then(()=>{
+      kur();
+      new MutationObserver(kur).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+    }).catch(()=>{ try{ kur(); }catch(e){} });
   })();
 
   // ---------- Yumusak scroll (Lenis/locomotive tarzi lerp; sadece mouse/trackpad) ----------
