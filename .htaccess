@@ -33,3 +33,12 @@ RewriteRule ^ /%1 [R=301,L]
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}\.html -f
 RewriteRule ^(.+?)/?$ $1.html [L]
+
+# ---------- ONBELLEK ----------
+# HTML her acilista sunucuya sorulsun (degismediyse 304 doner, yeniden inmez):
+# guncellemeler ziyaretcide eski kopyada takili kalmasin. Medya etkilenmez.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
