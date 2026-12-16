@@ -338,21 +338,33 @@
   .alan-metin h3{font-size:var(--fs-h3);font-weight:500;line-height:1.2;letter-spacing:-.01em;margin:clamp(1.6rem,3vw,2.8rem) 0 1.3rem}
   .paragraflar{columns:2;column-gap:clamp(1.6rem,2.6vw,2.6rem)}
   .paragraflar p{font-size:var(--fs-body);line-height:1.6;color:var(--ikincil);break-inside:avoid;padding-bottom:1rem}
-  .liste-ad{font-family:var(--font-mono);font-size:var(--fs-label);font-weight:400;letter-spacing:.05em;text-transform:uppercase;margin:clamp(2.6rem,5vw,4.6rem) 0 1rem}
-  .gruplar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--c)}
+  .gruplar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--c);margin-top:clamp(2.6rem,5vw,4.6rem)}
   .grup{padding:1.6rem 1.4rem .4rem}
   .grup:first-child{padding-left:0}
   .grup:last-child{padding-right:0}
   .grup + .grup{border-left:1px solid var(--c)}
-  .grup h4{font-size:1.15rem;font-weight:500;letter-spacing:-.01em;line-height:1.2;margin:2rem 0 1.1rem}
+  .grup h3{font-size:1.15rem;font-weight:500;letter-spacing:-.01em;line-height:1.2;margin:2rem 0 1.1rem}
   .grup ul{list-style:none}
   .grup li{font-size:.95rem;line-height:1.35;padding:.6rem 0;border-top:1px solid var(--c)}
   .grup .ing{display:block;font-size:.84rem;color:var(--ikincil)}
+
+  /* Hedef sektorler: buyuk satirlar */
+  .sektorler{padding-bottom:clamp(3.5rem,6vw,6rem)}
+  .sektorler h2{font-size:clamp(2rem,4.4vw,4.4rem);font-weight:500;line-height:1;letter-spacing:-.035em;padding:clamp(1rem,2.4vw,2.2rem) 0 clamp(2rem,4vw,3.6rem)}
+  .sektor-liste{list-style:none;border-top:1px solid var(--c)}
+  .sektor-liste li{
+    display:grid;grid-template-columns:44px minmax(0,4fr) minmax(0,7fr);column-gap:clamp(1.4rem,2.4vw,2.4rem);align-items:center;
+    padding:1.35rem 0;border-bottom:1px solid var(--c);transition:padding-left .4s cubic-bezier(.2,.7,.2,1);
+  }
+  .sektor-liste h3{font-size:var(--fs-h3);font-weight:500;line-height:1.15;letter-spacing:-.01em}
+  .sektor-liste p{font-size:var(--fs-body);line-height:1.5;color:var(--ikincil)}
 
   /* Sabit logo, altindaki seridin rengine uyar */
   body.logo-acik .mini-logo,body.logo-acik .sayfa-adi{color:var(--zemin)}
   @media (hover:hover) and (pointer:fine){
     .grup:hover .pikto .v,.dizin a:hover .pikto .v{transform:scale(.6)}
+    .sektor-liste li:hover{padding-left:1.1rem}
+    .sektor-liste li:hover .pikto .v{transform:scale(.6)}
     .dizin a:hover .ok{transform:translateY(5px)}
     body.logo-acik .mini-logo:hover{color:var(--tan)}
     body.logo-tan .mini-logo:hover{color:var(--beyaz)}
@@ -377,14 +389,18 @@
     .desen{aspect-ratio:4/3}
   }
   @media (max-width:560px){
+    .sektor-liste li{grid-template-columns:36px minmax(0,1fr);column-gap:1.6rem;row-gap:.3rem}
+    .sektor-liste .pikto{width:36px;height:36px;grid-row:1/3}
+    .sektor-liste p{grid-column:2}
+    html[lang="tr"] .sayfa-adi{font-size:1.2rem;top:calc(16px + .8rem)}   /* uzun ad hamburgere degmesin */
     .serit span + span{display:none}   /* sayfa adiyla cakismasin: yalniz numara */
     .gruplar{grid-template-columns:minmax(0,1fr)}
     .grup,.grup:nth-child(n){display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 1.1rem;padding:1.4rem 0;margin:0;border-left:0}
     .grup + .grup{border-top:1px solid var(--c)}
     .grup .pikto{width:36px;height:36px}
-    .grup h4{margin:.45rem 0 1rem}
+    .grup h3{margin:.45rem 0 1rem}
   }
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .pikto .v,.dizin .ok{transition:none} }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .pikto .v,.dizin .ok,.sektor-liste li{transition:none} }
 </style>
 </head>
 <body>
@@ -403,7 +419,7 @@
 
 <div class="cikis-perde" aria-hidden="true"></div>
 <a class="mini-logo" href="index.html" aria-label="TAN — ana sayfa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 833.6 117.2" fill="currentColor" role="img" aria-label="TAN — Design, Experience, Technology"><g class="g-isaret"><path d="M70,56H0v-28h210v28h-70v56h-70v-56Z"/><path d="M350,28h-98l-56,84h70l8.3-14h53.4l8.3,14h70l-56-84ZM286.8,77l12.4-21h3.6l12.4,21h-28.5Z"/><polygon points="490 112 490 63 493.6 63 552 112 630 112 630 28 560 28 560 70 556.4 70 506.3 28 420 28 420 112 490 112"/><g class="g-yan"><path d="M654.6,21c-2,0-3.8-.4-5.4-1.3-1.6-.9-2.9-2.1-3.8-3.7-.9-1.6-1.4-3.4-1.4-5.5s.5-3.9,1.4-5.5c.9-1.6,2.2-2.8,3.8-3.7,1.6-.9,3.4-1.3,5.4-1.3s3.8.4,5.4,1.3c1.6.9,2.9,2.1,3.8,3.7.9,1.6,1.4,3.4,1.4,5.5s-.5,3.9-1.4,5.5c-.9,1.6-2.2,2.8-3.8,3.7-1.6.9-3.4,1.3-5.4,1.3ZM654.6,18.9c2.5,0,4.6-.8,6.1-2.3,1.5-1.5,2.3-3.6,2.3-6.1s-.8-4.6-2.3-6.1c-1.5-1.5-3.6-2.3-6.1-2.3s-4.6.8-6.1,2.3c-1.5,1.5-2.3,3.6-2.3,6.1s.8,4.6,2.3,6.1c1.5,1.5,3.6,2.3,6.1,2.3ZM651,16V4.8h4.3c1.2,0,2.2.3,2.8.9.6.6,1,1.3,1,2.1s-.2,1.2-.5,1.7c-.3.5-.8.9-1.5,1.1v.5c.6,0,1,.2,1.2.6.3.3.4.8.4,1.4v2.9h-2.1v-3c0-.7-.4-1.1-1.1-1.1h-2.4v4.1h-2.1ZM653.1,10h2.2c.6,0,1-.2,1.3-.5.3-.3.4-.7.4-1.2s-.1-.9-.4-1.2c-.3-.3-.7-.5-1.3-.5h-2.2v3.3Z"/></g></g><g class="g-slogan"><path d="M678.54,46.2v-2.5h2.44v-13.2h-2.44v-2.5h7.28q3.63,0,5.57,1.85t1.94,5.56v3.41q0,3.71-1.94,5.55-1.93,1.83-5.57,1.83H678.54ZM683.81,43.65h2.03q2.37,0,3.51-1.19,1.14-1.2,1.15-3.56v-3.59q0-2.39-1.15-3.57-1.14-1.17-3.51-1.17h-2.03V43.65Z"/><path d="M703.76,46.57q-1.95,0-3.41-.82t-2.28-2.32-.81-3.47v-.31q0-2,.8-3.5.81-1.49,2.25-2.31,1.44-.82,3.34-.82,1.85,0,3.24.82,1.39.82,2.17,2.27.78,1.46.78,3.41v1.01h-9.85q.05,1.69,1.13,2.69,1.08,1,2.69,1.01,1.51,0,2.27-.68.77-.68,1.19-1.56l2.21,1.14q-.37.73-1.06,1.54-.69.8-1.8,1.35Q705.5,46.56,703.76,46.57ZM700.01,38.48h7.1q-.11-1.46-1.04-2.28-.94-.82-2.44-.82-1.51,0-2.46.82Q700.22,37.02,700.01,38.48Z"/><path d="M719.62,46.57q-2.45,0-4.06-1.1t-1.98-3.3l2.5-.6q.21,1.07.7,1.69.5.63,1.24.89.74.26,1.6.26,1.27,0,1.96-.5.69-.49.69-1.27,0-.78-.65-1.15-.65-.36-1.93-.59l-.88-.16q-1.3-.23-2.37-.67-1.06-.45-1.69-1.23-.62-.78-.62-2,0-1.82,1.35-2.82,1.35-1,3.59-1,2.16,0,3.55.97,1.39.98,1.81,2.64l-2.5.7q-.23-1.17-.99-1.65-.75-.48-1.87-.48-1.09,0-1.72.41-.62.4-.62,1.13,0,.78.61,1.14.61.37,1.65.55l.91.15q1.38.24,2.52.65,1.15.42,1.81,1.2.66.78.66,2.08,0,1.92-1.43,2.99Q722.03,46.57,719.62,46.57Z"/><path d="M730.66,31.64q-.78,0-1.31-.51t-.53-1.31.53-1.31,1.31-.51,1.33.51.52,1.31-.52,1.31T730.66,31.64ZM729.31,46.2v-12.82h2.68v12.82H729.31Z"/><path d="M736.64,39.86v-.39q0-2.03.82-3.46t2.18-2.21,2.96-.78q1.87,0,2.87.7,1,.7,1.47,1.51h.42v-1.85h2.6v15.45q0,1.17-.69,1.87-.69.7-1.89.7h-8.63v-2.34h7.8q.75,0,.76-.78v-4.08h-.42q-.29.47-.81.96-.52.49-1.36.81-.85.31-2.12.31-1.61,0-2.98-.77-1.36-.76-2.17-2.21Q736.64,41.86,736.64,39.86ZM743.33,43.94q1.74,0,2.87-1.11,1.13-1.1,1.13-3.05v-.24q0-2-1.12-3.08-1.12-1.07-2.88-1.08-1.72,0-2.85,1.08-1.13,1.08-1.13,3.08v.24q0,1.95,1.13,3.05Q741.61,43.94,743.33,43.94Z"/><path d="M755.21,46.2v-12.82h2.63v1.93h.41q.36-.78,1.3-1.46t2.78-.68q1.46,0,2.59.65,1.13.66,1.78,1.84.65,1.18.65,2.84v7.7h-2.68v-7.49q0-1.66-.83-2.45-.83-.8-2.29-.8-1.66,0-2.66,1.09-1,1.1-1,3.18v6.47H755.21Z"/><path d="M679.21,79.1v-18.2h11.47v2.55h-8.66v5.22h7.93v2.55h-7.93v5.33h8.79v2.55H679.21Z"/><path d="M694.03,79.1l4.89-6.47-4.78-6.35h3.14l3.36,4.6h.41l3.36-4.6h3.17l-4.81,6.35,4.89,6.47h-3.2l-3.41-4.71h-.41l-3.41,4.71H694.03Z"/><path d="M711.84,84.3v-18.02h2.63v1.85h.41q.5-.86,1.5-1.54t2.87-.67q1.61,0,2.95.78,1.34.78,2.16,2.25.82,1.47.82,3.55v.39q0,2.08-.81,3.55-.8,1.46-2.15,2.24-1.36.78-2.97.78-1.25,0-2.11-.31-.85-.31-1.37-.79-.52-.48-.83-1h-.42v6.94H711.84ZM718.47,77.12q1.77,0,2.89-1.11,1.11-1.12,1.12-3.2v-.24q0-2.05-1.14-3.17-1.13-1.12-2.87-1.12-1.72,0-2.85,1.12-1.13,1.12-1.13,3.17v.24q0,2.08,1.13,3.2Q716.75,77.12,718.47,77.12Z"/><path d="M735.68,79.46q-1.95,0-3.4-.81t-2.28-2.32-.82-3.47v-.31q0-2,.81-3.5.8-1.49,2.25-2.31,1.44-.82,3.34-.82,1.84,0,3.24.82,1.39.82,2.17,2.27.78,1.46.78,3.41v1.01h-9.86q.05,1.69,1.13,2.69,1.08,1,2.69,1,1.51,0,2.28-.67.77-.68,1.18-1.56l2.21,1.14q-.36.73-1.05,1.54-.69.8-1.81,1.35Q737.42,79.46,735.68,79.46ZM731.94,71.38h7.1q-.11-1.46-1.04-2.28-.94-.82-2.45-.82-1.51,0-2.45.82Q732.15,69.92,731.94,71.38Z"/><path d="M746.29,79.1v-12.82h2.63v1.51h.41q.31-.81,1-1.18t1.71-.38h1.53v2.42h-1.64q-1.3,0-2.13.71-.83.72-.83,2.2v7.54H746.29Z"/><path d="M759,64.54q-.77,0-1.31-.51t-.53-1.31.53-1.31,1.31-.51,1.33.51.52,1.31-.52,1.31T759,64.54ZM757.65,79.1v-12.82h2.68v12.82H757.65Z"/><path d="M771.48,79.46q-1.95,0-3.4-.81t-2.28-2.32-.82-3.47v-.31q0-2,.81-3.5.81-1.49,2.25-2.31,1.44-.82,3.34-.82,1.85,0,3.24.82,1.39.82,2.17,2.27.78,1.46.78,3.41v1.01h-9.86q.06,1.69,1.14,2.69,1.07,1,2.69,1,1.5,0,2.27-.67.77-.68,1.18-1.56l2.21,1.14q-.36.73-1.05,1.54-.69.8-1.81,1.35Q773.23,79.46,771.48,79.46ZM767.74,71.38h7.1q-.11-1.46-1.04-2.28-.94-.82-2.45-.82-1.5,0-2.45.82Q767.95,69.92,767.74,71.38Z"/><path d="M782.09,79.1v-12.82h2.63v1.93h.41q.37-.78,1.31-1.46t2.78-.68q1.45,0,2.58.65,1.13.65,1.78,1.84.65,1.18.65,2.84v7.7h-2.67v-7.49q0-1.66-.84-2.46-.83-.79-2.28-.79-1.67,0-2.67,1.09-1,1.1-1,3.18v6.47H782.09Z"/><path d="M805.34,79.46q-1.85,0-3.34-.78t-2.37-2.26-.87-3.56v-.34q0-2.08.87-3.55.87-1.47,2.37-2.26,1.49-.79,3.34-.79,1.84,0,3.14.67,1.3.68,2.1,1.8.79,1.12,1.02,2.47l-2.6.54q-.13-.85-.54-1.56-.42-.7-1.17-1.11-.76-.42-1.9-.42-1.12,0-2.02.51-.89.5-1.41,1.45-.52.95-.52,2.3v.24q0,1.35.52,2.31.52.96,1.41,1.46.9.49,2.02.49,1.69,0,2.57-.87.89-.87,1.12-2.22l2.6.6q-.31,1.32-1.1,2.44-.8,1.12-2.1,1.78Q807.18,79.46,805.34,79.46Z"/><path d="M821.95,79.46q-1.95,0-3.41-.81t-2.27-2.32-.82-3.47v-.31q0-2,.81-3.5.8-1.49,2.25-2.31,1.44-.82,3.34-.82,1.84,0,3.23.82,1.39.82,2.17,2.27.78,1.46.78,3.41v1.01h-9.85q.05,1.69,1.13,2.69,1.08,1,2.69,1,1.51,0,2.28-.67.76-.68,1.18-1.56l2.21,1.14q-.36.73-1.05,1.54-.69.8-1.81,1.35Q823.69,79.46,821.95,79.46ZM818.21,71.38h7.09q-.1-1.46-1.04-2.28-.93-.82-2.44-.82-1.51,0-2.46.82Q818.41,69.92,818.21,71.38Z"/><path d="M683.55,112v-15.65h-5.59v-2.55h13.99v2.55h-5.59v15.65H683.55Z"/><path d="M699.23,112.36q-1.95,0-3.4-.81t-2.28-2.32-.82-3.47v-.31q0-2,.81-3.5.8-1.49,2.25-2.31,1.44-.82,3.34-.82,1.84,0,3.23.82,1.39.82,2.18,2.27.78,1.46.78,3.41v1.01h-9.86q.05,1.69,1.13,2.69,1.08,1,2.69,1.01,1.51,0,2.28-.68.77-.68,1.18-1.56l2.21,1.14q-.36.73-1.05,1.54-.69.8-1.81,1.35Q700.97,112.36,699.23,112.36ZM695.49,104.28h7.1q-.11-1.46-1.04-2.28-.94-.82-2.45-.82-1.51,0-2.46.82Q695.7,102.82,695.49,104.28Z"/><path d="M715.79,112.36q-1.84,0-3.34-.78t-2.36-2.26-.87-3.56v-.34q0-2.08.87-3.55.87-1.47,2.36-2.26,1.5-.79,3.34-.79,1.85,0,3.15.67,1.3.68,2.09,1.8.8,1.12,1.03,2.47l-2.6.54q-.13-.85-.55-1.56-.41-.7-1.17-1.11-.75-.42-1.89-.42-1.12,0-2.02.51-.9.5-1.42,1.45-.52.95-.52,2.3v.24q0,1.35.52,2.31.52.96,1.42,1.46.9.49,2.02.49,1.69,0,2.57-.87.88-.87,1.12-2.22l2.6.6q-.31,1.32-1.11,2.44-.79,1.12-2.09,1.78Q717.64,112.36,715.79,112.36Z"/><path d="M726.53,112v-18.2h2.68v7.2h.42q.26-.49.74-.96t1.27-.77,2.02-.3q1.45,0,2.58.65,1.13.66,1.78,1.84.65,1.18.65,2.84v7.7h-2.67v-7.49q0-1.66-.84-2.45-.83-.8-2.28-.8-1.67,0-2.67,1.09-1,1.1-1,3.18v6.47H726.53Z"/><path d="M743.82,112v-12.82h2.63v1.93h.41q.37-.78,1.3-1.46t2.79-.68q1.45,0,2.58.65,1.13.66,1.78,1.84.65,1.18.65,2.84v7.7h-2.67v-7.49q0-1.66-.84-2.45-.83-.8-2.28-.8-1.67,0-2.67,1.09-1,1.1-1,3.18v6.47H743.82Z"/><path d="M767.12,112.36q-1.93,0-3.42-.79t-2.35-2.27-.86-3.51v-.39q0-2.03.86-3.5.85-1.47,2.35-2.28,1.49-.8,3.42-.8,1.92,0,3.43.8,1.51.81,2.37,2.28.85,1.47.85,3.5v.39q0,2.02-.85,3.51-.86,1.48-2.37,2.27Q769.04,112.36,767.12,112.36ZM767.12,109.97q1.77,0,2.87-1.13,1.11-1.13,1.11-3.13v-.24q0-2-1.1-3.13-1.09-1.13-2.88-1.13-1.75,0-2.85,1.13-1.11,1.13-1.1,3.13v.24q0,2,1.1,3.13Q765.38,109.97,767.12,109.97Z"/><path d="M778.4,112v-18.2h2.68v18.2H778.4Z"/><path d="M792.36,112.36q-1.92,0-3.42-.79t-2.35-2.27-.86-3.51v-.39q0-2.03.86-3.5.86-1.47,2.35-2.28,1.5-.8,3.42-.8,1.93,0,3.43.8,1.51.81,2.37,2.28.86,1.47.86,3.5v.39q0,2.02-.86,3.51-.86,1.48-2.37,2.27Q794.29,112.36,792.36,112.36ZM792.36,109.97q1.77,0,2.88-1.13,1.1-1.13,1.1-3.13v-.24q0-2-1.09-3.13-1.09-1.13-2.89-1.13-1.74,0-2.84,1.13-1.11,1.13-1.11,3.13v.24q0,2,1.11,3.13Q790.62,109.97,792.36,109.97Z"/><path d="M803.02,105.66v-.39q0-2.03.82-3.46t2.17-2.21,2.97-.78q1.87,0,2.87.7,1,.7,1.47,1.51h.41v-1.85h2.6v15.45q0,1.17-.68,1.87-.69.7-1.89.7h-8.63v-2.34h7.8q.75,0,.75-.78v-4.08h-.41q-.29.47-.81.96-.52.49-1.36.81-.85.31-2.12.31-1.62,0-2.98-.77-1.37-.76-2.17-2.21Q803.02,107.66,803.02,105.66ZM809.7,109.74q1.75,0,2.88-1.11,1.13-1.1,1.13-3.05v-.24q0-2-1.12-3.08-1.12-1.07-2.89-1.08-1.71,0-2.84,1.08-1.13,1.08-1.13,3.08v.24q0,1.95,1.13,3.05Q807.99,109.74,809.7,109.74Z"/><path d="M823.07,117.2v-2.34h7.15q.73,0,.73-.78v-3.95h-.42q-.23.52-.71,1t-1.29.79-2.03.31q-1.46,0-2.6-.65-1.14-.64-1.79-1.84-.65-1.2-.65-2.84v-7.72h2.67v7.52q0,1.66.84,2.45.83.8,2.31.8,1.64,0,2.64-1.1,1-1.09,1-3.17v-6.5h2.68v15.45q0,1.17-.69,1.87-.69.7-1.89.7H823.07Z"/></g></svg></a>
-<span class="sayfa-adi" aria-hidden="true" lang="en">Capabilities</span>
+<span class="sayfa-adi" aria-hidden="true"><span data-tr lang="tr">Çalışma Alanları</span><span data-en lang="en">Capabilities</span></span>
 
 <nav lang="en">
   <button class="nav-toggle" id="navToggle" aria-label="Menüyü aç/kapat" aria-controls="navLinks" aria-expanded="false">
@@ -426,7 +442,7 @@
 
 <!-- ---------- BASLIK ---------- -->
 <header class="works-bas">
-  <h1 lang="en">Capabilities</h1>
+  <h1><span data-tr lang="tr">Çalışma Alanları</span><span data-en lang="en">Capabilities</span></h1>
 </header>
 
 <!-- ---------- CAPABILITIES ---------- -->
@@ -441,9 +457,9 @@
       <p class="ek" data-en lang="en">Its integrated approach spans research and concept development, design, software development and implementation. By combining disciplines in response to the needs of each project, TAN creates new relationships between physical and digital environments.</p>
     </div>
     <ul class="dizin reveal">
-      <li><a href="#design" lang="en"><svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="22" height="22"/><circle class="v" cx="37" cy="11" r="11"/><path d="M0 48L11 26 22 48z"/><path d="M26 48V26a22 22 0 0 1 22 22z"/></svg><span class="no">01</span><span class="ad">Design</span><span class="alt">Visual Communication &amp; Creative Direction</span><span class="ok" aria-hidden="true">&darr;</span></a></li>
-      <li><a href="#experience" lang="en"><svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="6"/><circle class="v" cx="24" cy="24" r="9"/></svg><span class="no">02</span><span class="ad">Experience</span><span class="alt">Interactive &amp; Immersive Experiences</span><span class="ok" aria-hidden="true">&darr;</span></a></li>
-      <li><a href="#technology" lang="en"><svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="8" height="8"/><rect x="0" y="20" width="8" height="8"/><rect x="0" y="40" width="8" height="8"/><rect x="20" y="0" width="8" height="8"/><rect x="20" y="40" width="8" height="8"/><rect x="40" y="0" width="8" height="8"/><rect x="40" y="20" width="8" height="8"/><rect x="40" y="40" width="8" height="8"/><circle class="v" cx="24" cy="24" r="9"/></svg><span class="no">03</span><span class="ad">Technology</span><span class="alt">Creative Technologies &amp; Intelligent Systems</span><span class="ok" aria-hidden="true">&darr;</span></a></li>
+      <li><a href="#design" lang="en"><svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="22" height="22"/><circle class="v" cx="37" cy="11" r="11"/><path d="M0 48L11 26 22 48z"/><path d="M26 48V26a22 22 0 0 1 22 22z"/></svg><span class="no">01</span><span class="ad">Design</span><span class="alt" data-tr lang="tr">Görsel İletişim ve Yaratıcı Direktörlük</span><span class="alt" data-en lang="en">Visual Communication &amp; Creative Direction</span><span class="ok" aria-hidden="true">&darr;</span></a></li>
+      <li><a href="#experience" lang="en"><svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="6"/><circle class="v" cx="24" cy="24" r="9"/></svg><span class="no">02</span><span class="ad">Experience</span><span class="alt" data-tr lang="tr">İnteraktif ve Sürükleyici Deneyimler</span><span class="alt" data-en lang="en">Interactive &amp; Immersive Experiences</span><span class="ok" aria-hidden="true">&darr;</span></a></li>
+      <li><a href="#technology" lang="en"><svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="8" height="8"/><rect x="0" y="20" width="8" height="8"/><rect x="0" y="40" width="8" height="8"/><rect x="20" y="0" width="8" height="8"/><rect x="20" y="40" width="8" height="8"/><rect x="40" y="0" width="8" height="8"/><rect x="40" y="20" width="8" height="8"/><rect x="40" y="40" width="8" height="8"/><circle class="v" cx="24" cy="24" r="9"/></svg><span class="no">03</span><span class="ad">Technology</span><span class="alt" data-tr lang="tr">Yaratıcı Teknolojiler ve Akıllı Sistemler</span><span class="alt" data-en lang="en">Creative Technologies &amp; Intelligent Systems</span><span class="ok" aria-hidden="true">&darr;</span></a></li>
     </ul>
   </section>
 
@@ -453,7 +469,7 @@
       <canvas class="desen" data-desen="design" aria-hidden="true"></canvas>
       <div class="alan-metin reveal">
         <h2 lang="en">Design</h2>
-        <h3 lang="en">Visual Communication &amp; Creative Direction</h3>
+        <h3><span data-tr lang="tr">Görsel İletişim ve Yaratıcı Direktörlük</span><span data-en lang="en">Visual Communication &amp; Creative Direction</span></h3>
         <div class="paragraflar" data-tr lang="tr">
           <p>TAN, markaların ve kurumların görsel iletişim stratejileri, tasarım dilleri ve yaratıcı sistemleri üzerine çalışır. Araştırma, konsept geliştirme, tipografi, sanat yönetimi ve dijital tasarım aracılığıyla farklı temas noktalarında bütüncül ve sürdürülebilir görsel iletişim sistemleri geliştirir.</p>
           <p>Tasarımı yalnızca estetik bir üretim olarak değil, bilginin aktarılması, anlatıların oluşturulması ve insanların markalarla, kurumlarla ve kültürel içeriklerle kurduğu ilişkinin şekillendirilmesi için bir araç olarak ele alır.</p>
@@ -464,13 +480,11 @@
         </div>
       </div>
     </div>
-    <h3 class="liste-ad" data-tr lang="tr">Çalışma alanları</h3>
-    <h3 class="liste-ad" data-en lang="en">Capabilities</h3>
     <div class="gruplar reveal">
       <div class="grup">
         <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><rect x="0" y="32" width="16" height="16"/><rect x="16" y="24" width="16" height="24"/><rect x="32" y="16" width="16" height="32"/><circle class="v" cx="40" cy="8" r="8"/></svg>
         <div class="grup-ic" data-tr lang="tr">
-          <h4>Strateji ve Yön</h4>
+          <h3>Strateji ve Yön</h3>
           <ul>
             <li>Görsel iletişim stratejisi</li>
             <li>Araştırma ve konsept geliştirme</li>
@@ -478,7 +492,7 @@
           </ul>
         </div>
         <div class="grup-ic" data-en lang="en">
-          <h4>Strategy &amp; Direction</h4>
+          <h3>Strategy &amp; Direction</h3>
           <ul>
             <li>Visual Communication Strategy</li>
             <li>Research &amp; Concept Development</li>
@@ -489,7 +503,7 @@
       <div class="grup">
         <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="22" height="22"/><circle class="v" cx="37" cy="11" r="11"/><path d="M0 48L11 26 22 48z"/><path d="M26 48V26a22 22 0 0 1 22 22z"/></svg>
         <div class="grup-ic" data-tr lang="tr">
-          <h4>Kimlik ve Sistem</h4>
+          <h3>Kimlik ve Sistem</h3>
           <ul>
             <li>Görsel iletişim tasarımı</li>
             <li>Marka tasarım sistemleri</li>
@@ -497,7 +511,7 @@
           </ul>
         </div>
         <div class="grup-ic" data-en lang="en">
-          <h4>Identity &amp; Systems</h4>
+          <h3>Identity &amp; Systems</h3>
           <ul>
             <li>Visual Communication Design</li>
             <li>Brand Design Systems</li>
@@ -508,7 +522,7 @@
       <div class="grup">
         <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><rect x="0" y="6" width="22" height="36"/><rect class="v" x="26" y="6" width="22" height="16"/><rect x="26" y="26" width="22" height="4"/><rect x="26" y="32" width="22" height="4"/><rect x="26" y="38" width="14" height="4"/></svg>
         <div class="grup-ic" data-tr lang="tr">
-          <h4>Kampanya ve Yayın</h4>
+          <h3>Kampanya ve Yayın</h3>
           <ul>
             <li>Kampanya tasarımı</li>
             <li>Sergi ve kültür-sanat iletişimi</li>
@@ -516,7 +530,7 @@
           </ul>
         </div>
         <div class="grup-ic" data-en lang="en">
-          <h4>Campaign &amp; Editorial</h4>
+          <h3>Campaign &amp; Editorial</h3>
           <ul>
             <li>Campaign Design</li>
             <li>Exhibition, Arts &amp; Cultural Communication</li>
@@ -527,7 +541,7 @@
       <div class="grup">
         <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="48" height="10"/><rect x="0" y="30" width="12" height="18"/><rect class="v" x="18" y="18" width="12" height="30"/><rect x="36" y="24" width="12" height="24"/></svg>
         <div class="grup-ic" data-tr lang="tr">
-          <h4>Dijital ve Veri</h4>
+          <h3>Dijital ve Veri</h3>
           <ul>
             <li>Dijital tasarım</li>
             <li>Kullanıcı arayüzü ve deneyim tasarımı</li>
@@ -536,7 +550,7 @@
           </ul>
         </div>
         <div class="grup-ic" data-en lang="en">
-          <h4>Digital &amp; Data</h4>
+          <h3>Digital &amp; Data</h3>
           <ul>
             <li>Digital Design</li>
             <li>User Interface &amp; User Experience Design</li>
@@ -554,7 +568,7 @@
       <canvas class="desen" data-desen="experience" aria-hidden="true"></canvas>
       <div class="alan-metin reveal">
         <h2 lang="en">Experience</h2>
-        <h3 lang="en">Interactive &amp; Immersive Experiences</h3>
+        <h3><span data-tr lang="tr">İnteraktif ve Sürükleyici Deneyimler</span><span data-en lang="en">Interactive &amp; Immersive Experiences</span></h3>
         <div class="paragraflar" data-tr lang="tr">
           <p>TAN, insanların fiziksel ve dijital çevreleriyle kurduğu etkileşimleri araştırarak interaktif, mekânsal ve dijital deneyimler tasarlar ve geliştirir.</p>
           <p>Kültür-sanat kurumları, müzeler, sergiler, markalar ve kamusal alanlar için izleyicinin deneyimin aktif bir parçasına dönüştüğü çalışmalar üretir. Bilgisayarlı görü, hareket takibi, gerçek zamanlı görsel sistemler ve yaratıcı kodlama gibi teknolojileri tasarım süreçleriyle bir araya getirir.</p>
@@ -567,13 +581,11 @@
         </div>
       </div>
     </div>
-    <h3 class="liste-ad" data-tr lang="tr">Çalışma alanları</h3>
-    <h3 class="liste-ad" data-en lang="en">Capabilities</h3>
     <div class="gruplar reveal">
       <div class="grup">
         <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="6"/><circle class="v" cx="24" cy="24" r="9"/></svg>
         <div class="grup-ic" data-tr lang="tr">
-          <h4>Enstalasyon</h4>
+          <h3>Enstalasyon</h3>
           <ul>
             <li>İnteraktif deneyim tasarımı</li>
             <li>İnteraktif enstalasyonlar</li>
@@ -582,7 +594,7 @@
           </ul>
         </div>
         <div class="grup-ic" data-en lang="en">
-          <h4>Installation</h4>
+          <h3>Installation</h3>
           <ul>
             <li>Interactive Experience Design</li>
             <li>Interactive Installations</li>
@@ -594,7 +606,7 @@
       <div class="grup">
         <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M0 0L16 16V32L0 48z"/><path d="M48 0L32 16V32L48 48z"/><rect class="v" x="16" y="16" width="16" height="16"/></svg>
         <div class="grup-ic" data-tr lang="tr">
-          <h4>Mekân</h4>
+          <h3>Mekân</h3>
           <ul>
             <li>Mekânsal deneyim tasarımı</li>
             <li>Sergi ve müze deneyimleri</li>
@@ -602,7 +614,7 @@
           </ul>
         </div>
         <div class="grup-ic" data-en lang="en">
-          <h4>Space</h4>
+          <h3>Space</h3>
           <ul>
             <li>Spatial Experience Design</li>
             <li>Exhibition &amp; Museum Experiences</li>
@@ -613,7 +625,7 @@
       <div class="grup">
         <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M0 24Q24-6 48 24Q24 54 0 24z"/><circle class="v" cx="24" cy="24" r="8"/></svg>
         <div class="grup-ic" data-tr lang="tr">
-          <h4>Algılama</h4>
+          <h3>Algılama</h3>
           <ul>
             <li>İnsan-bilgisayar etkileşimi</li>
             <li>Bilgisayarlı görü <span class="ing" lang="en">Computer Vision</span></li>
@@ -621,7 +633,7 @@
           </ul>
         </div>
         <div class="grup-ic" data-en lang="en">
-          <h4>Sensing</h4>
+          <h3>Sensing</h3>
           <ul>
             <li>Human–Computer Interaction</li>
             <li>Computer Vision</li>
@@ -632,7 +644,7 @@
       <div class="grup">
         <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M18 4v10L9 24l9 10v10L0 24z"/><path d="M30 4v10l9 10-9 10v10l18-20z"/><circle class="v" cx="24" cy="24" r="5"/></svg>
         <div class="grup-ic" data-tr lang="tr">
-          <h4>Kod ve Gerçek Zaman</h4>
+          <h3>Kod ve Gerçek Zaman</h3>
           <ul>
             <li>Yaratıcı kodlama <span class="ing" lang="en">Creative Coding</span></li>
             <li>Üretken görsel sistemler <span class="ing" lang="en">Generative Visual Systems</span></li>
@@ -642,7 +654,7 @@
           </ul>
         </div>
         <div class="grup-ic" data-en lang="en">
-          <h4>Code &amp; Real Time</h4>
+          <h3>Code &amp; Real Time</h3>
           <ul>
             <li>Creative Coding</li>
             <li>Generative Visual Systems</li>
@@ -661,7 +673,7 @@
       <canvas class="desen" data-desen="technology" aria-hidden="true"></canvas>
       <div class="alan-metin reveal">
         <h2 lang="en">Technology</h2>
-        <h3 lang="en">Creative Technologies &amp; Intelligent Systems</h3>
+        <h3><span data-tr lang="tr">Yaratıcı Teknolojiler ve Akıllı Sistemler</span><span data-en lang="en">Creative Technologies &amp; Intelligent Systems</span></h3>
         <div class="paragraflar" data-tr lang="tr">
           <p>TAN, yaratıcı endüstrilerin değişen ihtiyaçlarına yönelik dijital ürünler, özel yazılımlar ve yapay zekâ destekli sistemler geliştirir.</p>
           <p>Teknolojiyi yalnızca mevcut süreçleri hızlandıran bir araç olarak değil, yeni yaratıcı üretim biçimlerinin ortaya çıkmasını sağlayan bir araştırma ve geliştirme alanı olarak ele alır.</p>
@@ -676,13 +688,11 @@
         </div>
       </div>
     </div>
-    <h3 class="liste-ad" data-tr lang="tr">Çalışma ve geliştirme alanları</h3>
-    <h3 class="liste-ad" data-en lang="en">Capabilities &amp; Areas of Development</h3>
     <div class="gruplar reveal">
       <div class="grup">
         <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path class="v" d="M24 0L48 12 24 24 0 12z"/><path d="M0 18l24 12 24-12v7L24 37 0 25z"/><path d="M0 30l24 12 24-12v6L24 48 0 36z"/></svg>
         <div class="grup-ic" data-tr lang="tr">
-          <h4>Ürün ve Yazılım</h4>
+          <h3>Ürün ve Yazılım</h3>
           <ul>
             <li>Yaratıcı teknolojiler <span class="ing" lang="en">Creative Technology</span></li>
             <li>Dijital ürün tasarımı ve geliştirme</li>
@@ -691,7 +701,7 @@
           </ul>
         </div>
         <div class="grup-ic" data-en lang="en">
-          <h4>Product &amp; Software</h4>
+          <h3>Product &amp; Software</h3>
           <ul>
             <li>Creative Technology</li>
             <li>Digital Product Design &amp; Development</li>
@@ -703,7 +713,7 @@
       <div class="grup">
         <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="8" height="8"/><rect x="0" y="20" width="8" height="8"/><rect x="0" y="40" width="8" height="8"/><rect x="20" y="0" width="8" height="8"/><rect x="20" y="40" width="8" height="8"/><rect x="40" y="0" width="8" height="8"/><rect x="40" y="20" width="8" height="8"/><rect x="40" y="40" width="8" height="8"/><circle class="v" cx="24" cy="24" r="9"/></svg>
         <div class="grup-ic" data-tr lang="tr">
-          <h4>Yapay Zekâ</h4>
+          <h3>Yapay Zekâ</h3>
           <ul>
             <li>Yapay zekâ destekli sistemler</li>
             <li>Yapay zekâ entegrasyonu</li>
@@ -712,7 +722,7 @@
           </ul>
         </div>
         <div class="grup-ic" data-en lang="en">
-          <h4>Artificial Intelligence</h4>
+          <h3>Artificial Intelligence</h3>
           <ul>
             <li>AI-Powered Systems</li>
             <li>AI Integration</li>
@@ -724,7 +734,7 @@
       <div class="grup">
         <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><circle cx="17" cy="24" r="17"/><circle cx="31" cy="24" r="17"/><path class="v" d="M24 8.51A17 17 0 0 1 24 39.49A17 17 0 0 1 24 8.51z"/></svg>
         <div class="grup-ic" data-tr lang="tr">
-          <h4>Yaratıcı Zekâ</h4>
+          <h3>Yaratıcı Zekâ</h3>
           <ul>
             <li>Yaratıcı zekâ sistemleri <span class="ing" lang="en">Creative Intelligence Systems</span></li>
             <li>Marka hafızası ve bilgi sistemleri</li>
@@ -733,7 +743,7 @@
           </ul>
         </div>
         <div class="grup-ic" data-en lang="en">
-          <h4>Creative Intelligence</h4>
+          <h3>Creative Intelligence</h3>
           <ul>
             <li>Creative Intelligence Systems</li>
             <li>Brand Memory &amp; Knowledge Systems</li>
@@ -745,7 +755,7 @@
       <div class="grup">
         <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="16" height="16"/><path d="M16 5h27v15h5l-8 10-8-10h5v-9H16z"/><rect class="v" x="32" y="34" width="16" height="14"/><rect x="0" y="34" width="28" height="14"/></svg>
         <div class="grup-ic" data-tr lang="tr">
-          <h4>Üretim ve İş Akışı</h4>
+          <h3>Üretim ve İş Akışı</h3>
           <ul>
             <li>Yaratıcı üretim platformları</li>
             <li>Yaratıcı iş akışlarının otomasyonu</li>
@@ -753,7 +763,7 @@
           </ul>
         </div>
         <div class="grup-ic" data-en lang="en">
-          <h4>Production &amp; Workflow</h4>
+          <h3>Production &amp; Workflow</h3>
           <ul>
             <li>Creative Production Platforms</li>
             <li>Creative Workflow Automation</li>
@@ -762,6 +772,44 @@
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- Hedef sektorler: musteri listesi DEGIL, calisilabilecek alanlar -->
+  <section class="acilis sektorler">
+    <div class="ust-maske" aria-hidden="true"></div>
+    <h2 class="reveal"><span data-tr lang="tr">Sektörler</span><span data-en lang="en">Industries</span></h2>
+    <ul class="sektor-liste reveal">
+      <li>
+        <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h48v48H0zM8 8v32h32V8z"/><circle class="v" cx="24" cy="24" r="9"/></svg>
+        <h3><span data-tr lang="tr">Sanat ve Kültür</span><span data-en lang="en">Art &amp; Culture</span></h3>
+        <p><span data-tr lang="tr">Müzeler, galeriler, sanat kurumları ve sergiler</span><span data-en lang="en">Museums, galleries, cultural institutions and exhibitions</span></p>
+      </li>
+      <li>
+        <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M0 0h28l20 20-28 28L0 28z"/><circle class="v" cx="13" cy="13" r="6"/></svg>
+        <h3><span data-tr lang="tr">Markalar</span><span data-en lang="en">Brands</span></h3>
+        <p><span data-tr lang="tr">Ulusal ve uluslararası markalar</span><span data-en lang="en">National and international brands</span></p>
+      </li>
+      <li>
+        <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M4 30L34 0l14 14L18 44z"/><path class="v" d="M0 48V34l14 14z"/></svg>
+        <h3><span data-tr lang="tr">Yaratıcı Endüstriler</span><span data-en lang="en">Creative Industries</span></h3>
+        <p><span data-tr lang="tr">Kreatif ajanslar, tasarım ve prodüksiyon stüdyoları</span><span data-en lang="en">Creative agencies, design and production studios</span></p>
+      </li>
+      <li>
+        <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 0L48 15H0z"/><rect x="2" y="20" width="10" height="20"/><rect class="v" x="19" y="20" width="10" height="20"/><rect x="36" y="20" width="10" height="20"/><rect y="43" width="48" height="5"/></svg>
+        <h3><span data-tr lang="tr">Mimarlık ve Mekânlar</span><span data-en lang="en">Architecture &amp; Spaces</span></h3>
+        <p><span data-tr lang="tr">Mimari projeler ve deneyim alanları</span><span data-en lang="en">Architectural projects and experience spaces</span></p>
+      </li>
+      <li>
+        <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M16 0h16v16h16v16H32v16H16V32H0V16h16z"/><circle class="v" cx="24" cy="24" r="6"/></svg>
+        <h3><span data-tr lang="tr">Oyun ve Eğlence</span><span data-en lang="en">Gaming &amp; Entertainment</span></h3>
+        <p><span data-tr lang="tr">Oyun ve eğlence endüstrileri</span><span data-en lang="en">Game and entertainment industries</span></p>
+      </li>
+      <li>
+        <svg class="pikto" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><rect x="8" y="8" width="32" height="32"/><rect x="11" width="5" height="5"/><rect x="11" y="43" width="5" height="5"/><rect y="11" width="5" height="5"/><rect x="43" y="11" width="5" height="5"/><rect x="21.5" width="5" height="5"/><rect x="21.5" y="43" width="5" height="5"/><rect y="21.5" width="5" height="5"/><rect x="43" y="21.5" width="5" height="5"/><rect x="32" width="5" height="5"/><rect x="32" y="43" width="5" height="5"/><rect y="32" width="5" height="5"/><rect x="43" y="32" width="5" height="5"/><rect class="v" x="17" y="17" width="14" height="14"/></svg>
+        <h3><span data-tr lang="tr">Teknoloji</span><span data-en lang="en">Technology</span></h3>
+        <p><span data-tr lang="tr">Teknoloji şirketleri ve dijital ürün girişimleri</span><span data-en lang="en">Technology companies and digital product ventures</span></p>
+      </li>
+    </ul>
   </section>
 </main>
 
