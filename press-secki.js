@@ -40,7 +40,7 @@
       {"id": "A11", "publisher": "Artful Living", "title": "Kaan Tanhan’ın İlk Sergisi “Vizör” Galeri/Miz’de", "year": 2024, "url": "https://www.artfulliving.com.tr/gundem/kaan-tanhanin-ilk-sergisi-vizor-galeri-mizde-i-30208", "published": "2024-05-08"},
       {"id": "S03", "publisher": "Piksel.Bülten", "title": "Okudum, Anladım, Kabul Ediyorum: Vizör", "year": 2024, "url": "https://www.pikselbulten.com/posts/okudum-anladim-kabul-ediyorum", "published": null},
       {"id": "A09", "publisher": "Sanat Okur", "title": "Kaan Tanhan’ın İlk Kişisel Sergisi “Vizör” Galeri/Miz’de", "year": 2024, "url": "https://sanatokur.com/kaan-tanhanin-ilk-kisisel-sergisi-vizor-galeri-mizde/", "published": null},
-      {"id": "S02", "publisher": "Argonotlar", "title": "BASE 2023’ün Öne Çıkan 10 Sanatçısı", "year": 2023, "url": "https://argonotlar.com/base-2023un-one-cikan-10-sanatcisi/", "published": "2023-12-15"},
+      {"id": "S02", "publisher": "Argonotlar", "title": "BASE 2023’ün Öne Çıkan 10 Sanatçısı", "year": 2023, "url": "https://argonotlar.com/base-2023un-one-cikan-10-sanatcisi/#:~:text=%C3%A7a%C4%9Fda%C5%9F%20sanat%20platformunda", "urlDar": "https://argonotlar.com/base-2023un-one-cikan-10-sanatcisi/#:~:text=bulundum.%20Ortaya%20%C3%A7%C4%B1kan", "published": "2023-12-15"},
       {"id": "A14", "publisher": "Mimarizm", "title": "42. Grafik Tasarım Sergisi Açıldı", "year": 2023, "url": "https://www.mimarizm.com/etkinlikler/sergiler/42-grafik-tasarim-sergisi-acildi_136408", "published": "2023-12-13"},
       {"id": "A13", "publisher": "Gazete Kadıköy", "title": "Yaşasın Animasyon", "year": 2023, "url": "https://www.gazetekadikoy.com.tr/kultur-sanat/yasasin-animasyon", "published": "2023-02-07"},
       {"id": "A16", "publisher": "Independent Türkçe", "title": "Sinema ve Festival Gündemi", "year": 2022, "url": "https://www.indyturk.com/node/564321/k%C3%BClt%C3%BCr/ev-sinemas%C4%B1ndan-vizyona-bu-hafta-alt%C4%B1n-portakala-damgas%C4%B1n%C4%B1-vuran-bir-film-fareli", "published": "2022-10-15"}
@@ -54,10 +54,14 @@
     if(metin != null) n.textContent = metin;
     return n;
   }
+  // "#:~:text=..." tarayiciyi o metne kaydirir ve metni ekranin ORTASINA getirir; bu
+  // yuzden hedef, gorulmesi istenen basligin biraz altindaki bir ifadedir. Metin dar
+  // ekranda daha uzun surdugu icin telefona ayri hedef verilebilir ("urlDar").
+  const dar = matchMedia('(max-width:560px)').matches;
   // Adresi olan kayit baglanti, olmayan duz metin
   function kap(a, sinif){
     const n = el(a.url && HTTPS.test(a.url) ? 'a' : 'div', sinif);
-    if(n.tagName === 'A'){ n.href = a.url; n.target = '_blank'; n.rel = 'noopener noreferrer'; }
+    if(n.tagName === 'A'){ n.href = (a.urlDar && dar) ? a.urlDar : a.url; n.target = '_blank'; n.rel = 'noopener noreferrer'; }
     return n;
   }
   function baslik(a, sinif){ const b = el('span', sinif, a.title); b.lang = 'tr'; return b; }
