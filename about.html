@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About — TAN</title>
+<title data-tr="Hakkında — TAN" data-en="About — TAN">Hakkında — TAN</title>
 <meta name="description" content="TAN — İstanbul merkezli disiplinler arası tasarım stüdyosu. Marka sistemleri, kültürel projeler ve yaratıcı teknoloji araçları.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -560,7 +560,7 @@
   <span class="b-etiket" data-en lang="en">Contact</span>
   <div class="iletisim">
     <div class="satir"><span class="k" data-tr>Stüdyo</span><span class="k" data-en lang="en">Studio</span><span class="v">İstanbul, Türkiye</span></div>
-    <div class="satir"><span class="k">Email</span><span class="v"><a href="mailto:info@tancreativestudio.com">info@tancreativestudio.com</a></span></div>
+    <div class="satir"><span class="k"><span data-tr lang="tr">E-posta</span><span data-en lang="en">Email</span></span><span class="v"><a href="mailto:info@tancreativestudio.com">info@tancreativestudio.com</a></span></div>
     <div class="satir"><span class="k" data-tr>Sosyal</span><span class="k" data-en lang="en">Social</span><span class="v"><a href="https://www.linkedin.com/company/tan-creative/" target="_blank" rel="noopener">LinkedIn</a> <span style="color:var(--cizgi)">/</span> <a href="https://www.instagram.com/tan.creative.studio/" target="_blank" rel="noopener">Instagram</a></span></div>
   </div>
 </section>
@@ -575,7 +575,7 @@
 
 <footer>
   <div class="sol">
-    <span class="telif" lang="en">TAN © 2026. All Rights Reserved.</span>
+    <span class="telif">TAN © 2026. <span data-tr lang="tr">Tüm Hakları Saklıdır.</span><span data-en lang="en">All Rights Reserved.</span></span>
     <a href="privacy.html" class="buyuk"><span data-tr>Gizlilik Politikası</span><span data-en lang="en">Privacy Policy</span></a>
   </div>
   <div class="sag" lang="en">
@@ -765,6 +765,8 @@
     const kok = document.documentElement;
     function uygula(dil, donsun){
       kok.setAttribute('lang', dil);
+      const sekme = document.querySelector('title');      // sekme adi da dile uyar
+      document.title = dil === 'tr' ? sekme.dataset.tr : sekme.dataset.en;
       btn.setAttribute('aria-label', dil === 'tr'
         ? 'Dil: Türkçe — İngilizceye geç'
         : 'Language: English — switch to Turkish');

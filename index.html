@@ -1244,8 +1244,8 @@
 
 <footer>
   <div class="sol">
-    <span class="telif" lang="en">TAN © 2026. All Rights Reserved.</span>
-    <a href="privacy.html" class="buyuk" lang="en">Privacy Policy</a>
+    <span class="telif">TAN © 2026. <span data-tr lang="tr">Tüm Hakları Saklıdır.</span><span data-en lang="en">All Rights Reserved.</span></span>
+    <a href="privacy.html" class="buyuk"><span data-tr lang="tr">Gizlilik Politikası</span><span data-en lang="en">Privacy Policy</span></a>
   </div>
   <div class="sag" lang="en">
     <a href="mailto:info@tancreativestudio.com">info@tancreativestudio.com</a>
@@ -1268,7 +1268,7 @@
       </div>
       <div class="op-serit" id="opSerit" role="slider" tabindex="0"
            aria-label="Video zaman çizelgesi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <span class="op-yukleniyor" id="opYuk">Sekanslar hazırlanıyor</span>
+        <span class="op-yukleniyor" id="opYuk"><span data-tr lang="tr">Sekanslar hazırlanıyor</span><span data-en lang="en">Preparing frames</span></span>
         <div class="op-golge" id="opGolge" style="left:0"></div>
         <div class="op-kafa" id="opKafa" style="left:0"></div>
       </div>
@@ -2196,6 +2196,9 @@
     const kapat  = document.getElementById('opKapat');
     const oynatB = document.getElementById('opOynat');
     const sesB   = document.getElementById('opSes');
+    // Dugme yazilari sayfanin diline gore; acilista ve her basista yenilenir
+    const oynatYaz = durdur=>{ oynatB.textContent = document.documentElement.lang === 'tr' ? (durdur ? 'Duraklat' : 'Oynat') : (durdur ? 'Pause' : 'Play'); };
+    const sesYaz = ()=>{ sesB.textContent = document.documentElement.lang === 'tr' ? (video.muted ? 'Sesi Aç' : 'Sesi Kapat') : (video.muted ? 'Sound on' : 'Sound off'); };
     const sureEl = document.getElementById('opSure');
     const serit  = document.getElementById('opSerit');
     const golge  = document.getElementById('opGolge');
@@ -2283,7 +2286,7 @@
       }
       try{ video.currentTime = hero().currentTime || 0; }catch(e){}  // hero nerede kaldiysa oradan
       video.play().catch(()=>{});
-      oynatB.textContent = 'Pause';
+      oynatYaz(true); sesYaz();
       uykuSifirla();
       kapat.focus();
       if(!seritHazir){
@@ -2310,13 +2313,13 @@
     });
     video.addEventListener('click', ()=> oynatB.click());
     oynatB.addEventListener('click', ()=>{
-      if(video.paused){ video.play().catch(()=>{}); oynatB.textContent = 'Pause'; }
-      else { video.pause(); oynatB.textContent = 'Play'; }
+      if(video.paused){ video.play().catch(()=>{}); oynatYaz(true); }
+      else { video.pause(); oynatYaz(false); }
       uykuSifirla();
     });
     sesB.addEventListener('click', ()=>{
       video.muted = !video.muted;
-      sesB.textContent = video.muted ? 'Sound on' : 'Sound off';
+      sesYaz();
       uykuSifirla();
     });
     video.muted = true;
