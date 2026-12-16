@@ -437,12 +437,15 @@
       secili.append(bitir(kart));
     });
 
-    // All Press: yil azalan, yil icinde published azalan; tarihsiz kayit yilinin sonunda
+    // All Press: once secilenler (selected sirasiyla), sonra kalanlar yeniden eskiye.
+    // Yil azalan, yil icinde published azalan; tarihsiz kayit yilinin sonunda
     // (sort kararlidir: tarihsizlerin kendi arasindaki sirasi korunur)
     const tum = document.getElementById('tum');
-    veri.articles.slice().sort((x, y)=>
+    const secim = veri.selected.map(s=>bul.get(s.id)).filter(Boolean);
+    const kalan = veri.articles.filter(a=>!secim.includes(a)).sort((x, y)=>
       y.year - x.year || (y.published || '').localeCompare(x.published || '')
-    ).forEach(a=>{
+    );
+    secim.concat(kalan).forEach(a=>{
       const satir = kap(a, 'kayit');
       satir.append(el('span', 'yayin', a.publisher), baslik(a), el('span', 'yil', a.year));
       const li = el('li'); li.append(bitir(satir)); tum.append(li);
