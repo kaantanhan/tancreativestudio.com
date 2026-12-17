@@ -396,6 +396,17 @@
     .acilis,.alan{scroll-snap-align:start}
     footer{scroll-snap-align:end}
   }
+  /* Telefonda giris ekrani: uc baslik da tarayici cubugunun USTUNDE kalir.
+     svh = cubuk acikken gorunen yukseklik; olculer ona gore kisalir. */
+  @media (max-width:760px) and (orientation:portrait){
+    main > .acilis:first-child{padding-bottom:calc(100vh - 100svh + clamp(.6rem,(100svh - 560px) * .4,2.6rem))}
+    main > .acilis:first-child .acilis-metin{margin:0;gap:clamp(.8rem,2.6svh,1.8rem);padding:clamp(.5rem,2.6svh,2rem) 0 clamp(1rem,3.4svh,2.4rem)}
+    .cumle{font-size:clamp(1.15rem,min(6vw,3.25svh),2.4rem)}
+    .ek{font-size:clamp(.8rem,2.1svh,1rem);line-height:1.5}
+    .dizin a,.dizin li:first-child a{padding:clamp(.6rem,2svh,1.2rem) 0;row-gap:.2rem}
+    .dizin .pikto{width:clamp(32px,5.4svh,40px);height:clamp(32px,5.4svh,40px)}
+    .dizin .ok{top:50%;margin-top:-.8em}
+  }
   /* Genis ekranda alanlar tek ekrana sigacak sekilde, yukseklige gore olculenir */
   @media (min-width:1001px){
     .alan{display:flex;flex-direction:column;padding-bottom:clamp(1rem,2.6vh,2.4rem)}

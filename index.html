@@ -653,14 +653,24 @@
   .hizmet.acik .desen{opacity:1}
   /* Baglanti tum satiri kaplar */
   .hizmet .tam{position:absolute;inset:0;z-index:2}
-  /* Dokunmatik / dar ekran: imlec yok, desen yazinin altinda sabit serit olarak durur */
+  /* Dokunmatik / dar ekran: imlec yok. Desen, basligin solunda kucuk kare bir isaret
+     gibi durur; satirlar ayni sade zeminde, cizgiyle ayrilmis uc ayri baslik olarak okunur. */
   @media (hover:none),(max-width:900px){
-    .hizmet{min-height:0;align-items:start;padding-top:2.2rem}
-    .hizmet:first-child{min-height:0;padding-top:1.4rem;padding-bottom:0}
-    .hizmet .aciklama{padding-bottom:2.2rem}
+    .services{--kare:96px}
+    .hizmet,.hizmet:first-child{
+      grid-template-columns:var(--kare) minmax(0,1fr);column-gap:clamp(1.1rem,3.4vw,2rem);row-gap:.7rem;
+      grid-template-rows:auto 1fr;align-items:start;min-height:0;padding-top:2.2rem;padding-bottom:2.4rem;
+    }
+    .hizmet:first-child{padding-top:1.4rem}
+    .hizmet.acik{background:none;color:var(--siyah)}
+    .hizmet.acik::after{opacity:1}
     .hizmet.acik .baslik{transform:none}
-    .hizmet .desen{position:static;grid-column:1/-1;width:calc(100% + 2 * var(--kenar));height:180px;margin:0 calc(var(--kenar) * -1)}
+    .hizmet.acik .aciklama p,.hizmet.acik .etiketler li{color:var(--metin-gri)}
+    .hizmet .baslik{grid-column:2;grid-row:1;font-size:clamp(1.6rem,3.4vw,2rem);line-height:1}
+    .hizmet .aciklama{grid-column:2;grid-row:2}
+    .hizmet .desen{position:static;grid-column:1;grid-row:1/3;width:var(--kare);height:var(--kare);background:var(--z)}
   }
+  @media (max-width:560px){ .services{--kare:68px} }
 
   /* ---------- BASIN ---------- */
   .press{padding:var(--ritim) var(--kenar)}
@@ -841,11 +851,6 @@
     .dar{display:block}
     .is-grid{--kutu-h:calc((100vw - 2*var(--kenar)) * .5625)}
     .is-grid .hatlar i.kesik{display:none}
-    /* Services: baslik ust satir, aciklama alta tam genislik */
-    .hizmet{grid-template-columns:minmax(0,1fr)}
-    .hizmet .aciklama{margin-top:.9rem}
-    .hizmet .baslik{font-size:clamp(2.1rem,9vw,3.2rem)}
-    .hizmet.acik .baslik{transform:none}
   }
   @media (max-width: 560px){
     /* ---- MOBIL GIRIS: logo + hamburger ALT banti ----
@@ -1693,7 +1698,7 @@
   // ---------- Capabilities satirlari: satir icinde canli desen ----------
   // Varsayilan: hepsi sakin. Imlec satira girince desen giris noktasindan disa
   // dogru belirir, yazilarin oldugu hucreler bos kalir. Satir boyu degismez.
-  // Dokunmatikte ve dar ekranda desen yazinin altinda surekli gorunur.
+  // Dokunmatikte ve dar ekranda desen basligin solunda kucuk karede surekli gorunur.
   (function(){
     if(!document.querySelector('.hizmet')) return;
     const hepsi = matchMedia('(hover:none), (max-width:900px)');
@@ -1718,7 +1723,7 @@
       let karo = [], eski = -1, sonraki = 0;
       const don = (k, t)=>{ if(k && t - k.bas > .7){ k.a++; k.bas = t; } };
       return (c, w, h, t)=>{
-        const [nx, ny, b, by] = izgara(w, h, hepsi.matches ? 2 : 5);
+        const [nx, ny, b, by] = izgara(w, h, hepsi.matches ? 3 : 5);
         while(karo.length < nx * ny) karo.push({tur:[0,1,2,0,3,1,0,2,1][(karo.length * 5 + Math.floor(rast()*3)) % 9], a:Math.floor(rast()*4), bas:-9, tan:rast() < .16, bos:rast() < .26});
         if(durum.imlec){
           const i = Math.floor(durum.imlec[0] / b) + nx * Math.min(ny - 1, Math.max(0, Math.floor(durum.imlec[1] / by)));
@@ -1753,7 +1758,7 @@
         const hy = durum.imlec ? durum.imlec[1] : h * (.5 + .3 * Math.sin(t * .8));
         if(x === null){ x = hx; y = hy; }
         x += (hx - x) * .12; y += (hy - y) * .12;
-        const [nx, ny, b, by] = izgara(w, h, hepsi.matches ? 10 : 12);
+        const [nx, ny, b, by] = izgara(w, h, hepsi.matches ? 7 : 12);
         for(let j = 0; j < ny; j++) for(let i = 0; i < nx; i++){
           const cx = (i + .5) * b, cy = (j + .5) * by, u = Math.hypot(cx - x, cy - y) / h;
           const g = gorunur(durum, cx, cy, b / 2, t);
@@ -1779,7 +1784,7 @@
         });
       }
       return (c, w, h, t)=>{
-        const [n, m, b, by] = izgara(w, h, hepsi.matches ? 9 : 11);
+        const [n, m, b, by] = izgara(w, h, hepsi.matches ? 7 : 11);
         if(n !== nx){
           nx = n; ny = m; iz = new Float32Array(nx * ny); gez = [];
           for(let i = 0; i < Math.ceil(nx / 3.5); i++) gez.push({x:Math.floor(rast()*nx), y:Math.floor(rast()*ny), d:Math.floor(rast()*4)});
