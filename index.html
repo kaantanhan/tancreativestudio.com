@@ -618,14 +618,12 @@
     content:"";position:absolute;left:var(--kenar);right:var(--kenar);bottom:0;height:1px;
     background:var(--cizgi);transition:opacity .3s;
   }
-  /* Ilk kutunun da ustunde cizgi: uc kutu ayni olcude okunur, baslik satirinin
-     altindaki bosluk Design'a eklenmis gibi durmaz */
-  .services .bolum-bas{margin-bottom:1.6rem}
-  .hizmet:first-child::before{
-    content:"";position:absolute;left:var(--kenar);right:var(--kenar);top:0;height:1px;
-    background:var(--cizgi);transition:opacity .3s;
-  }
-  .hizmet.acik:first-child::before{opacity:0}
+  /* Ilk kutunun ust cizgisi baslik satirinin kendi cizgisidir. --pay: o cizgiden
+     kutunun ustune kalan mesafe (butonun alt yarisi + 10px); ilk kutu bu kadar kisa
+     tutulur ki cizgi-yazi-cizgi araligi uc satirda da ayni olsun. */
+  .services{--pay:calc(39px / 2 + 10px)}
+  .services .bolum-bas{margin-bottom:10px}
+  .hizmet:first-child{min-height:calc(240px - var(--pay));padding-bottom:var(--pay)}
   .hizmet.experience{--z:var(--siyah);--m:var(--zemin);--ikincil:rgba(239,237,233,.76)}
   .hizmet.technology{--z:var(--tan);--ikincil:rgba(11,11,11,.82)}
   .hizmet.acik{background-color:var(--z);color:var(--m)}
@@ -658,6 +656,7 @@
   /* Dokunmatik / dar ekran: imlec yok, desen yazinin altinda sabit serit olarak durur */
   @media (hover:none),(max-width:900px){
     .hizmet{min-height:0;align-items:start;padding-top:2.2rem}
+    .hizmet:first-child{min-height:0;padding-top:1.4rem;padding-bottom:0}
     .hizmet .aciklama{padding-bottom:2.2rem}
     .hizmet.acik .baslik{transform:none}
     .hizmet .desen{position:static;grid-column:1/-1;width:calc(100% + 2 * var(--kenar));height:180px;margin:0 calc(var(--kenar) * -1)}
