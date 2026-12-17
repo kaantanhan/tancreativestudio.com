@@ -26,7 +26,7 @@
       {"id": "A07", "publisher": "Kültür İstanbul", "title": "Ne Var Ne Yok?", "year": 2026, "url": "https://kultur.istanbul/ne-var-ne-yok-81/", "published": "2026-07-08"},
       {"id": "A02", "publisher": "Artful Living", "title": "Eşik Sergisi Mardin’den Sonra İstanbul’da", "year": 2026, "url": "https://www.artfulliving.com.tr/gundem/esik-sergisi-mardinden-sonra-istanbulda-i-35004", "published": "2026-07-03"},
       {"id": "A06", "publisher": "Alem", "title": "Temmuz 2026’da Kaçırılmaması Gereken Sergiler", "year": 2026, "url": "https://www.alem.com.tr/sergiler/temmuz-2026da-kacirilmamasi-gereken-sergiler-1087820", "published": "2026-06-30"},
-      {"id": "A08", "publisher": "Sanat Tasarım Gazetesi", "title": "Mekânsal Akıl Yürütmeler: Yaratıcı Eğitimde Disiplinlerarası Yaklaşımlar", "year": 2026, "url": "https://sanattasarimgazetesi.com/?p=88027", "published": "2026-06-24"},
+      {"id": "A08", "publisher": "Sanat Tasarım Gazetesi", "title": "Mekânsal Akıl Yürütmeler: Yaratıcı Eğitimde Disiplinlerarası Yaklaşımlar", "year": 2025, "url": "https://sanattasarimgazetesi.com/?p=88027", "published": "2025-12-11"},
       {"id": "A05", "publisher": "ArtTV", "title": "Eşik — Galeri/Miz", "year": 2026, "url": "https://www.arttv.com.tr/amp/sergiler/diger/esik-galeri-miz", "published": "2026-06-22"},
       {"id": "A03", "publisher": "Artful Living", "title": "Galeri/Miz, Eşik Sergisiyle Mardin Meyman Sanatevi’nde", "year": 2026, "url": "https://www.artfulliving.com.tr/gundem/galeri-miz-esik-sergisiyle-mardin-meyman-sanatevinde-i-34818", "published": "2026-05-22"},
       {"id": "A10", "publisher": "ArtTV", "title": "Kaan Tanhan — Vizör — Galeri/Miz", "year": 2026, "url": "https://www.arttv.com.tr/sergiler/diger/kaan-tanhan-vizor-galerimiz", "published": "2026-02-25"},
@@ -119,6 +119,42 @@
     kart.append(ust, baslik(a, 'pk-baslik'));
     secili.append(bitir(kart));
   });
+
+  // ---------- Serit (ana sayfa) ----------
+  // Trackpad/dokunmatik dogal kayar; fareyle surukleyerek ya da oklarla ilerler.
+  const serit = secili && secili.closest('.pk-serit');
+  if(serit){
+    const oklar = document.querySelectorAll('.pk-oklar button');
+    const uclar = ()=>{
+      const son = serit.scrollWidth - serit.clientWidth;
+      oklar.forEach(o=>{ o.disabled = o.dataset.yon < 0 ? serit.scrollLeft < 4 : serit.scrollLeft > son - 4; });
+    };
+    const azalt = matchMedia('(prefers-reduced-motion: reduce)');
+    oklar.forEach(o=> o.addEventListener('click', ()=>{
+      serit.scrollBy({left: o.dataset.yon * serit.clientWidth * .6, behavior: azalt.matches ? 'auto' : 'smooth'});
+    }));
+    serit.addEventListener('scroll', uclar, {passive:true});
+    addEventListener('resize', uclar);
+    uclar();
+
+    let bas = null, tasindi = false;
+    serit.addEventListener('dragstart', e=> e.preventDefault());   // baglanti/gorsel hayaleti cikmasin
+    serit.addEventListener('pointerdown', e=>{
+      if(e.pointerType !== 'mouse' || e.button !== 0) return;
+      bas = {x: e.clientX, sol: serit.scrollLeft}; tasindi = false;
+    });
+    addEventListener('pointermove', e=>{
+      if(!bas) return;
+      const f = e.clientX - bas.x;
+      if(!tasindi && Math.abs(f) > 6){ tasindi = true; serit.classList.add('surukleniyor'); }
+      if(tasindi) serit.scrollLeft = bas.sol - f;
+    });
+    const birak = ()=>{ bas = null; serit.classList.remove('surukleniyor'); };
+    addEventListener('pointerup', birak);
+    addEventListener('pointercancel', birak);
+    // surukleme bir karta tiklama sayilmasin
+    serit.addEventListener('click', e=>{ if(tasindi){ e.preventDefault(); e.stopPropagation(); tasindi = false; } }, true);
+  }
 
   // All Press: once secilenler (selected sirasiyla), sonra kalanlar yeniden eskiye.
   // Yil azalan, yil icinde published azalan; tarihsiz kayit yilinin sonunda

@@ -56,3 +56,30 @@ a.pk .pk-yayin::after,a.kayit .yayin::after{
 }
 @media (max-width:560px){ .pk-grid{grid-template-columns:minmax(0,1fr);row-gap:2.4rem} }
 @media (prefers-reduced-motion: reduce){ .pk-kutu img,.pk-donen img.etkin,.pk-yayin::after,.yayin::after{transition:none !important} }
+
+/* ---------- SERIT (ana sayfa): tek sira, saga dogru uzar ----------
+   Kapaklarin boyu esit, eni oranina gore; sag kenarda kesilen kart devamini belli eder. */
+.pk-serit{
+  --h:clamp(230px,23vw,400px);
+  margin:-8px calc(var(--kenar) * -1);padding:8px var(--kenar);
+  overflow-x:auto;overscroll-behavior-x:contain;scroll-padding-left:var(--kenar);
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.pk-serit::-webkit-scrollbar{display:none}
+.pk-serit .pk-grid{display:flex;width:max-content;gap:var(--g)}
+.pk-serit .pk:nth-child(n){--o:1.7778;flex:none;width:calc(var(--h) * var(--o));margin-top:0;scroll-snap-align:start}
+.pk-serit .pk:nth-child(6n+2),.pk-serit .pk:nth-child(6n+4),.pk-serit .pk:nth-child(6n+5),.pk-serit .pk:nth-child(6n+6){--o:1}
+.pk-serit .pk:nth-child(6n+3){--o:1.5}
+.pk-serit .pk:nth-child(n) .pk-kutu{height:var(--h);aspect-ratio:auto}
+.pk-serit.surukleniyor{cursor:grabbing;user-select:none}
+.pk-serit.surukleniyor .pk{pointer-events:none}
+.pk-oklar{display:flex;gap:.5rem}
+.pk-oklar button{
+  width:2.2rem;height:2.2rem;display:grid;place-items:center;background:none;color:var(--siyah);
+  border:1px solid var(--siyah);border-radius:0;cursor:pointer;font:700 .95rem/1 var(--font);
+  transition:background .25s,color .25s,opacity .25s;
+}
+.pk-oklar button:hover{background:var(--siyah);color:var(--zemin)}
+.pk-oklar button:disabled{opacity:.25;cursor:default;background:none;color:var(--siyah)}
+@media (hover:none){ .pk-oklar{display:none} .pk-serit{scroll-snap-type:x proximity} }
+@media (max-width:560px){ .pk-serit{--h:56vw} .pk-oklar{display:none} }
