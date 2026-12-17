@@ -82,4 +82,8 @@ a.pk .pk-yayin::after,a.kayit .yayin::after{
 .pk-oklar button:hover{background:var(--siyah);color:var(--zemin)}
 .pk-oklar button:disabled{opacity:.25;cursor:default;background:none;color:var(--siyah)}
 @media (hover:none){ .pk-oklar{display:none} .pk-serit{scroll-snap-type:x proximity} }
-@media (max-width:560px){ .pk-serit{--h:56vw} .pk-oklar{display:none} }
+@media (max-width:560px){
+  .pk-serit{--h:56vw}
+  .pk-serit .pk:nth-child(6n+1),.pk-serit .pk:nth-child(6n+3){--o:1.45}   /* sonraki kart kenardan gorunsun */
+  .pk-oklar{display:none}
+}
