@@ -252,7 +252,18 @@
   }
   .logo-lockup svg{width:clamp(328px, 43vw, 635px);height:auto;display:block}
   .logo-lockup .g-slogan,.logo-lockup .g-yan{will-change:opacity}
-  .logo-lockup.akista{position:absolute}   /* buyuk halde belgeyle birlikte kayar (bkz. dongu) */
+  /* Masaustu: logo STICKY (fixed degil). Akistaki dogal yeri yer tutucuyla ayni
+     yukseklikte (--logo-y); ekranin tepesine degdiginde tarayici kendisi sabitler.
+     Kaydirmayi tarayici ciziyor -> asagi/yukari her yonde metinle bire bir, kopma yok.
+     JS (dongu) yalnizca kuculme animasyonunu transform ile uygular. Negatif alt
+     margin akista yer kaplamamasini saglar. */
+  @media (min-width:561px){
+    body{display:flow-root}
+    .logo-lockup{
+      position:sticky;width:max-content;
+      margin:var(--logo-y,0px) 0 calc(-1 * var(--logo-y,0px) - var(--logo-h,0px));
+    }
+  }
   /* Kuculmus TAN koyu bir zeminin uzerine gelince beyaza doner
      (ic sayfalardaki .mini-logo ve imlec ile ayni kural). */
   .logo-lockup.koyu-zemin{color:#fff}
@@ -1478,6 +1489,8 @@
     // Kuculme, logonun ustu viewport ustune (y=0) dayandigi an baslar.
     // Logo top'u py0'da; sayfayi py0 kadar kaydirinca logo ustu viewport top'a deger.
     s0 = Math.max(0, py0);                                 // logo ekranin tepesine deldigi an
+    logo.style.setProperty('--logo-y', py0 + 'px');
+    logo.style.setProperty('--logo-h', logo.offsetHeight + 'px');
     s1 = Math.max(s0 + 200, baslikTop - innerHeight*.55);  // baslik belirginlesmeden bitmis ol
     ilk = true;
   }
@@ -1498,14 +1511,9 @@
     const dx = ax + (hx - ax)*sp;
     const dy = ay + (hy - ay)*sp;
     const ds = 1 + (hedefOlcek - 1)*sp;
-    // Logo henuz buyukken (kuculme baslamadan) yalnizca sayfayla birlikte yukari kayar.
-    // Bu asamada JS ile tasimak yerine belgeye sabitlenir (absolute): tarayici kaydirmayi
-    // betikten once cizdiginde logo bir kare geride kalip sagdaki metinden kopuyordu.
-    const akista = sp === 0 && y < s0 && !matchMedia('(max-width:560px)').matches;
-    logo.classList.toggle('akista', akista);
-    logo.style.transform = akista
-      ? `translate(${ax}px, ${py0}px)`
-      : `translate(${dx}px, ${dy}px) scale(${ds})`;
+    // Masaustunde logo sticky: dikey taban konumunu (ay) tarayici veriyor, transform
+    // yalnizca kuculmenin getirdigi farki ekler. Mobilde transform CSS ile ezilir.
+    logo.style.transform = `translate(${dx}px, ${dy - ay}px) scale(${ds})`;
     // Intro tamamlanana kadar CREATIVE/©/tagline gizli; sonra ~450ms'de yumusakca belir
     const ok = window.__introOK;
     const gor = (ok == null) ? 0 : Math.min(1, (performance.now() - ok) / 450);
