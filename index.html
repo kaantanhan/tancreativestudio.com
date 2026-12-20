@@ -252,6 +252,7 @@
   }
   .logo-lockup svg{width:clamp(328px, 43vw, 635px);height:auto;display:block}
   .logo-lockup .g-slogan,.logo-lockup .g-yan{will-change:opacity}
+  .logo-lockup.akista{position:absolute}   /* buyuk halde belgeyle birlikte kayar (bkz. dongu) */
   /* Kuculmus TAN koyu bir zeminin uzerine gelince beyaza doner
      (ic sayfalardaki .mini-logo ve imlec ile ayni kural). */
   .logo-lockup.koyu-zemin{color:#fff}
@@ -1497,7 +1498,14 @@
     const dx = ax + (hx - ax)*sp;
     const dy = ay + (hy - ay)*sp;
     const ds = 1 + (hedefOlcek - 1)*sp;
-    logo.style.transform = `translate(${dx}px, ${dy}px) scale(${ds})`;
+    // Logo henuz buyukken (kuculme baslamadan) yalnizca sayfayla birlikte yukari kayar.
+    // Bu asamada JS ile tasimak yerine belgeye sabitlenir (absolute): tarayici kaydirmayi
+    // betikten once cizdiginde logo bir kare geride kalip sagdaki metinden kopuyordu.
+    const akista = sp === 0 && y < s0 && !matchMedia('(max-width:560px)').matches;
+    logo.classList.toggle('akista', akista);
+    logo.style.transform = akista
+      ? `translate(${ax}px, ${py0}px)`
+      : `translate(${dx}px, ${dy}px) scale(${ds})`;
     // Intro tamamlanana kadar CREATIVE/©/tagline gizli; sonra ~450ms'de yumusakca belir
     const ok = window.__introOK;
     const gor = (ok == null) ? 0 : Math.min(1, (performance.now() - ok) / 450);
