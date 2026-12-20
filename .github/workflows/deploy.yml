@@ -12,7 +12,53 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # FTP sunucusu ara sira 'Timeout (control socket)' veriyor: 3 deneme.
       - name: FTP Deploy
+        id: ftp1
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ./public_html/
+          timeout: 120000
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.DS_Store
+            .cpanel.yml
+            TODO.md
+
+      - name: Bekle (2. deneme oncesi)
+        if: steps.ftp1.outcome == 'failure'
+        run: sleep 45
+
+      - name: FTP Deploy (deneme 2)
+        id: ftp2
+        if: steps.ftp1.outcome == 'failure'
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ./public_html/
+          timeout: 120000
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.DS_Store
+            .cpanel.yml
+            TODO.md
+
+      - name: Bekle (3. deneme oncesi)
+        if: steps.ftp1.outcome == 'failure' && steps.ftp2.outcome == 'failure'
+        run: sleep 90
+
+      - name: FTP Deploy (deneme 3)
+        id: ftp3
+        if: steps.ftp1.outcome == 'failure' && steps.ftp2.outcome == 'failure'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
