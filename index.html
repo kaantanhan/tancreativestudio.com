@@ -1472,7 +1472,7 @@
   document.body.appendChild(olcuc);
   function tokenPx(deger){ olcuc.style.width = deger; return olcuc.getBoundingClientRect().width; }
   let hedefOlcek = .20;
-  let px0=0, py0=0, hx=0, hy=20, s0=0, s1=1;
+  let px0=0, py0=0, hx=0, hy=20, s0=0, s1=1, lh=0;
   let sp = 0;        // yumusatilmis gecis ilerlemesi (0..1)
   let ilk = true;
 
@@ -1490,11 +1490,17 @@
     // Logo top'u py0'da; sayfayi py0 kadar kaydirinca logo ustu viewport top'a deger.
     s0 = Math.max(0, py0);                                 // logo ekranin tepesine deldigi an
     logo.style.setProperty('--logo-y', py0 + 'px');
-    logo.style.setProperty('--logo-h', logo.offsetHeight + 'px');
+    lh = logo.offsetHeight;
+    logo.style.setProperty('--logo-h', lh + 'px');
     s1 = Math.max(s0 + 200, baslikTop - innerHeight*.55);  // baslik belirginlesmeden bitmis ol
     ilk = true;
   }
   function dongu(){
+    // Yer tutucunun yeri sonradan degisebilir (font/video/perde yuklenmesi, Safari
+    // dvh). Sticky logonun konumu --logo-y'den geldigi icin her karede kontrol et;
+    // kayma varsa yeniden olc (transform layout'u bozmadigi icin bu okuma ucuz).
+    const yr = yer.getBoundingClientRect();
+    if(Math.abs(yr.top + window.scrollY - py0) > .5 || Math.abs(logo.offsetHeight - lh) > .5) olc();
     const y = window.scrollY;
     let p = (y - s0) / (s1 - s0);
     p = Math.max(0, Math.min(1, p));
@@ -1631,6 +1637,10 @@
     }
     window.addEventListener('resize', hizala);
     window.addEventListener('load', ()=>{ hizala(); setTimeout(hizala, 60); });
+    // Sekme arka planda yuklenip sonra one gelince / ilk ekranin boyu sonradan
+    // degisince (video, font, Safari dvh) resize olayi gelmeyebilir -> yeniden hizala.
+    if(window.ResizeObserver){ const ro = new ResizeObserver(()=>hizala()); ro.observe(document.querySelector('.perde')); ro.observe(metin); }
+    document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) hizala(); });
     if(document.fonts && document.fonts.ready){ document.fonts.ready.then(()=>{ hizala(); setTimeout(hizala,40); }); }
     hizala();
   })();
