@@ -20,24 +20,12 @@
 <meta name="twitter:description" content="Design, Experience, Technology">
 <meta name="twitter:image" content="https://tancreativestudio.com/og-image.jpg">
 
-<!-- Site ikonu: yeni TAN logosu. Degisirse ?v= numarasini artir (Safari SVG ikonu kullanmaz: yalniz PNG). -->
-<link rel="icon" href="/tan-ikon-32.png" sizes="32x32" type="image/png" media="(prefers-color-scheme: light)">
-<link rel="icon" href="/tan-ikon-192.png" sizes="192x192" type="image/png" media="(prefers-color-scheme: light)">
-<link rel="icon" href="/tan-ikon-32-koyu.png" sizes="32x32" type="image/png" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/tan-ikon-192-koyu.png" sizes="192x192" type="image/png" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/tan-ikon.svg" sizes="any" type="image/svg+xml">
-<link rel="apple-touch-icon" sizes="180x180" href="/tan-ikon-180.png">
+<!-- Site ikonu: yeni TAN logosu. Degisirse dosya ADINI degistir (Safari ikonlari onbellekte tutar; SVG ikonu kullanmaz). -->
+<link rel="icon" href="/tan-logo-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/tan-logo-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="/tan-logo.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="/tan-logo-180.png">
 <meta name="apple-mobile-web-app-title" content="TAN">
-<script>
-  /* Safari link'teki media="(prefers-color-scheme)" sartini dikkate almiyor:
-     temaya uymayan ikon link'lerini daha sayfa yuklenirken kaldir. */
-  (function(){try{
-    var koyu = matchMedia('(prefers-color-scheme: dark)').matches;
-    document.querySelectorAll('link[rel="icon"][media]').forEach(function(l){
-      if((l.media.indexOf('dark') > -1) !== koyu) l.remove();
-    });
-  }catch(e){}})();
-</script>
 
 <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
