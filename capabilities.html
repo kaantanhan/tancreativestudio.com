@@ -1032,17 +1032,25 @@
     });
 
     // Pencere boyu ya da dil degisince arada kalinmasin: bulunulan bolume otur
-    let simdiki = 0, bekle = 0;
-    addEventListener('scroll', ()=>{ if(!bekle) simdiki = hangisi(araliklar(), scrollY + innerHeight / 2); }, {passive:true});
+    let bekle = 0;
     function otur(){
       clearTimeout(bekle);
       bekle = setTimeout(()=>{
         bekle = 0;
         if(gecis) return;
-        const b = araliklar()[simdiki];
+        // Bolum zamanlayici dolunca hesaplanir: sayfa #capa ile acildiginda scroll
+        // olayi henuz gelmemis olabilir; eski deger (0) sayfayi en uste atiyordu.
+        const a = araliklar(), b = a[hangisi(a, scrollY + innerHeight / 2)];
         if(scrollY < b.bas || scrollY > b.son) git(Math.max(b.bas, Math.min(b.son, scrollY)));
       }, 120);
     }
+    // Ana sayfadan #design / #experience / #technology ile gelindiyse o bolume git
+    function capayaGit(){
+      const h = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if(h) git(h.getBoundingClientRect().top + scrollY);
+    }
+    if(document.readyState === 'complete') capayaGit(); else addEventListener('load', capayaGit);
+    addEventListener('hashchange', capayaGit);
     addEventListener('resize', otur);
     new MutationObserver(otur).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
   })();
