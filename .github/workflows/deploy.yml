@@ -12,6 +12,24 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # Teshis: runner'in IP/ulkesi ve FTP sunucusuna erisim (sonuclar uyari olarak gorunur)
+      - name: Baglanti teshisi
+        continue-on-error: true
+        env:
+          FTP_HOST: ${{ secrets.FTP_SERVER }}
+        run: |
+          ip=$(curl -s --max-time 10 https://ipinfo.io/json | tr -d '\n' | sed 's/  */ /g' | cut -c1-200)
+          echo "::warning::Runner: $ip"
+          for h in "$FTP_HOST" 94.199.201.67; do
+            for port in 21 80 443; do
+              if timeout 12 bash -c "exec 3<>/dev/tcp/$h/$port" 2>/dev/null; then r=ACIK; else r=KAPALI; fi
+              [ "$h" = "$FTP_HOST" ] && n=FTP_SERVER || n=$h
+              echo "::warning::TCP $n:$port -> $r"
+            done
+          done
+          b=$(timeout 15 bash -c "exec 3<>/dev/tcp/94.199.201.67/21; head -c 60 <&3" 2>/dev/null | tr -d '\r\n')
+          echo "::warning::FTP karsilama: ${b:-YOK}"
+
       # FTP sunucusu ara sira 'Timeout (control socket)' veriyor: 3 deneme.
       - name: FTP Deploy
         id: ftp1
