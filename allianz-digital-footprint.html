@@ -585,6 +585,26 @@
     // WCAG bagil parlaklik (0..1); kanal basina gama cozulur.
     const kanal = v => { v /= 255; return v <= .04045 ? v/12.92 : Math.pow((v+.055)/1.055, 2.4); };
     const bagilParlaklik = (r,g,b) => .2126*kanal(r) + .7152*kanal(g) + .0722*kanal(b);
+    // Medya basina TEK GPU okumasi: kapak 160x90'a kucultulur, tum olcum noktalari
+    // buradan bakilir (video karesi degismedikce tekrar okunmaz). Eskiden her nokta ayri
+    // drawImage+getImageData yapiyordu: video kapak uzerinde kaydirma olayi basina ~35ms.
+    const HW = 160, HH = 90;
+    const harita = document.createElement('canvas'); harita.width = HW; harita.height = HH;
+    const hctx = harita.getContext('2d', {willReadFrequently:true});
+    const hOnbellek = new WeakMap();
+    function haritaOku(m, mw, mh){
+      const z = m.tagName === 'VIDEO' ? m.currentTime : -1;
+      const k = hOnbellek.get(m);
+      if(k && k.z === z && k.w === mw) return k.d;
+      // Henuz cizilemeyen medya (yuklenmemis gorsel / kare yok video) okunmaz ve onbellege
+      // ALINMAZ: drawImage sessizce bir sey cizmez, tuvalde onceki medyanin izi kalirdi.
+      if(m.tagName === 'VIDEO' ? m.readyState < 2 : !m.complete) return k ? k.d : null;
+      hctx.clearRect(0, 0, HW, HH);
+      hctx.drawImage(m, 0, 0, mw, mh, 0, 0, HW, HH);
+      const d = hctx.getImageData(0, 0, HW, HH).data;
+      hOnbellek.set(m, {z, w:mw, d});
+      return d;
+    }
 
     function lMedya(el, cx, cy){
       if(!el) return null;
@@ -600,10 +620,12 @@
       const sx = Math.min(mw-2, Math.max(0, (cx - r.left - ox)/s));
       const sy = Math.min(mh-2, Math.max(0, (cy - r.top  - oy)/s));
       try{
-        tctx.drawImage(m, sx, sy, 2, 2, 0, 0, 2, 2);
-        const d = tctx.getImageData(0, 0, 2, 2).data;
-        let L = 0; for(let i = 0; i < d.length; i += 4) L += bagilParlaklik(d[i], d[i+1], d[i+2]);
-        return L / (d.length / 4);
+        const d = haritaOku(m, mw, mh);
+        if(!d) return null;                     // hazir degil -> arka plan rengine dus
+        const hx = Math.min(HW - 1, Math.floor(sx / mw * HW));
+        const hy = Math.min(HH - 1, Math.floor(sy / mh * HH));
+        const i = (hy * HW + hx) * 4;
+        return bagilParlaklik(d[i], d[i+1], d[i+2]);
       }catch(e){ return null; }
     }
     function lArkaPlan(el){
@@ -679,7 +701,15 @@
 
     renkGuncelle();
     setInterval(renkGuncelle, 200);                 // video karesi degistikce yeniden olc
-    window.addEventListener('scroll', renkGuncelle, {passive:true});
+    // Kaydirirken en fazla ~12/sn: ilk olay hemen, sonuncusu mutlaka olculur.
+    let renkSon = 0, renkBekleyen = 0;
+    window.addEventListener('scroll', ()=>{
+      const gecen = performance.now() - renkSon;
+      if(gecen >= 80){ renkSon = performance.now(); renkGuncelle(); return; }
+      if(!renkBekleyen) renkBekleyen = setTimeout(()=>{
+        renkBekleyen = 0; renkSon = performance.now(); renkGuncelle();
+      }, 80 - gecen);
+    }, {passive:true});
     window.addEventListener('resize', renkGuncelle);
     window.addEventListener('orientationchange', renkGuncelle);
     const medya = kapak ? kapak.querySelector('video, img') : null;

@@ -74,6 +74,7 @@
   html.koyu-tema body{transition:background .3s ease,color .3s ease}
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
   /* DIL: <html lang> degerine gore TR/EN esli icerik gosterilir.
      Sayfanin mevcut hali TR kabul edildi; yalnizca Turkce iceriklerin
      [data-en] karsiligi eklendi (nav/basliklar iki dilde de Ingilizce). */
@@ -224,8 +225,26 @@
   @media (prefers-reduced-motion: reduce){
     .hero video{transition:none}
   }
-  /* Icerik katmani (bant/arka-plan YOK; video clip-path maskesi ile kirpilir).
-     Sayfa govdesi zaten beyaz; alt bolumlerde video gorunmez cunku maske keser. */
+  /* MASAUSTU PERDE MASKESI (JS'siz): sabit video, tarayicinin kendi kaydirdigi .hero
+     kutusunun sinirinda kirpilir (clip-path atanin fixed torunlarini da kirpar). Kenar
+     icerikle AYNI kaydirma karesinde ilerler: eskiden JS her karede clip-path yaziyordu,
+     kenar icerikten bir kare geride kalip "sert" kapaniyordu (Safari'de rAF ~60Hz).
+     Ust kenar -100vh: ustte lastiklenmede video ustten kesilmesin; ilk satir yedek.
+     Yalnizca fare/trackpad: dokunmatik tablet (iPadOS WebKit 221261 hatasi) ve
+     <=560px mobil eski yollarini korur.
+     DIKKAT: .hero/.perde/body'ye transform, filter, perspective, backdrop-filter,
+     will-change:transform|filter, contain:paint|layout|strict|content, container-type
+     EKLEME -> fixed video .hero'ya baglanir, perde efekti bozulur. */
+  @media (min-width:561px) and (hover:hover) and (pointer:fine){
+    .hero{
+      -webkit-clip-path:inset(0);
+      clip-path:inset(0);
+      -webkit-clip-path:inset(-100vh 0 0 0);
+      clip-path:inset(-100vh 0 0 0);
+    }
+  }
+  /* Icerik katmani (bant/arka-plan YOK). Video masaustunde .hero clip-path'iyle (CSS),
+     dokunmatik tablette JS maskesiyle kirpilir; mobilde body::before kapatir. */
   .intro, .clients, .works, .services, .press, .kapanis, footer{
     position:relative;z-index:1;
   }
@@ -429,6 +448,8 @@
   /* Olcum ani: en kalin halde genislikler alinir, sonra sabitlenir ->
      dalga sirasinda harfler yerinden oynamaz, butonun eni sabit kalir. */
   .olcum .harf{animation:none;width:auto}
+  /* Dalga yalnizca ekrandayken calissin (IntersectionObserver .dalga-dur ekler) */
+  .dalga-dur .harf{animation-play-state:paused}
   @media (prefers-reduced-motion: reduce){
     .harf{animation:none;font-variation-settings:'wght' 500}
   }
@@ -1410,38 +1431,34 @@
     }
   })();
 
-  // Hero videosu maske: TAN/icerik ust sinirindan asagisi clip-path ile kirpilir.
-  // Scroll'da bu sinir yukseldikce video alttan kisilir ve kapanir (bant/arka-plan gerekmez).
+  // Hero videosu maske.
+  // Masaustu (>560px + fare/trackpad): kirpma CSS'te (.hero clip-path) -> burada yazim yok.
+  // Dokunmatik tablet (>560px): JS maske (icerik ust kenarindan asagisi kirpilir).
+  // Mobil (<=560px): kapanisi CSS body::before yapar; burada yalnizca hero tamamen
+  // gecilince video gizlenir. Stil yalnizca DEGISINCE yazilir.
   (function(){
-    const videolar = document.querySelectorAll('.hero video');   // maske iki klibe de uygulanir
+    const videolar = document.querySelectorAll('.hero video');
     const video = videolar[0];
     const intro = document.querySelector('.intro');
-    const mq = matchMedia('(max-width:560px)');
+    const mobil = matchMedia('(max-width:560px)');
+    const cssMaske = matchMedia('(min-width:561px) and (hover:hover) and (pointer:fine)');
     if(!video || !intro) return;
-    let introY = 0;
-    function olc(){
-      introY = intro.getBoundingClientRect().top + window.scrollY;  // icerigin belge konumu (masaustu)
+    let son = null;
+    function yaz(clip, gor){
+      const k = clip + '|' + gor;
+      if(k === son) return;
+      son = k;
+      videolar.forEach(v=>{ v.style.clipPath = clip; v.style.visibility = gor; });
     }
     function kare(){
-      olc();   // icerigin yeri yukleme sirasinda degisebilir: her karede guncel olc (ucuz)
-      const videoH = video.getBoundingClientRect().height || window.innerHeight;
-      // Mobil: kapanisi CSS'teki opak zemin (body::before) yapar; burada yalnizca
-      // hero tamamen gecildiginde video gizlenir (sayfa sonunda lastiklenince gorunmesin).
-      if(mq.matches){
-        const gizli = window.scrollY > videoH ? 'hidden' : '';
-        videolar.forEach(v=>{ v.style.clipPath = ''; v.style.visibility = gizli; });
-        requestAnimationFrame(kare);
-        return;
-      }
-      const kesVP = introY - window.scrollY;        // icerik ust kenari (viewport)
-      const kes = Math.max(0, Math.min(videoH, kesVP));
-      const mask = 'inset(0px 0px ' + Math.round(videoH - kes) + 'px 0px)';
-      videolar.forEach(v=>{ v.style.clipPath = mask; v.style.visibility = ''; });
       requestAnimationFrame(kare);
+      if(cssMaske.matches){ yaz('', ''); return; }
+      const videoH = video.getBoundingClientRect().height || window.innerHeight;
+      if(mobil.matches){ yaz('', window.scrollY > videoH ? 'hidden' : ''); return; }
+      const kes = Math.max(0, Math.min(videoH, intro.getBoundingClientRect().top));
+      const dpr = window.devicePixelRatio || 1;
+      yaz('inset(0px 0px ' + (Math.round((videoH - kes) * dpr) / dpr) + 'px 0px)', '');
     }
-    window.addEventListener('resize', olc, {passive:true});
-    window.addEventListener('load', ()=>{ olc(); setTimeout(olc, 200); });
-    olc();
     requestAnimationFrame(kare);
   })();
 
@@ -1606,7 +1623,16 @@
     logo.classList.toggle('koyu-zemin', logoKoyu);
   }
   setInterval(logoRenkGuncelle, 200);
-  window.addEventListener('scroll', logoRenkGuncelle, {passive:true});
+  // Kaydirirken renk olcumu en fazla ~12/sn: ilk olay hemen, sonuncusu mutlaka olculur.
+  // (elementFromPoint x3 + gerekirse video karesi okuma her kaydirma olayinda calismasin.)
+  let renkSon = 0, renkBekleyen = 0;
+  window.addEventListener('scroll', ()=>{
+    const gecen = performance.now() - renkSon;
+    if(gecen >= 80){ renkSon = performance.now(); logoRenkGuncelle(); return; }
+    if(!renkBekleyen) renkBekleyen = setTimeout(()=>{
+      renkBekleyen = 0; renkSon = performance.now(); logoRenkGuncelle();
+    }, 80 - gecen);
+  }, {passive:true});
   window.addEventListener('resize', logoRenkGuncelle);
 
   logo.addEventListener('click', ()=>window.scrollTo({top:0, behavior:'smooth'}));
@@ -1713,7 +1739,12 @@
     });
     // Video oynarken parlaklik haritasini ve nav rengini dusuk frekansla tazele.
     // Klip degistiyse tuval olculeri yeniden kurulur.
+    // Video karesini yalnizca nav videonun ustunde VE ekranda iken oku (mobilde nav rengi
+    // zaten kapali; masaustunde nav absolute, ~60px kaydirinca ekrandan cikar). Eskiden
+    // perde kapanirken de her 300ms'de 1080p kare okunuyordu.
     setInterval(()=>{
+      if(!navVideoUstunde()) return;
+      if(window.scrollY > navEl.offsetTop + navEl.offsetHeight) return;
       const h = heroImg();
       if(h && !h.paused){ if(!tctx) tuvalKur(); cerceveCiz(); navGuncelle(); }
     }, 300);
@@ -2419,87 +2450,154 @@
     }).catch(()=>{ try{ kur(); }catch(e){} });
   })();
 
-  // ---------- Yumusak scroll (Lenis/locomotive tarzi lerp; sadece mouse/trackpad) ----------
-  // Sayfadaki tum scroll-bagli efektler (hero maskesi, logo kuculmesi, mobil band, vs.)
-  // window.scrollY'i canli okudugundan bu, onlarla otomatik uyumlu calisir — sadece
-  // gercek scrollY'in KENDISI zamanla (setTimeout donguzu) hedefe yumusakca yaklasir.
-  // GUVENLIK (3 katman, canli bir stüdyo sitesi oldugu icin scroll ASLA kilitlenmemeli):
-  //  1) Baslangic testi: scrollTo bu tarayicida/ortamda sayfayi gercekten kaydirmiyorsa
-  //     (bilinmeyen bir eklenti/sandbox durumu) hijack HIC devreye girmez.
-  //  2) Calisma-zamani devre kesici: adim() birkac kare boyunca beklenen hareketi
-  //     uretemezse (ornegin sonradan olusan bir engel) hijack kendini kapatir.
-  //  3) Bekci: dongu "donarsa" (400ms nabizsiz) hedefe aninda gecip kilidi birakir.
+  // ---------- Yumusak scroll (Lenis/locomotive tarzi; sadece mouse/trackpad) ----------
+  // Tekerlek olaylari yakalanir, hedef biriktirilir; gercek scroll her EKRAN KARESINDE
+  // (requestAnimationFrame) hedefe ZAMANA BAGLI ustel sonumle yaklasir:
+  //     anlik += (hedef - anlik) * (1 - e^(-SONUM * dt))
+  // 60Hz, 120Hz ve Safari'nin varsayilan 60fps sayfa tazelemesinde AYNI his.
+  // Konum ondalikli tutulur, cihaz pikseline yuvarlanip yazilir; scrollY geri beslenmez.
+  // ONEMLI: html{scroll-behavior:smooth} varken scrollTo(0,y) ANIMASYONLU/asenkron calisir;
+  //   eski surum bu yuzden ilk hareketten ~150ms sonra kendini kapatiyordu (ilk kaydirma
+  //   takilip sonra native'e geciyordu). Tum yazimlar behavior:'instant'.
+  // ONEMLI: scrollTo body/html overflow:hidden'i ASAR -> intro perdesi ve video kutusu
+  //   acikken motor devreye girmez, tekerlek tarayiciya birakilir.
+  // ACMA/KAPAMA: varsayilan KAPALI (tarayicinin kendi kaydirmasi: Safari'de 120Hz, ayri
+  //   is parcaciginda). JS ile surulen kaydirma Safari'de ~60Hz'e dusebildigi icin.
+  //   Denemek icin adrese ?yumusak=1 (ac) / ?yumusak=0 (kapat); secim tarayicida hatirlanir.
+  //   Hero maskesi CSS'te oldugu icin iki durumda da icerikle bire bir kapanir.
+  // GUVENLIK (scroll ASLA kilitlenmemeli):
+  //  1) Baslangic testi  2) Devre kesici: kalici kapanir ve wheel dinleyicisini KALDIRIR
+  //  3) Bekci: 400ms kare gelmezse hedefe gecer (baskasi kaydirdiysa ziplamaz);
+  //     arada hic kare olmadan 3 kez olursa kalici kapanir.
   (function(){
+    let YUMUSAK_SCROLL = false;   // varsayilan: native
+    const q = new URLSearchParams(location.search).get('yumusak');
+    if(q === '1' || q === '0'){
+      YUMUSAK_SCROLL = (q === '1');                       // adres her zaman gecerli
+      try{ localStorage.setItem('tan-yumusak', q); }catch(e){}
+    } else {
+      try{ const k = localStorage.getItem('tan-yumusak'); if(k === '1' || k === '0') YUMUSAK_SCROLL = (k === '1'); }catch(e){}
+    }
+    if(!YUMUSAK_SCROLL) return;
     if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if(!matchMedia('(hover:hover) and (pointer:fine)').matches) return; // dokunmatikte native birakilir
+    if(!matchMedia('(hover:hover) and (pointer:fine)').matches) return; // dokunmatikte native
 
-    // Cipa ile gelindiyse (#capabilities) baslangic testini HIC yapma: test,
-    // tarayicinin cipa atlamasiyla yarisip onu iptal edebiliyordu (sayfa en ustte
-    // kaliyordu). Testin atlanmasi guvenli — 2. katman (devre kesici) yine korur.
-    if(!location.hash){
-      const maxYBaslangic = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      if(maxYBaslangic > 30){
-        // Test animasyonsuz olmali: CSS scroll-behavior:smooth aktifken scrollTo
-        // animasyonlu calisir; +20 hedefli animasyon yarim kalip sayfayi "cok az
-        // asagida" birakabiliyordu. Gecici olarak kapatip geri aciyoruz.
-        const kokStil = document.documentElement.style;
-        const eskiDavranis = kokStil.scrollBehavior;
-        kokStil.scrollBehavior = 'auto';
-        const once = window.scrollY;
-        window.scrollTo(0, once + 20);
-        const scrollToCalisiyor = Math.abs(window.scrollY - once) > 2;
-        window.scrollTo(0, once);
-        kokStil.scrollBehavior = eskiDavranis || '';
-        if(!scrollToCalisiyor) return; // guvenilir degil -> native scroll'a hic dokunma
+    const kok = document.documentElement;
+    let anlikDestek = true;
+    function git(y){
+      if(anlikDestek){
+        try{ window.scrollTo({top:y, left:0, behavior:'instant'}); return; }
+        catch(e){ anlikDestek = false; }
       }
+      const eski = kok.style.scrollBehavior;
+      kok.style.scrollBehavior = 'auto';
+      window.scrollTo(0, y);
+      kok.style.scrollBehavior = eski || '';
+    }
+    function maxY(){ return Math.max(0, kok.scrollHeight - kok.clientHeight); }
+    function sinirla(v){ return Math.min(Math.max(v, 0), maxY()); }
+    function kilitli(){
+      return getComputedStyle(document.body).overflowY === 'hidden' ||
+             getComputedStyle(kok).overflowY === 'hidden';
     }
 
-    const LERP = .1; // 0-1: kucuk deger = daha "agir"/yumusak, buyuk deger = daha sert
-    let hedef = window.scrollY;
-    let calisiyor = false;
-    let sonNabiz = 0;
-    let aktif = true;
-    let hareketsizSayac = 0;
-
-    function sinirla(v){
-      const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      return Math.min(Math.max(v, 0), maxY);
+    // 1) Baslangic testi (cipa ile gelindiyse atlanir: tarayicinin cipa atlamasiyla yarismasin)
+    if(!location.hash && maxY() > 30){
+      const once = window.scrollY;
+      git(once + 20);
+      const tamam = Math.abs(window.scrollY - once) > 2;
+      git(once);
+      if(!tamam) return;
     }
-    function adim(){
+
+    const LERP = .1;                          // 60 kare/sn'deki kare basi oran (tasarlanan his)
+    const SONUM = -Math.log(1 - LERP) * 60;   // ~6.3/sn, kare hizindan bagimsiz
+    const MIN_HIZ = 30;                       // px/sn: kuyrukta en dusuk hiz (sonsuz yavaslama yok)
+    const TUSLAR = new Set(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' ','Tab']);
+
+    let aktif = true, calisiyor = false;
+    let hedef = window.scrollY, anlik = hedef, yazilan = hedef;
+    let sonKare = 0, sonNabiz = performance.now(), hareketsiz = 0, kurtarma = 0;
+    let yeniTeker = false;   // son kareden beri yeni tekerlek girdisi geldi mi
+
+    function dur(){ calisiyor = false; hareketsiz = 0; }
+    function kapat(){ aktif = false; dur(); window.removeEventListener('wheel', tekerlek); }
+    function hedefeAtla(){
+      if(Math.abs(window.scrollY - yazilan) <= 1) git(hedef);   // baskasi kaydirdiysa ZIPLAMA
+      hedef = anlik = yazilan = window.scrollY;
+      dur();
+    }
+
+    function kareAdim(ms){
+      if(!aktif) return;                       // kapandiysa dongu de biter
+      requestAnimationFrame(kareAdim);
       sonNabiz = performance.now();
-      const oncekiY = window.scrollY;
-      const fark = hedef - oncekiY;
-      if(Math.abs(fark) < .5){
-        window.scrollTo(0, hedef);
-        calisiyor = false;
-        return;
+      kurtarma = 0;
+      const dt = sonKare ? Math.min(.1, Math.max(0, ms - sonKare) / 1000) : 1/60;
+      sonKare = ms;
+      if(!calisiyor) return;
+      const y = window.scrollY;
+      if(kilitli()){ hedef = anlik = yazilan = y; yeniTeker = false; dur(); return; }
+      // Disaridan kaydirma (klavye, bul, scrollIntoView, cipa, logo tiklamasi): yeni tekerlek
+      // girdisi yoksa kavga etme; varsa onun uzerine kur (native tekerlek gibi animasyonu keser).
+      if(Math.abs(y - yazilan) > 1){
+        if(!yeniTeker){ hedef = anlik = yazilan = y; dur(); return; }
+        hedef = sinirla(y + (hedef - anlik)); anlik = yazilan = y;
       }
-      window.scrollTo(0, oncekiY + fark*LERP);
-      // Devre kesici: hareket beklenirken scrollY gercekten degismiyorsa birkac
-      // karede algila ve hijack'i kalici olarak kapat (native scroll'a don).
-      if(Math.abs(window.scrollY - oncekiY) < .1 && Math.abs(fark) > 2){
-        if(++hareketsizSayac > 8){ aktif = false; calisiyor = false; return; }
+      yeniTeker = false;
+      const m = maxY();
+      hedef = Math.min(Math.max(hedef, 0), m);
+      anlik = Math.min(Math.max(anlik, 0), m);
+      const fark = hedef - anlik;
+      let adim = fark * (1 - Math.exp(-SONUM * dt));
+      const enAz = MIN_HIZ * dt;
+      if(Math.abs(adim) < enAz) adim = Math.sign(fark) * Math.min(Math.abs(fark), enAz);
+      anlik += adim;
+      const bitti = Math.abs(hedef - anlik) < .5;
+      if(bitti) anlik = hedef;
+      const dpr = window.devicePixelRatio || 1;
+      const istenen = Math.round(anlik * dpr) / dpr;   // cihaz pikseline hizali
+      git(istenen);
+      const gercek = window.scrollY;
+      // 2) Devre kesici: >=1px istendi ama scrollY kipirdamadiysa say
+      if(Math.abs(istenen - y) >= 1 && Math.abs(gercek - y) < .25){
+        if(++hareketsiz > 8){ kapat(); return; }
       } else {
-        hareketsizSayac = 0;
+        hareketsiz = 0;
       }
-      setTimeout(adim, 16);
+      yazilan = gercek;
+      if(bitti) dur();
     }
-    window.addEventListener('wheel', e=>{
-      if(!aktif || e.ctrlKey) return; // devre kesildiyse ya da pinch-zoom: tarayiciya birak
-      // haber seridinde yatay kaydirma seride kalsin
-      if(Math.abs(e.deltaX) > Math.abs(e.deltaY) && e.target.closest && e.target.closest('.pk-serit')) return;
-      e.preventDefault();
-      if(!calisiyor) hedef = window.scrollY; // araya giren native scroll (klavye/scrollbar) varsa yakala
-      hedef = sinirla(hedef + e.deltaY);
-      if(!calisiyor){ calisiyor = true; sonNabiz = performance.now(); setTimeout(adim, 16); }
-    }, {passive:false});
+    requestAnimationFrame(kareAdim);
 
-    // Bekci: dongu bir sebeple donarsa (400ms nabizsiz) hedefe aninda gec, kilitlenmeyi onle.
+    function tekerlek(e){
+      if(!aktif || e.ctrlKey) return;                       // pinch-zoom tarayiciya
+      // Jestin ilk olayi engellenmediyse tarayici o jesti kendi kaydirir (cancelable=false):
+      // motor ayni anda yazip onunla yarismasin, jest tamamen native kalsin.
+      if(!e.cancelable){ dur(); return; }
+      if(Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;   // yatay (haber seridi, geri/ileri jesti) native
+      if(kilitli()){ dur(); return; }                       // intro / video kutusu acik
+      e.preventDefault();
+      let dy = e.deltaY;
+      if(e.deltaMode === 1) dy *= 16;
+      else if(e.deltaMode === 2) dy *= window.innerHeight;
+      if(!calisiyor){ hedef = anlik = yazilan = window.scrollY; hareketsiz = 0; calisiyor = true; }
+      hedef = sinirla(hedef + dy);
+      yeniTeker = true;
+    }
+    window.addEventListener('wheel', tekerlek, {passive:false});
+    // Tiklama / kaydirma tusu suzulmeyi durdurur (logo tiklamasi ve satir acma gibi
+    // smooth kaydirmalar motorun ilk 'instant' yazimiyla iptal olmasin)
+    window.addEventListener('pointerdown', dur, {passive:true, capture:true});
+    window.addEventListener('keydown', e=>{ if(TUSLAR.has(e.key)) dur(); }, {passive:true, capture:true});
+    document.addEventListener('visibilitychange', ()=>{ if(document.hidden && calisiyor) hedefeAtla(); });
+    window.addEventListener('pagehide', dur);
+
+    // 3) Bekci
     setInterval(()=>{
-      if(calisiyor && performance.now() - sonNabiz > 400){
-        window.scrollTo(0, hedef);
-        calisiyor = false;
-      }
+      if(!aktif || !calisiyor || performance.now() - sonNabiz < 400) return;
+      hedefeAtla();
+      if(++kurtarma >= 3) kapat();
     }, 250);
   })();
   // ---------- Dil butonu (dunya ikonu): TR <-> EN ----------
@@ -2566,6 +2664,15 @@
       kur();
       new MutationObserver(kur).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
     }).catch(function(){ try{ kur(); }catch(e){} });
+  })();
+  // Ekran disindaki harf dalgalari durur (font-variation animasyonu her karede ana is
+  // parcaciginda yeniden cizim ister; gorunmeyen butonlar icin bosuna calismasin).
+  (function(){
+    if(!('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(es=>{
+      es.forEach(e=> e.target.classList.toggle('dalga-dur', !e.isIntersecting));
+    }, {rootMargin:'100px 0px'});
+    document.querySelectorAll('.bolum-link .yazi, nav a.contact > span').forEach(el=> io.observe(el));
   })();
 
 </script>
