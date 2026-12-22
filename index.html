@@ -266,7 +266,9 @@
     body{display:flow-root}
     .logo-lockup{
       position:sticky;width:max-content;
-      margin:var(--logo-y,0px) 0 calc(-1 * var(--logo-y,0px) - var(--logo-h,0px));
+      /* --logo-h JS'ten once de dogru olsun: logo yuksekligi = svg genisligi x 117.2/833.6
+         (viewBox orani). Boylece kod calismadan da logo akista yer kaplamaz, sayfa kaymaz. */
+      margin:var(--logo-y,0px) 0 calc(-1 * var(--logo-y,0px) - var(--logo-h, calc(clamp(328px, 43vw, 635px) * 117.2 / 833.6)));
     }
   }
   /* Kuculmus TAN koyu bir zeminin uzerine gelince beyaza doner
@@ -1421,6 +1423,7 @@
       introY = intro.getBoundingClientRect().top + window.scrollY;  // icerigin belge konumu (masaustu)
     }
     function kare(){
+      olc();   // icerigin yeri yukleme sirasinda degisebilir: her karede guncel olc (ucuz)
       const videoH = video.getBoundingClientRect().height || window.innerHeight;
       // Mobil: kapanisi CSS'teki opak zemin (body::before) yapar; burada yalnizca
       // hero tamamen gecildiginde video gizlenir (sayfa sonunda lastiklenince gorunmesin).
